@@ -31,7 +31,7 @@
                 <a href="{{ route('favorites') }}" class="rounded-xl px-3 py-3 text-muted hover:bg-[var(--page)]"><i
                         class="fa-regular fa-heart mr-3" aria-hidden="true"></i>Favorilerim</a>
                 <a href="{{ route('logout') }}" class="rounded-xl px-3 py-3 text-muted hover:bg-[var(--page)]"><i
-                        class="fa-regular fa-heart mr-3" aria-hidden="true"></i>LogOut</a>
+                        class="fa-solid fa-right-from-bracket"></i> LogOut</a>
 
             </nav>
         </aside>

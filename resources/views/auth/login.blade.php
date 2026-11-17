@@ -27,6 +27,10 @@
                 <h2 class="mt-3 font-display text-3xl sm:text-4xl">Giriş yap</h2>
                 <p class="mt-3 text-sm leading-6 text-muted">Nexora deneyimine devam etmek için bilgilerini gir.</p>
 
+                @if (session('status'))
+                    <p role="status" class="mt-5 rounded-xl bg-sage px-4 py-3 text-sm text-forest">{{ session('status') }}</p>
+                @endif
+
                 <form class="mt-8 flex flex-col gap-5" action="{{route('login')}}" method="POST">
                     @csrf
                     <div class="flex flex-col gap-2">
@@ -37,7 +41,7 @@
                     <div class="flex flex-col gap-2">
                         <div class="flex items-center justify-between gap-3">
                             <label for="password" class="text-sm font-semibold">Şifre</label>
-                            <span class="text-xs font-medium text-muted">Şifreni mi unuttun?</span>
+                            <a href="{{ route('password.request') }}" class="text-xs font-medium text-muted transition hover:text-forest">Şifreni mi unuttun?</a>
                         </div>
                         <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Şifreni gir" class="form-field" required>
                     </div>

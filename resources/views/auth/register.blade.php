@@ -62,7 +62,7 @@
                                 <option value="Female">Kadın</option>
                                 <option value="Male">Erkek</option>
                                 <option value="Other">Diğer</option>
-                                <option value="">Belirtmek istemiyorum</option>
+                                <option value="UNKNOWN">Belirtmek istemiyorum</option>
                             </select>
                         </div>
                     </div>
