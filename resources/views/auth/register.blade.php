@@ -9,12 +9,12 @@
             <div class="absolute -bottom-28 -left-20 size-80 rounded-full bg-white/5"></div>
 
             <a href="{{ route('home') }}" class="relative font-display text-3xl font-bold tracking-tight text-white">
-                nexora<span class="text-sage">.</span>
+                {{ config('app.name') }}<span class="text-sage">.</span>
             </a>
 
             <div class="relative max-w-sm">
-                <p class="eyebrow text-sage">Nexora'ya katıl</p>
-                <h1 class="mt-4 font-display text-4xl leading-tight">Sana iyi gelecek keşifler burada başlıyor.</h1>
+                <p class="eyebrow text-sage">@lang('Nexora\'ya katıl')</p>
+                <h1 class="mt-4 font-display text-4xl leading-tight">@lang('Sana iyi gelecek keşifler burada başlıyor.')</h1>
                 <p class="mt-4 text-sm leading-7 text-white/75">Küçük keşifler, özenle seçilmiş ürünler ve güzel bir alışveriş deneyimi.</p>
             </div>
 
@@ -32,39 +32,45 @@
                     <div class="grid gap-4 sm:grid-cols-2">
                         <div class="flex flex-col gap-2">
                             <label for="register-first-name" class="text-sm font-semibold">Ad</label>
-                            <input id="first_name" name="first_name" type="text" autocomplete="given-name" placeholder="Adın" class="form-field" required>
+                            <input id="first_name" name="first_name" type="text" autocomplete="given-name" placeholder="Adın" class="form-field">
                         </div>
                         <div class="flex flex-col gap-2">
                             <label for="register-last-name" class="text-sm font-semibold">Soyad</label>
-                            <input id="last_name" name="last_name" type="text" autocomplete="family-name" placeholder="Soyadın" class="form-field" required>
+                            <input id="last_name" name="last_name" type="text" autocomplete="family-name" placeholder="Soyadın" class="form-field">
                         </div>
                     </div>
 
                     <div class="flex flex-col gap-2">
                         <label for="register-username" class="text-sm font-semibold">Kullanıcı adı</label>
-                        <input id="username" name="username" type="text" autocomplete="username" placeholder="Kullanıcı adın" class="form-field" required>
+                        <input id="username" name="username" type="text" autocomplete="username" placeholder="Kullanıcı adın" class="form-field">
                     </div>
 
                     <div class="flex flex-col gap-2">
                         <label for="register-email" class="text-sm font-semibold">E-posta</label>
-                        <input id="email" name="email" type="email" autocomplete="email" placeholder="ornek@mail.com" class="form-field" required>
+                        <input id="email" name="email" type="email" autocomplete="email" placeholder="ornek@mail.com" class="form-field">
                     </div>
 
                     <div class="grid gap-4 sm:grid-cols-2">
                         <div class="flex flex-col gap-2">
                             <label for="register-password" class="text-sm font-semibold">Şifre</label>
-                            <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Şifreni oluştur" class="form-field" required>
+                            <input id="password" name="password" type="password" placeholder="Şifreni oluştur" class="form-field">
                         </div>
+
                         <div class="flex flex-col gap-2">
-                            <label for="register-gender" class="text-sm font-semibold">Cinsiyet</label>
-                            <select id="gender" name="gender" class="form-field" required>
-                                <option value="" selected disabled>Seç</option>
-                                <option value="Female">Kadın</option>
-                                <option value="Male">Erkek</option>
-                                <option value="Other">Diğer</option>
-                                <option value="UNKNOWN">Belirtmek istemiyorum</option>
-                            </select>
+                            <label for="register-password-repeat" class="text-sm font-semibold">Şifre</label>
+                            <input id="password_confirmation" name="password_confirmation" type="password" placeholder="Şifreni doğrula" class="form-field">
                         </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label for="register-gender" class="text-sm font-semibold">Cinsiyet</label>
+                        <select id="gender" name="gender" class="form-field">
+                            <option value="" selected disabled>Seç</option>
+
+                            @foreach(\App\Enums\GenderEnum::options() as $key => $label)
+                                <option value="{{ $key }}">{{ $label }}</option>
+                            @endforeach
+                        </select>
                     </div>
 
                     <button type="submit" class="btn-primary mt-2 w-full">Üye ol <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>

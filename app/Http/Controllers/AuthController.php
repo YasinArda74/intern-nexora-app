@@ -18,30 +18,44 @@ use LogicException;
 
 class AuthController extends Controller
 {
-    public function getLogin()
+    public function getLogin(): View
     {
         return view('auth.login');
     }
 
-    public function postLogin(LoginRequest $request){
+    public function postLogin(LoginRequest $request)
+    {
         $credentials = $request->validated();
+
         if (Auth::attempt(['username' => $credentials['username'] , 'password'=>$credentials['password']])) {
             $request->session()->regenerate();
             return redirect()->route('home');
         }
     }
-    public function getLogout(){
+
+    public function getLogout()
+    {
         Auth::logout();
-        return redirect()->intended('/login');
+
+        return redirect()->intended(
+            route('login')
+        );
     }
-    public function getRegister(){
+
+    public function getRegister(): View
+    {
         return view('auth.register');
     }
-    public function postRegister(RegisterRequest $request){
+
+    public function postRegister(RegisterRequest $request)
+    {
         $inputs = $request->validated();
+
         $user = User::query()->create($inputs);
+
         Auth::login($user);
-        return redirect()->intended('/');
+
+        return redirect()->intended();
 
     }
 

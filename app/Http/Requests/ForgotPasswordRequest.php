@@ -11,24 +11,10 @@ class ForgotPasswordRequest extends FormRequest
         return true;
     }
 
-    /**
-     * @return array<string, array<int, string>>
-     */
     public function rules(): array
     {
         return [
             'email' => ['required', 'email'],
-        ];
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    public function messages(): array
-    {
-        return [
-            'email.required' => __('validation.custom.email.required', [], 'tr'),
-            'email.email' => __('validation.custom.email.email', [], 'tr'),
         ];
     }
 }
