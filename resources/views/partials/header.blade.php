@@ -24,12 +24,20 @@
         <nav class="ml-auto flex items-center gap-4 text-sm sm:gap-6" aria-label="Hesap ve alışveriş">
             <a href="{{ route('profile') }}" class="flex items-center gap-2 transition hover:text-clay">
                 <i class="fa-regular fa-user text-base" aria-hidden="true"></i>
-                <span class="hidden sm:inline">Hesabım</span>
+                @auth
+                    <span class="hidden sm:inline">{{Auth::user()->username}}</span>
+                @endauth
+                @guest
+                    <span class="hidden sm:inline">Giriş Yap/Kayıt Ol</span>
+                @endguest
             </a>
-            <a href="{{ route('favorites') }}" class="flex items-center gap-2 transition hover:text-clay">
-                <i class="fa-regular fa-heart text-base" aria-hidden="true"></i>
-                <span class="hidden sm:inline">Favoriler</span>
-            </a>
+            @auth
+                <a href="{{ route('favorites') }}" class="flex items-center gap-2 transition hover:text-clay">
+                    <i class="fa-regular fa-heart text-base" aria-hidden="true"></i>
+                    <span class="hidden sm:inline">Favoriler</span>
+                </a>
+            @endauth
+
             <a href="{{ route('sepet') }}" class="flex items-center gap-2 transition hover:text-clay">
                 <i class="fa-solid fa-bag-shopping text-base" aria-hidden="true"></i>
                 <span class="hidden sm:inline">Sepetim</span>

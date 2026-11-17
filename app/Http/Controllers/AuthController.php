@@ -1,0 +1,123 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\ForgotPasswordRequest;
+use App\Http\Requests\LoginRequest;
+use App\Http\Requests\RegisterRequest;
+use App\Http\Requests\ResetPasswordRequest;
+use App\Models\User;
+use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
+use LogicException;
+
+class AuthController extends Controller
+{
+    public function getLogin(): View
+    {
+        return view('auth.login');
+    }
+
+    public function postLogin(LoginRequest $request)
+    {
+        $credentials = $request->validated();
+
+        if (Auth::attempt(['username' => $credentials['username'] , 'password'=>$credentials['password']])) {
+            $request->session()->regenerate();
+            return redirect()->route('home');
+        }
+    }
+
+    public function getLogout()
+    {
+        Auth::logout();
+
+        return redirect()->intended(
+            route('login')
+        );
+    }
+
+    public function getRegister(): View
+    {
+        return view('auth.register');
+    }
+
+    public function postRegister(RegisterRequest $request)
+    {
+        $inputs = $request->validated();
+
+        $user = User::query()->create($inputs);
+
+        Auth::login($user);
+
+        return redirect()->intended();
+
+    }
+
+    public function getForgotPassword(): View
+    {
+        return view('auth.forgot-password');
+    }
+
+    public function postForgotPassword(ForgotPasswordRequest $request): RedirectResponse
+    {
+        $validated = $request->validated();
+
+        $status = Password::sendResetLink($validated);
+
+        if (! in_array($status, [
+            Password::ResetLinkSent,
+            Password::InvalidUser,
+            Password::ResetThrottled,
+        ], true)) {
+            throw new LogicException('Unexpected password reset link status.');
+        }
+
+        return back()->with(
+            'status',
+            'Bu e-posta bir hesaba kayıtlıysa şifre yenileme bağlantısı gönderilecektir. Yakın zamanda istek yaptıysan lütfen biraz bekle.',
+        );
+    }
+
+    public function getResetPassword(Request $request, string $token): View
+    {
+        return view('auth.reset-password', [
+            'token' => $token,
+            'email' => $request->query('email'),
+        ]);
+    }
+
+    public function postResetPassword(ResetPasswordRequest $request): RedirectResponse
+    {
+        $validated = $request->validated();
+
+        $status = Password::reset(
+            $validated,
+            function (User $user, string $password): void {
+                $user->forceFill([
+                    'password' => $password,
+                    'remember_token' => Str::random(60),
+                ])->save();
+
+                event(new PasswordReset($user));
+            },
+        );
+
+        if ($status === Password::PasswordReset) {
+            return redirect()->route('login')->with('status', 'Şifren başarıyla yenilendi. Yeni şifrenle giriş yapabilirsin.');
+        }
+
+        if (in_array($status, [Password::InvalidToken, Password::InvalidUser], true)) {
+            return back()
+                ->withErrors(['email' => 'Şifre yenileme bağlantısı geçersiz veya süresi dolmuş.'])
+                ->withInput(['email' => $validated['email']]);
+        }
+
+        throw new LogicException('Unexpected password reset status.');
+    }
+}
