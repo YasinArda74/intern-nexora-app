@@ -4,6 +4,12 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('test', function () {
+    $category = \App\Models\Category::query()->with(['children', 'parents'])->find(3);
+
+    dd($category->toArray());
+});
+
 Route::get('/', function () {
     return view('home');
 })->name('home');
