@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -29,6 +30,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', function () {
         return view('profile');
     })->name('profile');
+});
+Route::middleware('role:admin')->group(function () {
+    Route::get('/profile/categories', [CategoryController::class, 'index'])->name('profileCategories');
+    Route::post('/profile/categories', [CategoryController::class, 'addCategory']);
+    Route::post('/profile/categories/import', [CategoryController::class, 'importCategories'])->name('importCategories');
+    Route::get('/profile/categories/import/template', [CategoryController::class, 'downloadCategoryImportTemplate'])->name('categoryImportTemplate');
+    Route::get('/profile/categories/{category}/edit', [CategoryController::class, 'editCategory'])->name('editCategories');
+    Route::put('/profile/categories/{category}', [CategoryController::class, 'updateCategory'])->name('updateCategories');
+    Route::delete('/profile/categories/{category}', [CategoryController::class, 'deleteCategory'])->name('deleteCategories');
 });
 
 // Auth Routes

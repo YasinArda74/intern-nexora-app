@@ -11,7 +11,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
     @vite('resources/js/app.js')
 </head>
-<body class="min-h-screen">
+<body class="@yield('body-class', 'min-h-screen')">
     @include('partials.header')
 
     <main class="mx-auto min-h-[65vh] max-w-7xl px-5 py-8 sm:py-10">
