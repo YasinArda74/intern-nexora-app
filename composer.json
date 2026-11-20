@@ -9,9 +9,9 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
         "laravel/framework": "^13.17",
-        "laravel/telescope": "^5.28",
+        "laravel/horizon": "^5.52",
         "laravel/tinker": "^3.0",
         "maatwebsite/excel": "^4.0",
         "spatie/laravel-medialibrary": "^11.23",
@@ -19,6 +19,7 @@
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^3.8",
+        "laravel/telescope": "^5.29",
         "fakerphp/faker": "^1.23",
         "laravel/boost": "^2.2",
         "laravel/pail": "^1.2.5",
@@ -80,7 +81,9 @@
     },
     "extra": {
         "laravel": {
-            "dont-discover": []
+            "dont-discover": [
+                "laravel/telescope"
+            ]
         }
     },
     "config": {
