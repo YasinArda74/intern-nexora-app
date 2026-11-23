@@ -6,7 +6,9 @@
 
 @section('content')
     <nav class="breadcrumb" aria-label="İçerik yolu">
-        <a href="/profile">Hesabım</a>
+        <a href="{{route('profile')}}">Hesabım</a>
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        <a href="{{route('profile.management.index')}}">Yönetim Paneli</a>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         <strong>Kategori yönetimi</strong>
     </nav>

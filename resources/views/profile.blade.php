@@ -13,9 +13,9 @@
         </div>
         <div class="flex flex-wrap gap-3">
             @role('admin')
-                <a href="{{ route('profile.categories.index') }}" class="button">
-                    <i class="fa-solid fa-tags" aria-hidden="true"></i>
-                    Kategorileri yönet
+                <a href="{{ route('profile.management.index') }}" class="button">
+                    <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+                    Yönetim Paneli
                 </a>
             @endrole
             <a href="{{ route('logout') }}" class="button button-secondary">
@@ -40,9 +40,6 @@
                 <a href="/profile"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Adreslerim</a>
                 <a href="#"><i class="fa-solid fa-credit-card" aria-hidden="true"></i>Ödeme yöntemlerim</a>
                 <a href="{{ route('favorites') }}"><i class="fa-regular fa-heart" aria-hidden="true"></i>Favorilerim</a>
-                @role('admin')
-                    <a href="{{ route('profile.categories.index') }}"><i class="fa-solid fa-tags" aria-hidden="true"></i>Kategori yönetimi</a>
-                @endrole
             </nav>
         </aside>
 
@@ -66,14 +63,6 @@
                     <span>Hesap bilgilerini güncelle</span>
                     <small>Görüntüle <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
                 </a>
-                @role('admin')
-                    <a href="{{ route('profile.categories.index') }}" class="shortcut-card">
-                        <i class="fa-solid fa-tags shortcut-icon" aria-hidden="true"></i>
-                        <strong>Kategori yönetimi</strong>
-                        <span>Kategorileri ekle ve düzenle</span>
-                        <small>Görüntüle <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
-                    </a>
-                @endrole
             </div>
 
             <section class="last-order">
