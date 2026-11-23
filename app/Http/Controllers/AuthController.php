@@ -27,8 +27,9 @@ class AuthController extends Controller
     {
         $credentials = $request->validated();
 
-        if (Auth::attempt(['username' => $credentials['username'] , 'password'=>$credentials['password']])) {
+        if (Auth::attempt(['username' => $credentials['username'], 'password' => $credentials['password']])) {
             $request->session()->regenerate();
+
             return redirect()->route('home');
         }
     }

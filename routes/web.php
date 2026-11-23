@@ -1,7 +1,15 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
+use App\Models\Category;
 use Illuminate\Support\Facades\Route;
+
+Route::get('test', function () {
+    $category = Category::query()->with(['children', 'parents'])->find(3);
+
+    dd($category->toArray());
+});
 
 Route::get('/', function () {
     return view('home');
@@ -11,13 +19,11 @@ Route::get('/category', function () {
     return view('category');
 })->name('category');
 
-
 Route::get('/urun-detay', function () {
     return view('product');
 })->name('detay');
 
 Route::middleware('auth')->group(function () {
-
     Route::get('/favorites', function () {
         return view('favorites');
     })->name('favorites');
@@ -29,6 +35,30 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', function () {
         return view('profile');
     })->name('profile');
+});
+
+// Profile Routes
+Route::middleware('auth')->prefix('profile')->as('profile.')->group(function () {
+    // region Categories Routes
+    Route::middleware('role:admin')
+        ->controller(CategoryController::class)
+        ->prefix('categories')
+        ->as('categories.')
+        ->group(function () {
+            Route::get('/', 'getIndex')->name('index');
+
+            Route::get('create', 'getCreate')->name('create');
+            Route::post('create', 'postCreate');
+
+            Route::post('import', 'importCategories')->name('import');
+            Route::get('download/template', 'downloadCategoryImportTemplate')->name('download.sample_excel');
+
+            Route::get('{category}/edit', 'getDetail')->name('detail');
+            Route::put('{category}/update', 'putUpdate')->name('update');
+
+            Route::delete('{category}/delete', 'getDelete')->name('delete');
+        });
+    // endregion
 });
 
 // Auth Routes

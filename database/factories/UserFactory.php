@@ -22,7 +22,7 @@ class UserFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => Hash::make('password'),
-            'gender' =>fake()->randomElement(GenderEnum::class),
+            'gender' => fake()->randomElement(GenderEnum::class),
             'is_active' => true,
             'remember_token' => Str::random(10),
         ];
