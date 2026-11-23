@@ -48,7 +48,7 @@ class CategoryController extends Controller
 
         return redirect()
             ->route('profile.categories.index')
-            ->with('status', 'Kategori başarıyla eklendi.');
+            ->with('status', trans('Category added successfully.'));
     }
 
     public function importCategories(ImportCategoriesRequest $request): RedirectResponse
@@ -65,7 +65,7 @@ class CategoryController extends Controller
 
         return redirect()
             ->route('profile.categories.index')
-            ->with('status', 'Kategoriler başarıyla içe aktarıldı.');
+            ->with('status', trans('Categories have been successfully imported.'));
     }
 
     public function downloadCategoryImportTemplate(): BinaryFileResponse
@@ -96,7 +96,7 @@ class CategoryController extends Controller
 
         return redirect()
             ->route('profile.categories.index')
-            ->with('status', 'Kategori başarıyla güncellendi.');
+            ->with('status', trans('The category has been successfully updated.'));
     }
 
     public function getDelete(Category $category): RedirectResponse
@@ -104,14 +104,14 @@ class CategoryController extends Controller
         if ($category->children()->exists()) {
             return redirect()
                 ->route('profile.categories.index')
-                ->with('error', 'Alt kategorileri olan kategori silinemez.');
+                ->with('error', trans('A category that has subcategories cannot be deleted.'));
         }
 
         $category->delete();
 
         return redirect()
             ->route('profile.categories.index')
-            ->with('status', 'Kategori başarıyla silindi.');
+            ->with('status', trans('Category successfully deleted.'));
     }
 
     /**

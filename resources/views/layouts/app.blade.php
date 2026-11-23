@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -66,11 +66,11 @@
         <div class="confirm-modal-backdrop" data-confirm-dismiss></div>
         <div class="confirm-modal-panel" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-message">
             <span class="confirm-modal-icon" aria-hidden="true"><i class="fa-solid fa-trash"></i></span>
-            <h2 id="confirm-modal-title" data-confirm-title>Emin misiniz?</h2>
+            <h2 id="confirm-modal-title" data-confirm-title>@lang('Are you sure?')</h2>
             <p id="confirm-modal-message" data-confirm-message></p>
             <div class="confirm-modal-actions">
-                <button type="button" class="confirm-modal-button confirm-modal-button-secondary" data-confirm-dismiss>Vazgeç</button>
-                <button type="button" class="confirm-modal-button confirm-modal-button-danger" data-confirm-accept>Onayla</button>
+                <button type="button" class="confirm-modal-button confirm-modal-button-secondary" data-confirm-dismiss>@lang('Cancel')</button>
+                <button type="button" class="confirm-modal-button confirm-modal-button-danger" data-confirm-accept>@lang('Confirm')</button>
             </div>
         </div>
     </div>
