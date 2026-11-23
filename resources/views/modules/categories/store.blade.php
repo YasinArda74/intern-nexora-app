@@ -1,27 +1,27 @@
 @extends('layouts.app')
 
-@section('title', $category->exists ? 'Kategori düzenle' : 'Yeni kategori')
+@section('title', $category->exists ? trans('Edit category') : trans('New category'))
 
 @section('body-class', 'min-h-screen account-page')
 
 @section('content')
-    <nav class="breadcrumb" aria-label="İçerik yolu">
-        <a href="/profile">Hesabım</a>
+    <nav class="breadcrumb" aria-label="@lang('Breadcrumb')">
+        <a href="/profile">@lang('My account')</a>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        <a href="{{ route('profile.categories.index') }}">Kategori yönetimi</a>
+        <a href="{{ route('profile.categories.index') }}">@lang('Category management')</a>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        <strong>{{ $category->exists ? 'Kategori düzenle' : 'Yeni kategori' }}</strong>
+        <strong>{{ $category->exists ? trans('Edit category') : trans('New category') }}</strong>
     </nav>
 
     <header class="page-heading">
         <div>
-            <p class="eyebrow">Kategori yönetimi</p>
-            <h1>{{ $category->exists ? 'Kategoriyi düzenle' : 'Yeni kategori' }}</h1>
+            <p class="eyebrow">@lang('Category management')</p>
+            <h1>{{ $category->exists ? trans('Edit category') : trans('New category') }}</h1>
             @if ($category->exists)
-                <p class="intro">{{ $category->name }} kategorisinin bilgilerini güncelle.</p>
-                <p class="category-parent">URL adresi kategori adından otomatik oluşturulur: {{ $category->slug }}</p>
+                <p class="intro">@lang('Update the details for the :category category.', ['category' => $category->name])</p>
+                <p class="category-parent">@lang('The URL is generated automatically from the category name:') {{ $category->slug }}</p>
             @else
-                <p class="intro">Kategori bilgilerini doldur. URL adresi adından otomatik oluşur.</p>
+                <p class="intro">@lang('Enter the category details. The URL is generated automatically from its name.')</p>
             @endif
         </div>
     </header>
@@ -30,12 +30,12 @@
         <div class="panel-heading">
             <span class="panel-icon"><i class="fa-solid {{ $category->exists ? 'fa-pen' : 'fa-plus' }}" aria-hidden="true"></i></span>
             <div>
-                <h2 id="edit-category-title">Kategori bilgileri</h2>
-                <p>{{ $category->exists ? 'Değişikliklerini kaydetmek için formu gönder.' : 'Yeni kategoriyi kaydetmek için formu gönder.' }}</p>
+                <h2 id="edit-category-title">@lang('Category details')</h2>
+                <p>{{ $category->exists ? trans('Submit the form to save your changes.') : trans('Submit the form to save the new category.') }}</p>
             </div>
         </div>
 
-        <form action="{{ $category->exists ? route('profile.categories.update', $category) : route('profile.categories.index') }}" method="POST">
+        <form action="{{ $category->exists ? route('profile.categories.update', $category) : route('profile.categories.create') }}" method="POST">
             @csrf
             @if ($category->exists)
                 @method('PUT')
@@ -43,8 +43,8 @@
 
             <div class="form-fields">
                 <div class="field">
-                    <label for="category-name">Kategori adı</label>
-                    <input id="category-name" name="name" type="text" value="{{ old('name', $category->name) }}" placeholder="Örn. Ev &amp; Yaşam">
+                    <label for="category-name">@lang('Category name')</label>
+                    <input id="category-name" name="name" type="text" value="{{ old('name', $category->name) }}" placeholder="@lang('e.g. Home & Living')">
                     @error('name')
                     <span class="field-error">{{ $message }}</span>
                     @enderror
@@ -60,12 +60,12 @@
                 @endphp
 
                 <div class="field">
-                    <label for="category-parents">Üst kategoriler</label>
-                    <p class="field-hint">Yazdıkça eşleşen kategoriler listelenir. Hiçbiri seçilmezse bu kayıt ana kategori olur.</p>
+                    <label for="category-parents">@lang('Parent categories')</label>
+                    <p class="field-hint">@lang('Matching categories appear as you type. If none are selected, this will be a root category.')</p>
                     @if ($parentCategories->isEmpty())
-                        <p class="parent-options-empty">Seçilebilecek başka kategori yok.</p>
+                        <p class="parent-options-empty">@lang('There are no other categories to select.')</p>
                     @else
-                        <select id="category-parents" name="parent_slugs[]" multiple data-tom-select='{"searchAsYouType":true}' placeholder="Üst kategori ara">
+                        <select id="category-parents" name="parent_slugs[]" multiple data-tom-select='{"searchAsYouType":true}' placeholder="@lang('Search parent categories')">
                             @foreach ($parentCategories as $parentCategory)
                                 <option value="{{ $parentCategory->slug }}" @selected(in_array($parentCategory->slug, $selectedParentSlugs, true))>
                                     {{ $parentCategory->name }}
@@ -84,8 +84,8 @@
                 </div>
 
                 <div class="field">
-                    <label for="category-description">Açıklama</label>
-                    <textarea id="category-description" name="description" placeholder="Bu kategorideki ürünleri kısaca tanımla.">{{ old('description', $category->description) }}</textarea>
+                    <label for="category-description">@lang('Description')</label>
+                    <textarea id="category-description" name="description" placeholder="@lang('Briefly describe the products in this category.')">{{ old('description', $category->description) }}</textarea>
                     @error('description')
                     <span class="field-error">{{ $message }}</span>
                     @enderror
@@ -93,10 +93,10 @@
             </div>
 
             <div class="edit-actions">
-                <a href="{{ route('profile.categories.index') }}" class="button button-secondary">Vazgeç</a>
+                <a href="{{ route('profile.categories.index') }}" class="button button-secondary">@lang('Cancel')</a>
                 <button type="submit" class="button">
                     <i class="fa-solid {{ $category->exists ? 'fa-check' : 'fa-plus' }}" aria-hidden="true"></i>
-                    {{ $category->exists ? 'Değişiklikleri kaydet' : 'Kategori ekle' }}
+                    {{ $category->exists ? trans('Save changes') : trans('Add category') }}
                 </button>
             </div>
         </form>

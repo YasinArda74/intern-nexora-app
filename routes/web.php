@@ -3,6 +3,8 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Models\Category;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('test', function () {
@@ -22,6 +24,16 @@ Route::get('/category', function () {
 Route::get('/urun-detay', function () {
     return view('product');
 })->name('detay');
+
+Route::post('/locale', function (Request $request): RedirectResponse {
+    $validated = $request->validate([
+        'locale' => ['required', 'string', 'in:tr,en'],
+    ]);
+
+    $request->session()->put('locale', $validated['locale']);
+
+    return redirect()->back(fallback: route('home'));
+})->name('locale.switch');
 
 Route::middleware('auth')->group(function () {
     Route::get('/favorites', function () {

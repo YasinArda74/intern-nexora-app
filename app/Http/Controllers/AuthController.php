@@ -81,7 +81,7 @@ class AuthController extends Controller
 
         return back()->with(
             'status',
-            'Bu e-posta bir hesaba kayıtlıysa şifre yenileme bağlantısı gönderilecektir. Yakın zamanda istek yaptıysan lütfen biraz bekle.',
+            trans('If this email is registered to an account, a password reset link will be sent. If you have made a request recently, please wait a moment.'),
         );
     }
 
@@ -110,12 +110,12 @@ class AuthController extends Controller
         );
 
         if ($status === Password::PasswordReset) {
-            return redirect()->route('login')->with('status', 'Şifren başarıyla yenilendi. Yeni şifrenle giriş yapabilirsin.');
+            return redirect()->route('login')->with('status', trans('Your password has been successfully reset. You can log in using your new password.'));
         }
 
         if (in_array($status, [Password::InvalidToken, Password::InvalidUser], true)) {
             return back()
-                ->withErrors(['email' => 'Şifre yenileme bağlantısı geçersiz veya süresi dolmuş.'])
+                ->withErrors(['email' => trans('The password reset link is invalid or has expired.')])
                 ->withInput(['email' => $validated['email']]);
         }
 

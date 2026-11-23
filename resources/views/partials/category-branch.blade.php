@@ -14,7 +14,7 @@
                     aria-controls="{{ $childrenId }}"
                 >
                     <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-                    <span class="sr-only">{{ $category->name }} alt kategorileri</span>
+                    <span class="sr-only">{{ trans(':category subcategories', ['category' => $category->name]) }}</span>
                 </button>
             @else
                 <span class="category-toggle is-static" aria-hidden="true"></span>
@@ -30,25 +30,25 @@
                 </span>
             </div>
             <span class="category-kind">
-                {{ count($lineage) === 0 ? 'Ana kategori' : 'Alt kategori' }}
+                {{ count($lineage) === 0 ? trans('Root category') : trans('Subcategory') }}
                 @if ($hasChildren)
-                    · {{ $category->children->count() }} alt
+                    · {{ trans(':count subcategories', ['count' => $category->children->count()]) }}
                 @endif
             </span>
             <div class="category-actions">
-                <a href="{{ route('profile.categories.detail', $category) }}" class="icon-button" aria-label="{{ $category->name }} kategorisini düzenle">
+                <a href="{{ route('profile.categories.detail', $category) }}" class="icon-button" aria-label="{{ trans('Edit :category category', ['category' => $category->name]) }}">
                     <i class="fa-solid fa-pen" aria-hidden="true"></i>
                 </a>
                 <form
                     action="{{ route('profile.categories.delete', $category) }}"
                     method="POST"
-                    data-confirm="{{ $category->name }} kategorisini silmek istediğinize emin misiniz?"
-                    data-confirm-title="Kategoriyi sil"
-                    data-confirm-accept="Sil"
+                    data-confirm="{{ trans('Are you sure you want to delete the :category category?', ['category' => $category->name]) }}"
+                    data-confirm-title="@lang('Delete category')"
+                    data-confirm-accept="@lang('Delete')"
                 >
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="icon-button danger" aria-label="{{ $category->name }} kategorisini sil">
+                    <button type="submit" class="icon-button danger" aria-label="{{ trans('Delete :category category', ['category' => $category->name]) }}">
                         <i class="fa-solid fa-trash" aria-hidden="true"></i>
                     </button>
                 </form>
