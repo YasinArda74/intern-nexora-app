@@ -1,22 +1,22 @@
 @extends('layouts.app')
 
-@section('title', 'Kategori yönetimi')
+@section('title', trans('Category management'))
 
 @section('body-class', 'min-h-screen account-page')
 
 @section('content')
-    <nav class="breadcrumb" aria-label="İçerik yolu">
-        <a href="{{route('profile')}}">Hesabım</a>
+    <nav class="breadcrumb" aria-label="@lang('Breadcrumb')">
+        <a href="{{route('profile')}}">@lang('My account')</a>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         <a href="{{route('profile.management.index')}}">Yönetim Paneli</a>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        <strong>Kategori yönetimi</strong>
+        <strong>@lang('Category management')</strong>
     </nav>
 
     <header class="page-heading">
         <div>
-            <p class="eyebrow">Mağaza düzeni</p>
-            <h1>Kategori yönetimi</h1>
+            <p class="eyebrow">@lang('Store organization')</p>
+            <h1>@lang('Category management')</h1>
         </div>
     </header>
 
@@ -24,8 +24,8 @@
         <div class="import-bar-intro">
             <span class="panel-icon"><i class="fa-solid fa-file-import" aria-hidden="true"></i></span>
             <div>
-                <h2 id="import-category-title">Excel'den aktar</h2>
-                <p><code>name</code> ve <code>description</code> sütunları yeterli. Slug adından oluşur.</p>
+                <h2 id="import-category-title">@lang('Import from Excel')</h2>
+                <p>@lang('The :name and :description columns are enough. The slug is generated from the name.', ['name' => 'name', 'description' => 'description'])</p>
             </div>
         </div>
 
@@ -33,15 +33,15 @@
             @csrf
             <a href="{{ route('profile.categories.download.sample_excel') }}" class="button button-secondary">
                 <i class="fa-solid fa-download" aria-hidden="true"></i>
-                Örnek
+                @lang('Sample')
             </a>
             <div class="field">
-                <label class="sr-only" for="category-import-file">Excel dosyası</label>
+                <label class="sr-only" for="category-import-file">@lang('Excel file')</label>
                 <input id="category-import-file" name="file" type="file" accept=".xlsx,.xls" required>
             </div>
             <button type="submit" class="button">
                 <i class="fa-solid fa-file-import" aria-hidden="true"></i>
-                İçe aktar
+                @lang('Import')
             </button>
         </form>
     </section>
@@ -49,12 +49,12 @@
     <section aria-labelledby="category-list-title">
         <div class="list-heading">
             <div>
-                <h2 id="category-list-title">Mevcut kategoriler</h2>
-                <p>Alt kategorisi olan satırlar kapalı durur. Görmek için satırı aç.</p>
+                <h2 id="category-list-title">@lang('Existing categories')</h2>
+                <p>@lang('Rows with subcategories are collapsed. Expand a row to view them.')</p>
             </div>
             <a href="{{ route('profile.categories.create') }}" class="button button-compact">
                 <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                Yeni kategori
+                @lang('New category')
             </a>
         </div>
 
@@ -66,9 +66,9 @@
                 ])
             @empty
                 @if ($categoryCount > 0)
-                    <p class="empty-state">Kategoriler bir döngü oluşturduğu için ana kategori bulunamadı. Üst kategori bağlantısını düzenle.</p>
+                    <p class="empty-state">@lang('No root category was found because the categories form a cycle. Edit the parent category links.')</p>
                 @else
-                    <p class="empty-state">Henüz kategori eklenmemiş. İlk kategorini Yeni kategori düğmesinden ekleyebilirsin.</p>
+                    <p class="empty-state">@lang('No categories have been added yet. Add your first one using the New category button.')</p>
                 @endif
             @endforelse
         </div>

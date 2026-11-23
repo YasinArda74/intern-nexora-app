@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Giriş yap')
+@section('title', trans('Sign in'))
 
 @section('content')
     <section class="mx-auto grid max-w-5xl overflow-hidden rounded-[2rem] border border-soft surface shadow-sm lg:grid-cols-[.9fr_1.1fr]">
@@ -13,46 +13,46 @@
             </a>
 
             <div class="relative max-w-sm">
-                <p class="eyebrow text-sage">Yeniden hoş geldin</p>
-                <h1 class="mt-4 font-display text-4xl leading-tight">Güzel seçimlerine kaldığın yerden devam et.</h1>
-                <p class="mt-4 text-sm leading-7 text-white/75">Sana özel seçkiler ve favorilerin bir tık uzağında.</p>
+                <p class="eyebrow text-sage">@lang('Welcome back')</p>
+                <h1 class="mt-4 font-display text-4xl leading-tight">@lang('Pick up where you left off with great finds.')</h1>
+                <p class="mt-4 text-sm leading-7 text-white/75">@lang('Your personalized picks and favorites are just a click away.')</p>
             </div>
 
-            <p class="relative text-xs text-white/60">İyi seçimler, güzel yaşamlar.</p>
+            <p class="relative text-xs text-white/60">@lang('Good choices, better living.')</p>
         </div>
 
         <div class="flex items-center px-6 py-10 sm:px-12 lg:px-14">
             <div class="mx-auto w-full max-w-md">
-                <p class="eyebrow text-clay">Hesabına eriş</p>
-                <h2 class="mt-3 font-display text-3xl sm:text-4xl">Giriş yap</h2>
-                <p class="mt-3 text-sm leading-6 text-muted">Nexora deneyimine devam etmek için bilgilerini gir.</p>
+                <p class="eyebrow text-clay">@lang('Access your account')</p>
+                <h2 class="mt-3 font-display text-3xl sm:text-4xl">@lang('Sign in')</h2>
+                <p class="mt-3 text-sm leading-6 text-muted">@lang('Enter your details to continue your Nexora experience.')</p>
 
                 <form class="mt-8 flex flex-col gap-5" action="{{route('login')}}" method="POST">
                     @csrf
                     <div class="flex flex-col gap-2">
-                        <label for="username" class="text-sm font-semibold">Kullanıcı Adı</label>
-                        <input id="username" name="username"  autocomplete="username" placeholder="örn:ahmet31" class="form-field" required>
+                        <label for="username" class="text-sm font-semibold">@lang('Username')</label>
+                        <input id="username" name="username" autocomplete="username" placeholder="@lang('example:ahmet31')" class="form-field" required>
                     </div>
 
                     <div class="flex flex-col gap-2">
                         <div class="flex items-center justify-between gap-3">
-                            <label for="password" class="text-sm font-semibold">Şifre</label>
-                            <a href="{{ route('password.request') }}" class="text-xs font-medium text-muted transition hover:text-forest">Şifreni mi unuttun?</a>
+                            <label for="password" class="text-sm font-semibold">@lang('Password')</label>
+                            <a href="{{ route('password.request') }}" class="text-xs font-medium text-muted transition hover:text-forest">@lang('Forgot your password?')</a>
                         </div>
-                        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Şifreni gir" class="form-field" required>
+                        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="@lang('Enter your password')" class="form-field" required>
                     </div>
 
                     <label class="flex items-center gap-2.5 text-sm text-muted">
                         <input type="checkbox" name="remember" class="size-4 accent-forest">
-                        Beni hatırla
+                        @lang('Remember me')
                     </label>
 
-                    <button type="submit" class="btn-primary w-full">Giriş yap <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                    <button type="submit" class="btn-primary w-full">@lang('Sign in') <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
                 </form>
 
                 <p class="mt-7 text-center text-sm text-muted">
-                    Henüz hesabın yok mu?
-                    <a href="{{ route('register') }}" class="font-semibold text-forest underline decoration-forest/30 underline-offset-4 transition hover:text-clay">Üye ol</a>
+                    @lang('New to Nexora?')
+                    <a href="{{ route('register') }}" class="font-semibold text-forest underline decoration-forest/30 underline-offset-4 transition hover:text-clay">@lang('Sign up')</a>
                 </p>
             </div>
         </div>

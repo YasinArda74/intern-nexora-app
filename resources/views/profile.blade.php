@@ -1,15 +1,15 @@
 @extends('layouts.app')
 
-@section('title', 'Hesabım')
+@section('title', trans('My account'))
 
 @section('body-class', 'min-h-screen account-page')
 
 @section('content')
     <header class="profile-heading">
         <div>
-            <p class="eyebrow">Kişisel alanın</p>
-            <h1>Hesabım</h1>
-            <p class="intro">Hesap bilgilerini, siparişlerini ve tercihlerini kolayca yönet.</p>
+            <p class="eyebrow">@lang('Your personal space')</p>
+            <h1>@lang('My account')</h1>
+            <p class="intro">@lang('Easily manage your account details, orders, and preferences.')</p>
         </div>
         <div class="flex flex-wrap gap-3">
             @role('admin')
@@ -20,7 +20,7 @@
             @endrole
             <a href="{{ route('logout') }}" class="button button-secondary">
                 <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
-                Çıkış yap
+                @lang('Sign out')
             </a>
         </div>
     </header>
@@ -30,8 +30,8 @@
             <div class="profile-user">
                 <span class="avatar">AY</span>
                 <span>
-                    <strong>Merhaba! {{ Auth::user()->first_name }}</strong>
-                    <small>Üyeliğin aktif</small>
+                    <strong>@lang('Hello!') {{ Auth::user()->first_name }}</strong>
+                    <small>@lang('Your membership is active')</small>
                 </span>
             </div>
             <nav class="account-nav" aria-label="Hesap menüsü">
@@ -43,36 +43,36 @@
             </nav>
         </aside>
 
-        <section class="profile-content" aria-label="Hesap özeti">
+        <section class="profile-content" aria-label="@lang('Account overview')">
             <div class="shortcut-grid">
                 <a href="/profile" class="shortcut-card">
                     <i class="fa-solid fa-box shortcut-icon" aria-hidden="true"></i>
-                    <strong>Siparişlerim</strong>
-                    <span>Son siparişlerini görüntüle</span>
-                    <small>Görüntüle <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
+                    <strong>@lang('My orders')</strong>
+                    <span>@lang('View your recent orders')</span>
+                    <small>@lang('View') <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
                 </a>
                 <a href="/profile" class="shortcut-card">
                     <i class="fa-solid fa-location-dot shortcut-icon" aria-hidden="true"></i>
-                    <strong>Adreslerim</strong>
-                    <span>Teslimat adreslerini yönet</span>
-                    <small>Görüntüle <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
+                    <strong>@lang('My addresses')</strong>
+                    <span>@lang('Manage your delivery addresses')</span>
+                    <small>@lang('View') <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
                 </a>
                 <a href="/profile" class="shortcut-card">
                     <i class="fa-solid fa-user-pen shortcut-icon" aria-hidden="true"></i>
-                    <strong>Kişisel bilgiler</strong>
-                    <span>Hesap bilgilerini güncelle</span>
-                    <small>Görüntüle <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
+                    <strong>@lang('Personal information')</strong>
+                    <span>@lang('Update your account information')</span>
+                    <small>@lang('View') <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
                 </a>
             </div>
 
             <section class="last-order">
-                <h2>Son siparişin</h2>
+                <h2>@lang('Your latest order')</h2>
                 <div class="order-summary">
                     <div>
                         <strong>#NX-2026-01482</strong>
-                        <p>Kablosuz Bluetooth Kulaklık · 2.499 TL</p>
+                        <p>{{ trans('Wireless Bluetooth Headphones') }} · 2.499 TL</p>
                     </div>
-                    <span class="order-status">Teslim edildi</span>
+                    <span class="order-status">@lang('Delivered')</span>
                 </div>
             </section>
         </section>
