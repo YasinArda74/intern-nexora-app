@@ -1,0 +1,160 @@
+.ts-wrapper {
+    width: 100%;
+}
+
+.ts-wrapper .ts-control {
+    --ts-pr-min: 12px;
+    --ts-pr-caret: 1.75rem;
+
+    display: flex;
+    align-items: center;
+    min-height: 43px;
+    border: 1px solid var(--line, #e7e8e2);
+    border-radius: 10px;
+    background: var(--surface, #fff);
+    color: var(--text, #1d2822);
+    padding: 6px 12px;
+    box-shadow: none;
+    font-size: 13px;
+    line-height: 1.4;
+    gap: 6px;
+}
+
+.ts-wrapper.multi.has-items .ts-control {
+    padding: 6px 12px;
+}
+
+.ts-wrapper.focus .ts-control,
+.ts-wrapper.dropdown-active .ts-control {
+    border-color: #718b75;
+    box-shadow: 0 0 0 3px rgb(113 139 117 / 15%);
+}
+
+.ts-wrapper .ts-control,
+.ts-wrapper .ts-control input,
+.ts-dropdown {
+    color: var(--text, #1d2822);
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+}
+
+.ts-wrapper .ts-control > input {
+    min-width: 4rem;
+    color: var(--text, #1d2822);
+}
+
+.ts-wrapper .ts-control > input::placeholder {
+    color: var(--muted, #727a73);
+}
+
+.ts-wrapper .ts-control::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid var(--muted, #727a73);
+    border-bottom: 1.5px solid var(--muted, #727a73);
+    pointer-events: none;
+    transform: translateY(-70%) rotate(45deg);
+}
+
+.ts-wrapper.dropdown-active .ts-control::after {
+    transform: translateY(-20%) rotate(225deg);
+}
+
+.ts-wrapper.multi .ts-control > .item {
+    display: inline-flex;
+    align-items: center;
+    margin: 2px 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--sage, #e8ede5);
+    color: var(--forest, #344d3d);
+    padding: 3px 4px 3px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.ts-wrapper.multi .ts-control > .item.active {
+    background: #dce6d8;
+    color: var(--forest, #344d3d);
+}
+
+.ts-wrapper.plugin-remove_button:not(.rtl) .item .remove,
+.ts-wrapper.plugin-remove_button.rtl .item .remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin-left: 4px;
+    border: 0;
+    border-radius: 999px;
+    padding: 0;
+    color: inherit;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.ts-wrapper.plugin-remove_button .item .remove:hover {
+    background: rgb(52 77 61 / 12%);
+}
+
+.field .ts-control > input,
+.field .ts-control > input:focus {
+    width: auto;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+}
+
+.ts-dropdown {
+    margin-top: 6px;
+    overflow: hidden;
+    border: 1px solid var(--line, #e7e8e2);
+    border-radius: 10px;
+    background: var(--surface, #fff);
+    box-shadow: 0 16px 36px rgb(29 40 34 / 12%);
+    z-index: 40;
+}
+
+.ts-dropdown-content {
+    max-height: 240px;
+}
+
+.ts-dropdown .option,
+.ts-dropdown .no-results,
+.ts-dropdown .create {
+    padding: 10px 12px;
+}
+
+.ts-dropdown .no-results {
+    color: var(--muted, #727a73);
+}
+
+.ts-dropdown [data-selectable].option.active {
+    background: var(--sage, #e8ede5);
+    color: var(--text, #1d2822);
+}
+
+.ts-dropdown [data-selectable].option.selected {
+    background: #edf4eb;
+    color: var(--forest, #344d3d);
+    font-weight: 700;
+}
+
+.ts-dropdown [data-selectable].option.selected.active {
+    background: #dce6d8;
+    color: var(--forest, #344d3d);
+}
+
+.ts-dropdown [data-selectable] .highlight {
+    background: rgb(194 118 91 / 28%);
+    border-radius: 2px;
+}

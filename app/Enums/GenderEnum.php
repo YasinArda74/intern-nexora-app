@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum GenderEnum : string
+enum GenderEnum: string
 {
     case MALE = 'MALE';
 
@@ -14,8 +14,6 @@ enum GenderEnum : string
 
     /**
      * Get all enum values
-     *
-     * @return array
      */
     public static function values(): array
     {
@@ -24,8 +22,6 @@ enum GenderEnum : string
 
     /**
      * Get all enum names
-     *
-     * @return array
      */
     public static function names(): array
     {
@@ -34,12 +30,10 @@ enum GenderEnum : string
 
     /**
      * Get label for the enum case
-     *
-     * @return string
      */
     public function label(): string
     {
-        return match($this) {
+        return match ($this) {
             self::MALE => trans('Male'),
             self::FEMALE => trans('Female'),
             self::UNKNOWN => trans('Unknown'),

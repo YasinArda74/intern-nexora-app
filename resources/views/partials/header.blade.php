@@ -1,12 +1,12 @@
 <div class="border-b border-soft bg-sage/70">
-    <p class="mx-auto max-w-7xl px-5 py-2 text-center text-xs font-medium text-forest">
+    <p class="mx-auto max-w-8xl px-5 py-2 text-center text-xs font-medium text-forest">
         <i class="fa-solid fa-leaf mr-2" aria-hidden="true"></i>
         500 TL ve üzeri siparişlerde kargo bizden
     </p>
 </div>
 
 <header class="surface border-b border-soft">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-5 py-5 lg:flex-nowrap">
+    <div class="mx-auto flex max-w-8xl flex-wrap items-center gap-4 px-5 py-5 lg:flex-nowrap">
         <a href="{{ route('home') }}" class="font-display text-3xl font-bold tracking-tight text-forest" aria-label="Nexora ana sayfa">
             nexora<span class="text-clay">.</span>
         </a>
@@ -46,7 +46,7 @@
     </div>
 
     <nav class="border-t border-soft" aria-label="Kategoriler">
-        <div class="mx-auto flex max-w-7xl gap-7 overflow-x-auto px-5 py-3 text-sm text-muted">
+        <div class="mx-auto flex max-w-8xl gap-7 overflow-x-auto px-5 py-3 text-sm text-muted">
             <a href="{{ route('category') }}" class="shrink-0 transition hover:text-forest">Elektronik</a>
             <a href="{{ route('category') }}" class="shrink-0 transition hover:text-forest">Moda</a>
             <a href="{{ route('category') }}" class="shrink-0 transition hover:text-forest">Ev & Yaşam</a>

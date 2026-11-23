@@ -30,10 +30,6 @@
                 <h2 class="mt-3 font-display text-3xl sm:text-4xl">Şifreni mi unuttun?</h2>
                 <p class="mt-3 text-sm leading-6 text-muted">Hesabına kayıtlı e-posta adresini yaz. Şifreni yenilemen için gereken adımları paylaşalım.</p>
 
-                @if (session('status'))
-                    <p role="status" class="mt-5 rounded-xl bg-sage px-4 py-3 text-sm text-forest">{{ session('status') }}</p>
-                @endif
-
                 <form class="mt-8 flex flex-col gap-5" action="{{ route('password.email') }}" method="POST">
                     @csrf
                     <div class="flex flex-col gap-2">

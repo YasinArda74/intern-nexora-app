@@ -1,5 +1,5 @@
 <footer class="surface border-t border-soft">
-    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
+    <div class="mx-auto flex max-w-8xl flex-col gap-6 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
         <div>
             <a href="{{ route('home') }}" class="font-display text-2xl font-bold text-forest">nexora<span class="text-clay">.</span></a>
             <p class="mt-1 text-xs text-muted">İyi seçimler, güzel yaşamlar.</p>

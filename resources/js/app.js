@@ -12,3 +12,7 @@ for (const button of document.querySelectorAll('[data-theme-toggle]')) {
         button.setAttribute('aria-label', isDark ? 'Açık temaya geç' : 'Koyu temaya geç');
     });
 }
+
+import './tom-select.js';
+import './toasts.js';
+import './confirm.js';

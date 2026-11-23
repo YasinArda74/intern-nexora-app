@@ -16,17 +16,36 @@ class CreateCategoryRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         $name = $this->input('name');
-        $parentSlug = $this->input('parent_slug');
 
         if (is_string($name)) {
             $this->merge(['slug' => Str::slug($name) ?: 'category']);
         }
 
-        $parent = is_string($parentSlug)
-            ? Category::query()->where('slug', $parentSlug)->first()
-            : null;
+        $this->merge($this->parentSelection());
+    }
 
-        $this->merge(['parent_id' => $parent?->getKey()]);
+    /**
+     * @return array{parent_slugs: array<int, mixed>, parent_ids: array<int, int>}
+     */
+    protected function parentSelection(): array
+    {
+        $parentSlugs = $this->input('parent_slugs', []);
+
+        if (! is_array($parentSlugs)) {
+            $parentSlugs = [];
+        }
+
+        $parentSlugs = array_values($parentSlugs);
+        $slugList = array_values(array_filter($parentSlugs, fn (mixed $slug): bool => is_string($slug) && $slug !== ''));
+
+        $parentIds = $slugList === []
+            ? []
+            : Category::query()->whereIn('slug', $slugList)->pluck('id')->map(fn (mixed $id): int => (int) $id)->all();
+
+        return [
+            'parent_slugs' => $parentSlugs,
+            'parent_ids' => $parentIds,
+        ];
     }
 
     public function rules(): array
@@ -35,8 +54,18 @@ class CreateCategoryRequest extends FormRequest
             'name' => ['required', 'string', 'max:255', 'unique:categories,name'],
             'slug' => ['sometimes', 'required', 'string', 'max:255', 'unique:categories,slug'],
             'description' => ['nullable', 'string', 'max:255'],
-            'parent_slug' => ['nullable', 'string', 'exists:categories,slug'],
-            'parent_id' => ['nullable', 'integer', 'exists:categories,id'],
+            'parent_slugs' => ['nullable', 'array'],
+            'parent_slugs.*' => ['string', 'distinct', 'exists:categories,slug'],
+            'parent_ids' => ['array'],
+            'parent_ids.*' => ['integer', 'exists:categories,id'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'parent_slugs.*.exists' => 'Seçilen üst kategori bulunamadı.',
+            'parent_slugs.*.distinct' => 'Aynı üst kategori birden fazla seçilemez.',
         ];
     }
 }
