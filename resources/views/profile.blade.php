@@ -13,9 +13,9 @@
         </div>
         <div class="flex flex-wrap gap-3">
             @role('admin')
-                <a href="{{ route('profile.categories.index') }}" class="button">
-                    <i class="fa-solid fa-tags" aria-hidden="true"></i>
-                    @lang('Manage categories')
+                <a href="{{ route('profile.management.index') }}" class="button">
+                    <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+                    Yönetim Paneli
                 </a>
             @endrole
             <a href="{{ route('logout') }}" class="button button-secondary">
@@ -34,15 +34,12 @@
                     <small>@lang('Your membership is active')</small>
                 </span>
             </div>
-            <nav class="account-nav" aria-label="@lang('Account menu')">
-                <a href="/profile" class="active"><i class="fa-solid fa-box" aria-hidden="true"></i>@lang('My orders')</a>
-                <a href="/profile"><i class="fa-solid fa-user" aria-hidden="true"></i>@lang('My personal information')</a>
-                <a href="/profile"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>@lang('My addresses')</a>
-                <a href="#"><i class="fa-solid fa-credit-card" aria-hidden="true"></i>@lang('My payment methods')</a>
-                <a href="{{ route('favorites') }}"><i class="fa-regular fa-heart" aria-hidden="true"></i>@lang('My favorites')</a>
-                @role('admin')
-                    <a href="{{ route('profile.categories.index') }}"><i class="fa-solid fa-tags" aria-hidden="true"></i>@lang('Category management')</a>
-                @endrole
+            <nav class="account-nav" aria-label="Hesap menüsü">
+                <a href="/profile" class="active"><i class="fa-solid fa-box" aria-hidden="true"></i>Siparişlerim</a>
+                <a href="/profile"><i class="fa-solid fa-user" aria-hidden="true"></i>Kişisel bilgilerim</a>
+                <a href="/profile"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Adreslerim</a>
+                <a href="#"><i class="fa-solid fa-credit-card" aria-hidden="true"></i>Ödeme yöntemlerim</a>
+                <a href="{{ route('favorites') }}"><i class="fa-regular fa-heart" aria-hidden="true"></i>Favorilerim</a>
             </nav>
         </aside>
 
@@ -66,14 +63,6 @@
                     <span>@lang('Update your account information')</span>
                     <small>@lang('View') <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
                 </a>
-                @role('admin')
-                    <a href="{{ route('profile.categories.index') }}" class="shortcut-card">
-                        <i class="fa-solid fa-tags shortcut-icon" aria-hidden="true"></i>
-                        <strong>@lang('Category management')</strong>
-                        <span>@lang('Add and edit categories')</span>
-                        <small>@lang('View') <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
-                    </a>
-                @endrole
             </div>
 
             <section class="last-order">

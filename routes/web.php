@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\TagController;
 use App\Models\Category;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -51,6 +52,24 @@ Route::middleware('auth')->group(function () {
 
 // Profile Routes
 Route::middleware('auth')->prefix('profile')->as('profile.')->group(function () {
+    Route::middleware('role:admin')->group(function () {
+        Route::view('management', 'modules.management.index')->name('management.index');
+
+        Route::controller(TagController::class)
+            ->prefix('tags')
+            ->as('tags.')
+            ->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::get('create', 'create')->name('create');
+                Route::post('/', 'store')->name('store');
+                Route::get('{tag}/edit', 'edit')->name('edit');
+                Route::put('{tag}', 'update')->name('update');
+                Route::delete('{tag}', 'destroy')->name('destroy');
+                Route::post('import', 'import')->name('import');
+                Route::get('download/template', 'downloadImportTemplate')->name('download.sample_excel');
+            });
+    });
+
     // region Categories Routes
     Route::middleware('role:admin')
         ->controller(CategoryController::class)

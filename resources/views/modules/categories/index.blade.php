@@ -6,7 +6,9 @@
 
 @section('content')
     <nav class="breadcrumb" aria-label="@lang('Breadcrumb')">
-        <a href="/profile">@lang('My account')</a>
+        <a href="{{route('profile')}}">@lang('My account')</a>
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        <a href="{{route('profile.management.index')}}">Yönetim Paneli</a>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         <strong>@lang('Category management')</strong>
     </nav>
