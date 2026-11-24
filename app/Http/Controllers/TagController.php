@@ -2,11 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\TagImportTemplateExport;
+use App\Http\Requests\ImportTagsRequest;
+use App\Http\Requests\TagRequest;
+use App\Imports\TagsImport;
 use App\Models\Tag;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use Maatwebsite\Excel\Facades\Excel;
+use Maatwebsite\Excel\Validators\ValidationException as ExcelValidationException;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class TagController extends Controller
 {
@@ -24,9 +29,9 @@ class TagController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(TagRequest $request): RedirectResponse
     {
-        $name = $this->validatedName($request);
+        $name = (string) $request->validated('name');
 
         Tag::query()->create([
             'name' => [
@@ -47,19 +52,42 @@ class TagController extends Controller
         ]);
     }
 
-    public function update(Request $request, Tag $tag): RedirectResponse
+    public function update(TagRequest $request, Tag $tag): RedirectResponse
     {
-        $name = $this->validatedName($request, $tag);
+        $name = (string) $request->validated('name');
 
-        $tag->name = [
-            'en' => $name,
-            'tr' => $name,
-        ];
-        $tag->save();
+        $tag->update([
+            'name' => [
+                'en' => $name,
+                'tr' => $name,
+            ],
+        ]);
 
         return redirect()
             ->route('profile.tags.index')
             ->with('status', trans('The label has been successfully updated.'));
+    }
+
+    public function import(ImportTagsRequest $request): RedirectResponse
+    {
+        try {
+            Excel::import(new TagsImport, $request->file('file'));
+        } catch (ExcelValidationException $exception) {
+            $messages = collect($exception->failures())
+                ->flatMap(fn ($failure): array => $failure->toArray())
+                ->all();
+
+            return back()->withErrors(['file' => $messages]);
+        }
+
+        return redirect()
+            ->route('profile.tags.index')
+            ->with('status', trans('Tags have been successfully imported.'));
+    }
+
+    public function downloadImportTemplate(): BinaryFileResponse
+    {
+        return Excel::download(new TagImportTemplateExport, 'tag-import-template.xlsx');
     }
 
     public function destroy(Tag $tag): RedirectResponse
@@ -69,34 +97,5 @@ class TagController extends Controller
         return redirect()
             ->route('profile.tags.index')
             ->with('status', trans('The tag was successfully deleted.'));
-    }
-
-    private function validatedName(Request $request, ?Tag $tag = null): string
-    {
-        $nameRules = [
-            'required',
-            'string',
-            'max:100',
-            'regex:/[\pL\pN]/u',
-        ];
-
-        foreach (['en', 'tr'] as $locale) {
-            $uniqueRule = Rule::unique('tags', 'name->'.$locale);
-
-            if ($tag !== null) {
-                $uniqueRule->ignore($tag->getKey());
-            }
-
-            $nameRules[] = $uniqueRule;
-        }
-
-        $validated = $request->validate([
-            'name' => $nameRules,
-        ], [
-            'name.regex' => trans('The label name must contain at least one letter or number.'),
-            'name.unique' => trans('This tag name is already in use.'),
-        ]);
-
-        return $validated['name'];
     }
 }

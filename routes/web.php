@@ -65,6 +65,8 @@ Route::middleware('auth')->prefix('profile')->as('profile.')->group(function () 
                 Route::get('{tag}/edit', 'edit')->name('edit');
                 Route::put('{tag}', 'update')->name('update');
                 Route::delete('{tag}', 'destroy')->name('destroy');
+                Route::post('import', 'import')->name('import');
+                Route::get('download/template', 'downloadImportTemplate')->name('download.sample_excel');
             });
     });
 

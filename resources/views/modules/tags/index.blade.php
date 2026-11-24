@@ -24,6 +24,32 @@
         </a>
     </header>
 
+    <section class="import-bar" aria-labelledby="import-tag-title">
+        <div class="import-bar-intro">
+            <span class="panel-icon"><i class="fa-solid fa-file-import" aria-hidden="true"></i></span>
+            <div>
+                <h2 id="import-tag-title">@lang('Import from Excel')</h2>
+                <p>Excel'de yalnızca <strong>name</strong> sütunu yeterlidir.</p>
+            </div>
+        </div>
+
+        <form class="import-bar-form" action="{{ route('profile.tags.import') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            <a href="{{ route('profile.tags.download.sample_excel') }}" class="button button-secondary">
+                <i class="fa-solid fa-download" aria-hidden="true"></i>
+                @lang('Sample')
+            </a>
+            <div class="field">
+                <label class="sr-only" for="tag-import-file">@lang('Excel file')</label>
+                <input id="tag-import-file" name="file" type="file" accept=".xlsx,.xls" required>
+            </div>
+            <button type="submit" class="button">
+                <i class="fa-solid fa-file-import" aria-hidden="true"></i>
+                @lang('Import')
+            </button>
+        </form>
+    </section>
+
     <div class="list-heading">
         <div>
             <h2>Etiketler</h2>
