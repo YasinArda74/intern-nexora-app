@@ -3,7 +3,7 @@
 @section('title', trans('Set a new password'))
 
 @section('content')
-    <section class="mx-auto grid max-w-5xl overflow-hidden rounded-[2rem] border border-soft surface shadow-sm lg:grid-cols-[.9fr_1.1fr]">
+    <section class="mx-auto grid max-w-5xl overflow-hidden rounded-[2rem] border border-line bg-surface shadow-sm lg:grid-cols-[.9fr_1.1fr]">
         <div class="relative hidden min-h-[34rem] flex-col justify-between overflow-hidden bg-forest p-10 text-white lg:flex">
             <div class="absolute -right-20 -top-20 size-72 rounded-full border border-white/10"></div>
             <div class="absolute -bottom-28 -left-20 size-80 rounded-full bg-white/5"></div>
@@ -13,7 +13,7 @@
             </a>
 
             <div class="relative max-w-sm">
-                <p class="eyebrow text-sage">@lang('Secure account')</p>
+                <x-eyebrow class="text-sage">@lang('Secure account')</x-eyebrow>
                 <h1 class="mt-4 font-display text-4xl leading-tight">@lang('Set your new password.')</h1>
                 <p class="mt-4 text-sm leading-7 text-white/75">@lang('Choose a unique, hard-to-guess password to protect your account.')</p>
             </div>
@@ -26,7 +26,7 @@
                 <span class="grid size-14 place-items-center rounded-2xl bg-sage text-xl text-forest">
                     <i class="fa-solid fa-key" aria-hidden="true"></i>
                 </span>
-                <p class="eyebrow mt-7 text-clay">@lang('Password reset')</p>
+                <x-eyebrow class="mt-7 text-clay">@lang('Password reset')</x-eyebrow>
                 <h2 class="mt-3 font-display text-3xl sm:text-4xl">@lang('Create a new password')</h2>
                 <p class="mt-3 text-sm leading-6 text-muted">@lang('Enter your email address and new password to continue.')</p>
 
@@ -44,23 +44,23 @@
 
                     <div class="flex flex-col gap-2">
                         <label for="reset-email" class="text-sm font-semibold">@lang('Email')</label>
-                        <input id="reset-email" name="email" type="email" value="{{ old('email', $email) }}" autocomplete="email" placeholder="ornek@mail.com" class="form-field" required>
+                        <x-form.input id="reset-email" name="email" type="email" value="{{ old('email', $email) }}" autocomplete="email" placeholder="ornek@mail.com" required />
                     </div>
 
                     <div class="flex flex-col gap-2">
                         <label for="reset-password" class="text-sm font-semibold">@lang('New password')</label>
-                        <input id="reset-password" name="password" type="password" autocomplete="new-password" placeholder="@lang('At least 8 characters')" class="form-field" required>
+                        <x-form.input id="reset-password" name="password" type="password" autocomplete="new-password" :placeholder="__('At least 8 characters')" required />
                     </div>
 
                     <div class="flex flex-col gap-2">
                         <label for="reset-password-confirmation" class="text-sm font-semibold">@lang('Confirm new password')</label>
-                        <input id="reset-password-confirmation" name="password_confirmation" type="password" autocomplete="new-password" placeholder="@lang('Enter your new password again')" class="form-field" required>
+                        <x-form.input id="reset-password-confirmation" name="password_confirmation" type="password" autocomplete="new-password" :placeholder="__('Enter your new password again')" required />
                     </div>
 
-                    <button type="submit" class="btn-primary w-full">
+                    <x-button type="submit" size="lg" class="w-full">
                         @lang('Reset password')
                         <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </button>
+                    </x-button>
                 </form>
 
                 <p class="mt-7 text-center text-sm text-muted">

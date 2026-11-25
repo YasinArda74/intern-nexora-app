@@ -1,17 +1,17 @@
-<div class="border-b border-soft bg-sage/70">
+<div class="border-b border-line bg-sage/70">
     <p class="mx-auto max-w-8xl px-5 py-2 text-center text-xs font-medium text-forest">
         <i class="fa-solid fa-leaf mr-2" aria-hidden="true"></i>
         @lang('Free shipping on orders over 500 TL')
     </p>
 </div>
 
-<header class="surface border-b border-soft">
+<header class="bg-surface border-b border-line">
     <div class="mx-auto flex max-w-8xl flex-wrap items-center gap-4 px-5 py-5 lg:flex-nowrap">
         <a href="{{ route('home') }}" class="font-display text-3xl font-bold tracking-tight text-forest" aria-label="@lang('Nexora home page')">
             nexora<span class="text-clay">.</span>
         </a>
 
-        <form class="order-3 flex h-11 w-full items-center gap-3 rounded-full border border-soft bg-[var(--page)] px-4 sm:order-none sm:ml-auto sm:w-auto sm:flex-1 lg:mx-8"
+        <form class="order-3 flex h-11 w-full items-center gap-3 rounded-full border border-line bg-page px-4 sm:order-none sm:ml-auto sm:w-auto sm:flex-1 lg:mx-8"
               role="search">
             <i class="fa-solid fa-magnifying-glass text-muted" aria-hidden="true"></i>
             <input class="min-w-0 flex-1 border-0 bg-transparent text-sm outline-none"
@@ -61,7 +61,7 @@
         </nav>
     </div>
 
-    <nav class="border-t border-soft" aria-label="@lang('Categories')">
+    <nav class="border-t border-line" aria-label="@lang('Categories')">
         <div class="mx-auto flex max-w-8xl gap-7 overflow-x-auto px-5 py-3 text-sm text-muted">
             <a href="{{ route('category') }}" class="shrink-0 transition hover:text-forest">@lang('Electronics')</a>
             <a href="{{ route('category') }}" class="shrink-0 transition hover:text-forest">@lang('Fashion')</a>

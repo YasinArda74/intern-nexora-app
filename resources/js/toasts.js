@@ -1,26 +1,41 @@
 const DURATION = 5000;
 
+/*
+ * Tailwind classes for each toast type. They are written out in full so Tailwind can find them.
+ */
 const TYPES = {
     success: {
         icon: 'fa-circle-check',
         role: 'status',
+        border: 'border-forest/25',
+        accent: 'text-forest',
+        timer: 'bg-forest',
     },
     error: {
         icon: 'fa-circle-exclamation',
         role: 'alert',
+        border: 'border-danger/25',
+        accent: 'text-danger',
+        timer: 'bg-danger',
     },
     warning: {
         icon: 'fa-triangle-exclamation',
         role: 'alert',
+        border: 'border-clay/30',
+        accent: 'text-clay',
+        timer: 'bg-clay',
     },
 };
+
+const REGION_CLASSES = 'pointer-events-none fixed inset-x-3 top-3 z-80 flex flex-col gap-2.5 sm:inset-x-auto sm:top-5 sm:right-5 sm:w-105';
+const TOAST_CLASSES = 'pointer-events-auto relative grid grid-cols-[auto_1fr_auto] items-start gap-2.5 overflow-hidden rounded-[14px] border bg-surface px-3.5 pt-3.5 pb-4 text-base leading-snug text-foreground shadow-[0_16px_36px] shadow-ink/12 animate-toast-in motion-reduce:animate-none';
 
 function region() {
     let element = document.querySelector('[data-toast-region]');
 
     if (! element) {
         element = document.createElement('div');
-        element.className = 'toast-region';
+        element.className = REGION_CLASSES;
         element.dataset.toastRegion = '';
         document.body.append(element);
     }
@@ -45,22 +60,22 @@ function show(message, type = 'success') {
     const closeIcon = document.createElement('i');
     const timer = document.createElement('span');
 
-    toast.className = `toast toast-${kind}`;
+    toast.className = `${TOAST_CLASSES} ${TYPES[kind].border}`;
     toast.setAttribute('role', TYPES[kind].role);
 
-    icon.className = `toast-icon fa-solid ${TYPES[kind].icon}`;
+    icon.className = `mt-0.5 text-lg fa-solid ${TYPES[kind].icon} ${TYPES[kind].accent}`;
     icon.setAttribute('aria-hidden', 'true');
 
     text.textContent = message;
 
     closeButton.type = 'button';
-    closeButton.className = 'toast-close';
-    closeButton.setAttribute('aria-label', 'Kapat');
+    closeButton.className = 'inline-flex size-6 cursor-pointer items-center justify-center rounded-full text-muted hover:bg-sage hover:text-foreground';
+    closeButton.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close' : 'Kapat');
     closeIcon.className = 'fa-solid fa-xmark';
     closeIcon.setAttribute('aria-hidden', 'true');
     closeButton.append(closeIcon);
 
-    timer.className = 'toast-timer';
+    timer.className = `absolute inset-x-0 bottom-0 h-0.5 origin-left animate-toast-timer motion-reduce:animate-none ${TYPES[kind].timer}`;
     timer.style.animationDuration = `${DURATION}ms`;
 
     toast.append(icon, text, closeButton, timer);
@@ -78,7 +93,7 @@ function show(message, type = 'success') {
 
         closed = true;
         window.clearTimeout(hideTimer);
-        toast.classList.add('is-leaving');
+        toast.classList.replace('animate-toast-in', 'animate-toast-out');
 
         window.setTimeout(() => {
             toast.remove();

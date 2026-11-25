@@ -2,77 +2,50 @@
 
 @section('title', trans('Category management'))
 
-@section('body-class', 'min-h-screen account-page')
-
 @section('content')
-    <nav class="breadcrumb" aria-label="@lang('Breadcrumb')">
-        <a href="{{route('profile')}}">@lang('My account')</a>
-        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        <a href="{{route('management.index')}}">Yönetim Paneli</a>
-        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        <strong>@lang('Category management')</strong>
-    </nav>
+    <x-admin.page-header
+        :title="__('Category management')"
+        :eyebrow="__('Store organization')"
+        :breadcrumbs="[__('My account') => route('profile'), __('Management Panel') => route('management.index')]"
+    />
 
-    <header class="page-heading">
-        <div>
-            <p class="eyebrow">@lang('Store organization')</p>
-            <h1>@lang('Category management')</h1>
-        </div>
-    </header>
-
-    <section class="import-bar" aria-labelledby="import-category-title">
-        <div class="import-bar-intro">
-            <span class="panel-icon"><i class="fa-solid fa-file-import" aria-hidden="true"></i></span>
-            <div>
-                <h2 id="import-category-title">@lang('Import from Excel')</h2>
-                <p>@lang('The :name and :description columns are enough. The slug is generated from the name.', ['name' => 'name', 'description' => 'description'])</p>
-            </div>
-        </div>
-
-        <form class="import-bar-form" action="{{ route('management.categories.import') }}" method="POST" enctype="multipart/form-data">
-            @csrf
-            <a href="{{ route('management.categories.download.sample_excel') }}" class="button button-secondary">
-                <i class="fa-solid fa-download" aria-hidden="true"></i>
-                @lang('Sample')
-            </a>
-            <div class="field">
-                <label class="sr-only" for="category-import-file">@lang('Excel file')</label>
-                <input id="category-import-file" name="file" type="file" accept=".xlsx,.xls" required>
-            </div>
-            <button type="submit" class="button">
-                <i class="fa-solid fa-file-import" aria-hidden="true"></i>
-                @lang('Import')
-            </button>
-        </form>
-    </section>
+    <x-admin.import-bar
+        :action="route('management.categories.import')"
+        :template="route('management.categories.download.sample_excel')"
+        input-id="category-import-file"
+    >
+        @lang('The :name and :description columns are enough. The slug is generated from the name.', ['name' => 'name', 'description' => 'description'])
+    </x-admin.import-bar>
 
     <section aria-labelledby="category-list-title">
-        <div class="list-heading">
-            <div>
-                <h2 id="category-list-title">@lang('Existing categories')</h2>
-                <p>@lang('Rows with subcategories are collapsed. Expand a row to view them.')</p>
-            </div>
-            <a href="{{ route('management.categories.create') }}" class="button button-compact">
+        <x-admin.list-heading
+            :title="__('Existing categories')"
+            :description="__('Rows with subcategories are collapsed. Expand a row to view them.')"
+            title-id="category-list-title"
+        >
+            <x-button :href="route('management.categories.create')" size="sm">
                 <i class="fa-solid fa-plus" aria-hidden="true"></i>
                 @lang('New category')
-            </a>
-        </div>
+            </x-button>
+        </x-admin.list-heading>
 
-        <div class="category-tree" id="category-list">
+        <x-admin.list id="category-list">
             @forelse ($categories as $category)
                 @include('partials.category-branch', [
                     'category' => $category,
                     'lineage' => [],
                 ])
             @empty
-                @if ($categoryCount > 0)
-                    <p class="empty-state">@lang('No root category was found because the categories form a cycle. Edit the parent category links.')</p>
-                @else
-                    <p class="empty-state">@lang('No categories have been added yet. Add your first one using the New category button.')</p>
-                @endif
+                <x-empty-state class="rounded-none border-0">
+                    @if ($categoryCount > 0)
+                        @lang('No root category was found because the categories form a cycle. Edit the parent category links.')
+                    @else
+                        @lang('No categories have been added yet. Add your first one using the New category button.')
+                    @endif
+                </x-empty-state>
             @endforelse
-        </div>
+        </x-admin.list>
 
-        {{ $categories->links('partials.category-pagination') }}
+        {{ $categories->links('partials.pagination', ['summary' => trans(':count root categories', ['count' => $categories->total()])]) }}
     </section>
 @endsection

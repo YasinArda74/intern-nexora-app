@@ -1,69 +1,62 @@
 @extends('layouts.app')
 
-@section('title', $category->exists ? trans('Edit category') : trans('New category'))
+@php
+    $pageTitle = $category->exists ? trans('Edit category') : trans('New category');
+@endphp
 
-@section('body-class', 'min-h-screen account-page')
+@section('title', $pageTitle)
 
 @section('content')
-    <nav class="breadcrumb" aria-label="@lang('Breadcrumb')">
-        <a href="/profile">@lang('My account')</a>
-        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        <a href="{{ route('management.categories.index') }}">@lang('Category management')</a>
-        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        <strong>{{ $category->exists ? trans('Edit category') : trans('New category') }}</strong>
-    </nav>
+    <x-admin.page-header
+        :title="$pageTitle"
+        :eyebrow="__('Category management')"
+        :intro="$category->exists
+            ? __('Update the details for the :category category.', ['category' => $category->name])
+            : __('Enter the category details. The URL is generated automatically from its name.')"
+        :breadcrumbs="[
+            __('My account') => route('profile'),
+            __('Management Panel') => route('management.index'),
+            __('Category management') => route('management.categories.index'),
+        ]"
+    >
+        @if ($category->exists)
+            <x-slot:details>
+                <p class="mt-1 text-[11px] text-muted">@lang('The URL is generated automatically from the category name:') {{ $category->slug }}</p>
+            </x-slot:details>
+        @endif
+    </x-admin.page-header>
 
-    <header class="page-heading">
-        <div>
-            <p class="eyebrow">@lang('Category management')</p>
-            <h1>{{ $category->exists ? trans('Edit category') : trans('New category') }}</h1>
-            @if ($category->exists)
-                <p class="intro">@lang('Update the details for the :category category.', ['category' => $category->name])</p>
-                <p class="category-parent">@lang('The URL is generated automatically from the category name:') {{ $category->slug }}</p>
-            @else
-                <p class="intro">@lang('Enter the category details. The URL is generated automatically from its name.')</p>
-            @endif
-        </div>
-    </header>
+    @php
+        $selectedParentSlugs = session()->hasOldInput()
+            ? array_values(array_filter((array) old('parent_slugs', []), fn (mixed $slug): bool => is_string($slug)))
+            : ($category->exists ? $category->parents->pluck('slug')->all() : []);
+    @endphp
 
-    <section class="panel edit-panel" aria-labelledby="edit-category-title">
-        <div class="panel-heading">
-            <span class="panel-icon"><i class="fa-solid {{ $category->exists ? 'fa-pen' : 'fa-plus' }}" aria-hidden="true"></i></span>
-            <div>
-                <h2 id="edit-category-title">@lang('Category details')</h2>
-                <p>{{ $category->exists ? trans('Submit the form to save your changes.') : trans('Submit the form to save the new category.') }}</p>
-            </div>
-        </div>
-
+    <x-admin.form-panel
+        :title="__('Category details')"
+        :description="$category->exists ? __('Submit the form to save your changes.') : __('Submit the form to save the new category.')"
+        :icon="$category->exists ? 'fa-pen' : 'fa-plus'"
+    >
         <form action="{{ $category->exists ? route('management.categories.update', $category) : route('management.categories.create') }}" method="POST">
             @csrf
             @if ($category->exists)
                 @method('PUT')
             @endif
 
-            <div class="form-fields">
-                <div class="field">
-                    <label for="category-name">@lang('Category name')</label>
-                    <input id="category-name" name="name" type="text" value="{{ old('name', $category->name) }}" placeholder="@lang('e.g. Home & Living')">
-                    @error('name')
-                    <span class="field-error">{{ $message }}</span>
-                    @enderror
-                    @error('slug')
-                    <span class="field-error">{{ $message }}</span>
-                    @enderror
-                </div>
+            <div class="flex flex-col gap-4">
+                <x-form.field :label="__('Category name')" for="category-name" name="name">
+                    <x-form.input id="category-name" name="name" :value="old('name', $category->name)" :placeholder="__('e.g. Home & Living')" />
+                    <x-form.error name="slug" />
+                </x-form.field>
 
-                @php
-                    $selectedParentSlugs = session()->hasOldInput()
-                        ? array_values(array_filter((array) old('parent_slugs', []), fn (mixed $slug): bool => is_string($slug)))
-                        : ($category->exists ? $category->parents->pluck('slug')->all() : []);
-                @endphp
-
-                <div class="field">
-                    <label for="category-parents">@lang('Parent categories')</label>
-                    <p class="field-hint">@lang('Matching categories appear as you type. If none are selected, this will be a root category.')</p>
+                <x-form.field
+                    :label="__('Parent categories')"
+                    for="category-parents"
+                    name="parent_slugs"
+                    :hint="__('Matching categories appear as you type. If none are selected, this will be a root category.')"
+                >
                     @if ($parentCategories->isEmpty())
-                        <p class="parent-options-empty">@lang('There are no other categories to select.')</p>
+                        <p class="rounded-xl border border-line bg-surface p-3 text-[13px] text-muted">@lang('There are no other categories to select.')</p>
                     @else
                         <select id="category-parents" name="parent_slugs[]" multiple data-tom-select='{"searchAsYouType":true}' placeholder="@lang('Search parent categories')">
                             @foreach ($parentCategories as $parentCategory)
@@ -73,32 +66,19 @@
                             @endforeach
                         </select>
                     @endif
-                    @error('parent_slugs')
-                    <span class="field-error">{{ $message }}</span>
-                    @enderror
-                    @foreach ($errors->get('parent_slugs.*') as $messages)
-                        @foreach ($messages as $message)
-                            <span class="field-error">{{ $message }}</span>
-                        @endforeach
-                    @endforeach
-                </div>
+                    <x-form.error name="parent_slugs.*" />
+                </x-form.field>
 
-                <div class="field">
-                    <label for="category-description">@lang('Description')</label>
-                    <textarea id="category-description" name="description" placeholder="@lang('Briefly describe the products in this category.')">{{ old('description', $category->description) }}</textarea>
-                    @error('description')
-                    <span class="field-error">{{ $message }}</span>
-                    @enderror
-                </div>
+                <x-form.field :label="__('Description')" for="category-description" name="description">
+                    <x-form.textarea id="category-description" name="description" :placeholder="__('Briefly describe the products in this category.')">{{ old('description', $category->description) }}</x-form.textarea>
+                </x-form.field>
             </div>
 
-            <div class="edit-actions">
-                <a href="{{ route('management.categories.index') }}" class="button button-secondary">@lang('Cancel')</a>
-                <button type="submit" class="button">
-                    <i class="fa-solid {{ $category->exists ? 'fa-check' : 'fa-plus' }}" aria-hidden="true"></i>
-                    {{ $category->exists ? trans('Save changes') : trans('Add category') }}
-                </button>
-            </div>
+            <x-admin.form-actions
+                :cancel="route('management.categories.index')"
+                :submit="$category->exists ? __('Save changes') : __('Add category')"
+                :icon="$category->exists ? 'fa-check' : 'fa-plus'"
+            />
         </form>
-    </section>
+    </x-admin.form-panel>
 @endsection

@@ -1,101 +1,50 @@
 @extends('layouts.app')
 
-@section('title', 'Etiket yönetimi')
-
-@section('body-class', 'min-h-screen account-page')
+@section('title', __('Tag management'))
 
 @section('content')
-    <nav class="breadcrumb" aria-label="İçerik yolu">
-        <a href="{{ route('profile') }}">Hesabım</a>
-        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        <a href="{{ route('management.index') }}">Yönetim Paneli</a>
-        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        <strong>Etiket yönetimi</strong>
-    </nav>
-
-    <header class="page-heading">
-        <div>
-            <p class="eyebrow">Mağaza düzeni</p>
-            <h1>Etiket yönetimi</h1>
-        </div>
-        <a href="{{ route('management.tags.create') }}" class="button">
+    <x-admin.page-header
+        :title="__('Tag management')"
+        :eyebrow="__('Store layout')"
+        :breadcrumbs="[__('My Account') => route('profile'), __('Management Panel') => route('management.index')]"
+    >
+        <x-button :href="route('management.tags.create')" class="w-full sm:w-auto">
             <i class="fa-solid fa-plus" aria-hidden="true"></i>
-            Yeni etiket
-        </a>
-    </header>
+            @lang('New tag')
+        </x-button>
+    </x-admin.page-header>
 
-    <section class="import-bar" aria-labelledby="import-tag-title">
-        <div class="import-bar-intro">
-            <span class="panel-icon"><i class="fa-solid fa-file-import" aria-hidden="true"></i></span>
-            <div>
-                <h2 id="import-tag-title">@lang('Import from Excel')</h2>
-                <p>Excel'de yalnızca <strong>name</strong> sütunu yeterlidir.</p>
-            </div>
-        </div>
+    <x-admin.import-bar
+        :action="route('management.tags.import')"
+        :template="route('management.tags.download.sample_excel')"
+        input-id="tag-import-file"
+    >
+        @lang('Only the name column is needed in the Excel file.')
+    </x-admin.import-bar>
 
-        <form class="import-bar-form" action="{{ route('management.tags.import') }}" method="POST" enctype="multipart/form-data">
-            @csrf
-            <a href="{{ route('management.tags.download.sample_excel') }}" class="button button-secondary">
-                <i class="fa-solid fa-download" aria-hidden="true"></i>
-                @lang('Sample')
-            </a>
-            <div class="field">
-                <label class="sr-only" for="tag-import-file">@lang('Excel file')</label>
-                <input id="tag-import-file" name="file" type="file" accept=".xlsx,.xls" required>
-            </div>
-            <button type="submit" class="button">
-                <i class="fa-solid fa-file-import" aria-hidden="true"></i>
-                @lang('Import')
-            </button>
-        </form>
-    </section>
+    <x-admin.list-heading :title="__('Tags')" :description="__('Tag names are the same in Turkish and English.')">
+        <x-badge>@lang(':count tags', ['count' => $tags->total()])</x-badge>
+    </x-admin.list-heading>
 
-    <div class="list-heading">
-        <div>
-            <h2>Etiketler</h2>
-            <p>Etiket adları Türkçe ve İngilizce görünümde aynı kullanılır.</p>
-        </div>
-        <span class="count-badge">{{ $tags->total() }} etiket</span>
-    </div>
-
-    <div class="category-tree">
+    <x-admin.list>
         @forelse ($tags as $tag)
-            <div class="category-branch">
-                <div class="category-row" data-depth="0" style="--depth: 0">
-                    <span class="category-toggle is-static" aria-hidden="true"></span>
-                    <div class="category-row-main">
-                        <span class="category-mark">
-                            <i class="fa-solid fa-hashtag" aria-hidden="true"></i>
-                        </span>
-                        <span class="category-summary">
-                            <span class="category-name">{{ $tag->name }}</span>
-                            <span class="category-parent">{{ $tag->slug }}</span>
-                        </span>
-                    </div>
-                    <div class="category-actions">
-                        <a href="{{ route('management.tags.edit', $tag) }}" class="icon-button" aria-label="{{ $tag->name }} etiketini düzenle">
-                            <i class="fa-solid fa-pen" aria-hidden="true"></i>
-                        </a>
-                        <form
-                            action="{{ route('management.tags.destroy', $tag) }}"
-                            method="POST"
-                            data-confirm="{{ $tag->name }} etiketini silmek istediğinize emin misiniz?"
-                            data-confirm-title="Etiketi sil"
-                            data-confirm-accept="Sil"
-                        >
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="icon-button danger" aria-label="{{ $tag->name }} etiketini sil">
-                                <i class="fa-solid fa-trash" aria-hidden="true"></i>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        @empty
-            <p class="empty-state">Henüz etiket eklenmemiş. İlk etiketi oluşturmak için Yeni etiket düğmesini kullan.</p>
-        @endforelse
-    </div>
+            <x-admin.list-row :title="$tag->name" icon="fa-hashtag">
+                <x-slot:subtitle>{{ $tag->slug }}</x-slot:subtitle>
 
-    {{ $tags->links('partials.tag-pagination') }}
+                <x-slot:actions>
+                    <x-icon-button :href="route('management.tags.edit', $tag)" icon="fa-pen" :label="__('Edit :name', ['name' => $tag->name])" />
+                    <x-admin.delete-button
+                        :action="route('management.tags.destroy', $tag)"
+                        :label="__('Delete :name', ['name' => $tag->name])"
+                        :confirm="__('Are you sure you want to delete the :name tag?', ['name' => $tag->name])"
+                        :confirm-title="__('Delete tag')"
+                    />
+                </x-slot:actions>
+            </x-admin.list-row>
+        @empty
+            <x-empty-state class="rounded-none border-0">@lang('No tags added yet. Use the New tag button to create the first one.')</x-empty-state>
+        @endforelse
+    </x-admin.list>
+
+    {{ $tags->links('partials.pagination', ['summary' => trans(':count tags', ['count' => $tags->total()])]) }}
 @endsection
