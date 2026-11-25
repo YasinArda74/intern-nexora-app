@@ -6,32 +6,32 @@
 
 @section('content')
     <nav class="breadcrumb" aria-label="İçerik yolu">
-        <a href="{{ route('profile') }}">Hesabım</a>
+        <a href="{{ route('profile') }}">@lang('My Account')</a>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        <strong>Yönetim Paneli</strong>
+        <strong>@lang('Management Panel')</strong>
     </nav>
 
     <header class="page-heading">
         <div>
-            <p class="eyebrow">Mağaza düzeni</p>
-            <h1>Yönetim Paneli</h1>
-            <p class="intro">Kategori ve etiket işlemlerini buradan yönet.</p>
+            <p class="eyebrow">@lang('Store layout')</p>
+            <h1>@lang('Management Panel')</h1>
+            <p class="intro">@lang('Manage category and tag operations here.')</p>
         </div>
     </header>
 
     <div class="shortcut-grid">
         <a href="{{ route('profile.categories.index') }}" class="shortcut-card">
             <i class="fa-solid fa-folder-tree shortcut-icon" aria-hidden="true"></i>
-            <strong>Kategori yönetimi</strong>
-            <span>Kategorileri ekle, düzenle ve içe aktar.</span>
-            <small>Yönet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
+            <strong>@lang('Category management')</strong>
+            <span>@lang('Add, edit, and import categories.')</span>
+            <small>@lang('Manage') <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
         </a>
 
         <a href="{{ route('profile.tags.index') }}" class="shortcut-card">
             <i class="fa-solid fa-tags shortcut-icon" aria-hidden="true"></i>
-            <strong>Etiket yönetimi</strong>
-            <span>Etiket oluştur, düzenle ve sil.</span>
-            <small>Yönet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
+            <strong>@lang('Tag management')</strong>
+            <span>@lang('Create, edit, and delete labels.')</span>
+            <small>@lang('Manage') <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
         </a>
     </div>
 @endsection
