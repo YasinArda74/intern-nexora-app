@@ -8,7 +8,7 @@
     <nav class="breadcrumb" aria-label="@lang('Breadcrumb')">
         <a href="{{route('profile')}}">@lang('My account')</a>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        <a href="{{route('profile.management.index')}}">Yönetim Paneli</a>
+        <a href="{{route('management.index')}}">Yönetim Paneli</a>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         <strong>@lang('Category management')</strong>
     </nav>
@@ -29,9 +29,9 @@
             </div>
         </div>
 
-        <form class="import-bar-form" action="{{ route('profile.categories.import') }}" method="POST" enctype="multipart/form-data">
+        <form class="import-bar-form" action="{{ route('management.categories.import') }}" method="POST" enctype="multipart/form-data">
             @csrf
-            <a href="{{ route('profile.categories.download.sample_excel') }}" class="button button-secondary">
+            <a href="{{ route('management.categories.download.sample_excel') }}" class="button button-secondary">
                 <i class="fa-solid fa-download" aria-hidden="true"></i>
                 @lang('Sample')
             </a>
@@ -52,7 +52,7 @@
                 <h2 id="category-list-title">@lang('Existing categories')</h2>
                 <p>@lang('Rows with subcategories are collapsed. Expand a row to view them.')</p>
             </div>
-            <a href="{{ route('profile.categories.create') }}" class="button button-compact">
+            <a href="{{ route('management.categories.create') }}" class="button button-compact">
                 <i class="fa-solid fa-plus" aria-hidden="true"></i>
                 @lang('New category')
             </a>

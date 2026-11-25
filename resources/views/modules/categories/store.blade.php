@@ -8,7 +8,7 @@
     <nav class="breadcrumb" aria-label="@lang('Breadcrumb')">
         <a href="/profile">@lang('My account')</a>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        <a href="{{ route('profile.categories.index') }}">@lang('Category management')</a>
+        <a href="{{ route('management.categories.index') }}">@lang('Category management')</a>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         <strong>{{ $category->exists ? trans('Edit category') : trans('New category') }}</strong>
     </nav>
@@ -35,7 +35,7 @@
             </div>
         </div>
 
-        <form action="{{ $category->exists ? route('profile.categories.update', $category) : route('profile.categories.create') }}" method="POST">
+        <form action="{{ $category->exists ? route('management.categories.update', $category) : route('management.categories.create') }}" method="POST">
             @csrf
             @if ($category->exists)
                 @method('PUT')
@@ -93,7 +93,7 @@
             </div>
 
             <div class="edit-actions">
-                <a href="{{ route('profile.categories.index') }}" class="button button-secondary">@lang('Cancel')</a>
+                <a href="{{ route('management.categories.index') }}" class="button button-secondary">@lang('Cancel')</a>
                 <button type="submit" class="button">
                     <i class="fa-solid {{ $category->exists ? 'fa-check' : 'fa-plus' }}" aria-hidden="true"></i>
                     {{ $category->exists ? trans('Save changes') : trans('Add category') }}

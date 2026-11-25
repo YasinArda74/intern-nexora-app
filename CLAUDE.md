@@ -1,3 +1,39 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project Overview
+
+Nexora is a server-rendered e-commerce storefront (Laravel 13, Blade, Tailwind v4, Vite). It has no SPA or API layer. Right now the admin side (categories, tags) is real, and most storefront pages (`home`, `category`, `product`, `cart`, `favorites`, `profile`) are static Blade views returned from route closures.
+
+## Commands
+
+- `composer run setup`: first-time install (composer/npm install, `.env`, key, migrate, build)
+- `composer run dev`: run the dev stack (`php artisan dev`); Herd serves the site, so never start a server yourself
+- `npm run build`: build frontend assets
+- `composer test` or `php artisan test --compact`: run the full test suite
+- `php artisan test --compact tests/Feature/SomeTest.php` or `--filter=name`: run a single test
+- `vendor/bin/pint --dirty --format agent`: format changed PHP files
+- `php artisan db:seed`: seed the database (runs `CategorySeeder`)
+
+Tests use in-memory SQLite with sync queue/array cache (`phpunit.xml`). Local dev uses SQLite, with database-backed sessions, queue and cache.
+
+## Architecture
+
+- **Routing**: everything is in `routes/web.php`. Admin modules live under `/profile/*` with the `profile.` name prefix, behind `auth` + `role:admin`. The spatie/laravel-permission middleware aliases (`role`, `permission`, `role_or_permission`) are registered in `bootstrap/app.php`. There is a leftover debug route `GET /test` that calls `dd()`.
+- **Controller naming styles differ**: `AuthController` and `CategoryController` use HTTP-verb-prefixed methods (`getIndex`, `postCreate`, `putUpdate`, `getDelete`). `TagController` uses resource-style names (`index`, `store`, `update`, `destroy`). Match whichever controller you are editing.
+- **Category hierarchy is a DAG, not a tree**: categories link through the `category_subcategories` pivot (`CategorySubcategory` model, columns `category_id` → `subcategory_id`), so one category can have several parents. `Category::loadDescendantTree()` eager-loads descendants level by level and de-duplicates shared nodes. `isAncestorOf()` detects cycles. Root categories are the ones `whereDoesntHave('parents')`. A category is route-bound by `slug`, and the slug is always regenerated from `name` in the `saving` hook. A category that has children cannot be deleted.
+- **Tags**: `App\Models\Tag` extends `Spatie\Tags\Tag`. Its `name` is a translatable JSON column, and the controller writes the same value for both `en` and `tr`.
+- **Excel import/export** (maatwebsite/excel): each admin module has an `Imports/*Import` class (`ToModel` + `WithHeadingRow` + `WithValidation`) and an `Exports/*ImportTemplateExport` class for the downloadable template. Controllers catch `Maatwebsite\Excel\Validators\ValidationException` and flash the failures under the `file` error key.
+- **Flash messages / toasts**: controllers redirect with `status` (success), `warning` or `error` session keys. `layouts/app.blade.php` gathers these, plus `file` validation errors, into toasts that `resources/js/toasts.js` renders. Destructive actions use `resources/js/confirm.js`, and multi-selects use Tom Select (`resources/js/tom-select.js`).
+- **Localization**: supported locales are `tr` (default, `APP_LOCALE=tr`) and `en`. `SetLocale` middleware (appended to the `web` group) reads the locale from the session, and `POST /locale` sets it. User-facing strings use English keys via `trans('...')` / `__()`, with Turkish translations in `lang/tr.json`, so add new strings there. Some URLs are Turkish (`/sepet`, `/urun-detay`).
+- **Dev tooling**: Telescope is registered only in the `local` environment (from `AppServiceProvider`; it is excluded from package discovery). Horizon is installed.
+
+## Repo Conventions
+
+- `AGENTS.md` mirrors the Laravel Boost block below. `php artisan boost:update` (which runs on `composer update`) regenerates the `<laravel-boost-guidelines>` block, so keep project notes outside it.
+- Work is done on `NEX-XXXX` branches and merged into `main` via PR.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 

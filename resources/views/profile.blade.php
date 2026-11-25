@@ -13,7 +13,7 @@
         </div>
         <div class="flex flex-wrap gap-3">
             @role('admin')
-                <a href="{{ route('profile.management.index') }}" class="button">
+                <a href="{{ route('management.index') }}" class="button">
                     <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
                     Yönetim Paneli
                 </a>

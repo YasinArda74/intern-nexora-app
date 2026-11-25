@@ -8,9 +8,9 @@
     <nav class="breadcrumb" aria-label="İçerik yolu">
         <a href="{{ route('profile') }}">Hesabım</a>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        <a href="{{ route('profile.management.index') }}">Yönetim Paneli</a>
+        <a href="{{ route('management.index') }}">Yönetim Paneli</a>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        <a href="{{ route('profile.tags.index') }}">Etiket yönetimi</a>
+        <a href="{{ route('management.tags.index') }}">Etiket yönetimi</a>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         <strong>{{ $tag->exists ? 'Etiket düzenle' : 'Yeni etiket' }}</strong>
     </nav>
@@ -32,7 +32,7 @@
             </div>
         </div>
 
-        <form action="{{ $tag->exists ? route('profile.tags.update', $tag) : route('profile.tags.store') }}" method="POST">
+        <form action="{{ $tag->exists ? route('management.tags.update', $tag) : route('management.tags.store') }}" method="POST">
             @csrf
             @if ($tag->exists)
                 @method('PUT')
@@ -56,7 +56,7 @@
             </div>
 
             <div class="edit-actions">
-                <a href="{{ route('profile.tags.index') }}" class="button button-secondary">Vazgeç</a>
+                <a href="{{ route('management.tags.index') }}" class="button button-secondary">Vazgeç</a>
                 <button type="submit" class="button">
                     <i class="fa-solid {{ $tag->exists ? 'fa-check' : 'fa-plus' }}" aria-hidden="true"></i>
                     {{ $tag->exists ? 'Değişiklikleri kaydet' : 'Etiket oluştur' }}
