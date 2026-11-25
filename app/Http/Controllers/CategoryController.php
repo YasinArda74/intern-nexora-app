@@ -47,7 +47,7 @@ class CategoryController extends Controller
         $this->syncParents($category, $request->validated('parent_ids'));
 
         return redirect()
-            ->route('profile.categories.index')
+            ->route('management.categories.index')
             ->with('status', trans('Category added successfully.'));
     }
 
@@ -64,7 +64,7 @@ class CategoryController extends Controller
         }
 
         return redirect()
-            ->route('profile.categories.index')
+            ->route('management.categories.index')
             ->with('status', trans('Categories have been successfully imported.'));
     }
 
@@ -95,7 +95,7 @@ class CategoryController extends Controller
         $this->syncParents($category, $request->validated('parent_ids'));
 
         return redirect()
-            ->route('profile.categories.index')
+            ->route('management.categories.index')
             ->with('status', trans('The category has been successfully updated.'));
     }
 
@@ -103,14 +103,14 @@ class CategoryController extends Controller
     {
         if ($category->children()->exists()) {
             return redirect()
-                ->route('profile.categories.index')
+                ->route('management.categories.index')
                 ->with('error', trans('A category that has subcategories cannot be deleted.'));
         }
 
         $category->delete();
 
         return redirect()
-            ->route('profile.categories.index')
+            ->route('management.categories.index')
             ->with('status', trans('Category successfully deleted.'));
     }
 

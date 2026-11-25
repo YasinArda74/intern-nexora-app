@@ -41,7 +41,7 @@ class TagController extends Controller
         ]);
 
         return redirect()
-            ->route('profile.tags.index')
+            ->route('management.tags.index')
             ->with('status', trans('The tag has been added successfully.'));
     }
 
@@ -64,7 +64,7 @@ class TagController extends Controller
         ]);
 
         return redirect()
-            ->route('profile.tags.index')
+            ->route('management.tags.index')
             ->with('status', trans('The label has been successfully updated.'));
     }
 
@@ -81,7 +81,7 @@ class TagController extends Controller
         }
 
         return redirect()
-            ->route('profile.tags.index')
+            ->route('management.tags.index')
             ->with('status', trans('Tags have been successfully imported.'));
     }
 
@@ -95,7 +95,7 @@ class TagController extends Controller
         $tag->delete();
 
         return redirect()
-            ->route('profile.tags.index')
+            ->route('management.tags.index')
             ->with('status', trans('The tag was successfully deleted.'));
     }
 }

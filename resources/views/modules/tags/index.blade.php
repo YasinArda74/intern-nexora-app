@@ -8,7 +8,7 @@
     <nav class="breadcrumb" aria-label="İçerik yolu">
         <a href="{{ route('profile') }}">Hesabım</a>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        <a href="{{ route('profile.management.index') }}">Yönetim Paneli</a>
+        <a href="{{ route('management.index') }}">Yönetim Paneli</a>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         <strong>Etiket yönetimi</strong>
     </nav>
@@ -18,7 +18,7 @@
             <p class="eyebrow">Mağaza düzeni</p>
             <h1>Etiket yönetimi</h1>
         </div>
-        <a href="{{ route('profile.tags.create') }}" class="button">
+        <a href="{{ route('management.tags.create') }}" class="button">
             <i class="fa-solid fa-plus" aria-hidden="true"></i>
             Yeni etiket
         </a>
@@ -33,9 +33,9 @@
             </div>
         </div>
 
-        <form class="import-bar-form" action="{{ route('profile.tags.import') }}" method="POST" enctype="multipart/form-data">
+        <form class="import-bar-form" action="{{ route('management.tags.import') }}" method="POST" enctype="multipart/form-data">
             @csrf
-            <a href="{{ route('profile.tags.download.sample_excel') }}" class="button button-secondary">
+            <a href="{{ route('management.tags.download.sample_excel') }}" class="button button-secondary">
                 <i class="fa-solid fa-download" aria-hidden="true"></i>
                 @lang('Sample')
             </a>
@@ -73,11 +73,11 @@
                         </span>
                     </div>
                     <div class="category-actions">
-                        <a href="{{ route('profile.tags.edit', $tag) }}" class="icon-button" aria-label="{{ $tag->name }} etiketini düzenle">
+                        <a href="{{ route('management.tags.edit', $tag) }}" class="icon-button" aria-label="{{ $tag->name }} etiketini düzenle">
                             <i class="fa-solid fa-pen" aria-hidden="true"></i>
                         </a>
                         <form
-                            action="{{ route('profile.tags.destroy', $tag) }}"
+                            action="{{ route('management.tags.destroy', $tag) }}"
                             method="POST"
                             data-confirm="{{ $tag->name }} etiketini silmek istediğinize emin misiniz?"
                             data-confirm-title="Etiketi sil"

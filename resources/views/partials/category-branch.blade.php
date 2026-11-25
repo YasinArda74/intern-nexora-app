@@ -36,11 +36,11 @@
                 @endif
             </span>
             <div class="category-actions">
-                <a href="{{ route('profile.categories.detail', $category) }}" class="icon-button" aria-label="{{ trans('Edit :category category', ['category' => $category->name]) }}">
+                <a href="{{ route('management.categories.detail', $category) }}" class="icon-button" aria-label="{{ trans('Edit :category category', ['category' => $category->name]) }}">
                     <i class="fa-solid fa-pen" aria-hidden="true"></i>
                 </a>
                 <form
-                    action="{{ route('profile.categories.delete', $category) }}"
+                    action="{{ route('management.categories.delete', $category) }}"
                     method="POST"
                     data-confirm="{{ trans('Are you sure you want to delete the :category category?', ['category' => $category->name]) }}"
                     data-confirm-title="@lang('Delete category')"

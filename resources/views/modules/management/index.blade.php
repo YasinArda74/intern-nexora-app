@@ -20,17 +20,24 @@
     </header>
 
     <div class="shortcut-grid">
-        <a href="{{ route('profile.categories.index') }}" class="shortcut-card">
+        <a href="{{ route('management.categories.index') }}" class="shortcut-card">
             <i class="fa-solid fa-folder-tree shortcut-icon" aria-hidden="true"></i>
             <strong>@lang('Category management')</strong>
             <span>@lang('Add, edit, and import categories.')</span>
             <small>@lang('Manage') <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
         </a>
 
-        <a href="{{ route('profile.tags.index') }}" class="shortcut-card">
+        <a href="{{ route('management.tags.index') }}" class="shortcut-card">
             <i class="fa-solid fa-tags shortcut-icon" aria-hidden="true"></i>
             <strong>@lang('Tag management')</strong>
             <span>@lang('Create, edit, and delete labels.')</span>
+            <small>@lang('Manage') <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
+        </a>
+
+        <a href="{{ route('management.brands.index') }}" class="shortcut-card">
+            <i class="fa-solid fa-copyright shortcut-icon" aria-hidden="true"></i>
+            <strong>@lang('Brand management')</strong>
+            <span>@lang('Add, edit, and import brands.')</span>
             <small>@lang('Manage') <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
         </a>
     </div>
