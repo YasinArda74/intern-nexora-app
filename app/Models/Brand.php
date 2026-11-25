@@ -28,7 +28,7 @@ class Brand extends Model
     protected static function booted(): void
     {
         static::saving(function (Brand $brand): void {
-            $brand->slug = Str::slug($brand->name) ?: 'brand';
+            $brand->slug = Str::slug($brand->name);
         });
     }
 }
