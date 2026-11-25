@@ -2,77 +2,82 @@
 
 @section('title', trans('My account'))
 
-@section('body-class', 'min-h-screen account-page')
-
 @section('content')
-    <header class="profile-heading">
-        <div>
-            <p class="eyebrow">@lang('Your personal space')</p>
-            <h1>@lang('My account')</h1>
-            <p class="intro">@lang('Easily manage your account details, orders, and preferences.')</p>
-        </div>
-        <div class="flex flex-wrap gap-3">
-            @role('admin')
-                <a href="{{ route('management.index') }}" class="button">
-                    <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
-                    Yönetim Paneli
-                </a>
-            @endrole
-            <a href="{{ route('logout') }}" class="button button-secondary">
-                <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
-                @lang('Sign out')
-            </a>
-        </div>
-    </header>
+    <x-admin.page-header
+        :title="__('My account')"
+        :eyebrow="__('Your personal space')"
+        :intro="__('Easily manage your account details, orders, and preferences.')"
+    >
+        @role('admin')
+            <x-button :href="route('management.index')">
+                <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+                @lang('Management Panel')
+            </x-button>
+        @endrole
+        <x-button :href="route('logout')" variant="secondary">
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+            @lang('Sign out')
+        </x-button>
+    </x-admin.page-header>
 
-    <div class="profile-grid">
-        <aside class="profile-sidebar">
-            <div class="profile-user">
-                <span class="avatar">AY</span>
+    @php
+        $accountLinks = [
+            ['url' => '/profile', 'icon' => 'fa-solid fa-box', 'label' => __('My orders'), 'active' => true],
+            ['url' => '/profile', 'icon' => 'fa-solid fa-user', 'label' => __('My personal information'), 'active' => false],
+            ['url' => '/profile', 'icon' => 'fa-solid fa-location-dot', 'label' => __('My addresses'), 'active' => false],
+            ['url' => '#', 'icon' => 'fa-solid fa-credit-card', 'label' => __('My payment methods'), 'active' => false],
+            ['url' => route('favorites'), 'icon' => 'fa-regular fa-heart', 'label' => __('My favorites'), 'active' => false],
+        ];
+    @endphp
+
+    <div class="grid items-start gap-6 md:grid-cols-[250px_minmax(0,1fr)]">
+        <aside class="order-2 rounded-[18px] border border-line bg-surface p-4 md:order-none">
+            <div class="flex items-center gap-3 border-b border-line pb-4">
+                <span class="grid size-12 shrink-0 place-items-center rounded-full bg-sage font-bold text-forest">AY</span>
                 <span>
-                    <strong>@lang('Hello!') {{ Auth::user()->first_name }}</strong>
-                    <small>@lang('Your membership is active')</small>
+                    <strong class="block text-[13px]">@lang('Hello!') {{ Auth::user()->first_name }}</strong>
+                    <small class="mt-1 block text-[11px] text-muted">@lang('Your membership is active')</small>
                 </span>
             </div>
-            <nav class="account-nav" aria-label="Hesap menüsü">
-                <a href="/profile" class="active"><i class="fa-solid fa-box" aria-hidden="true"></i>Siparişlerim</a>
-                <a href="/profile"><i class="fa-solid fa-user" aria-hidden="true"></i>Kişisel bilgilerim</a>
-                <a href="/profile"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Adreslerim</a>
-                <a href="#"><i class="fa-solid fa-credit-card" aria-hidden="true"></i>Ödeme yöntemlerim</a>
-                <a href="{{ route('favorites') }}"><i class="fa-regular fa-heart" aria-hidden="true"></i>Favorilerim</a>
+            <nav class="flex flex-col gap-1 pt-3" aria-label="@lang('Account menu')">
+                @foreach ($accountLinks as $link)
+                    <a
+                        href="{{ $link['url'] }}"
+                        @class([
+                            'flex items-center gap-3 rounded-[11px] px-2.5 py-3 text-xs transition hover:bg-sage hover:text-forest',
+                            'bg-sage font-bold text-forest' => $link['active'],
+                            'text-muted' => ! $link['active'],
+                        ])
+                        @if ($link['active']) aria-current="page" @endif
+                    >
+                        <i class="{{ $link['icon'] }} w-4 text-center" aria-hidden="true"></i>
+                        {{ $link['label'] }}
+                    </a>
+                @endforeach
             </nav>
         </aside>
 
-        <section class="profile-content" aria-label="@lang('Account overview')">
-            <div class="shortcut-grid">
-                <a href="/profile" class="shortcut-card">
-                    <i class="fa-solid fa-box shortcut-icon" aria-hidden="true"></i>
-                    <strong>@lang('My orders')</strong>
-                    <span>@lang('View your recent orders')</span>
-                    <small>@lang('View') <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
-                </a>
-                <a href="/profile" class="shortcut-card">
-                    <i class="fa-solid fa-location-dot shortcut-icon" aria-hidden="true"></i>
-                    <strong>@lang('My addresses')</strong>
-                    <span>@lang('Manage your delivery addresses')</span>
-                    <small>@lang('View') <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
-                </a>
-                <a href="/profile" class="shortcut-card">
-                    <i class="fa-solid fa-user-pen shortcut-icon" aria-hidden="true"></i>
-                    <strong>@lang('Personal information')</strong>
-                    <span>@lang('Update your account information')</span>
-                    <small>@lang('View') <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>
-                </a>
+        <section class="min-w-0" aria-label="@lang('Account overview')">
+            <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,190px),1fr))] gap-3.5">
+                <x-shortcut-card href="/profile" icon="fa-box" :title="__('My orders')" :action="__('View')">
+                    @lang('View your recent orders')
+                </x-shortcut-card>
+                <x-shortcut-card href="/profile" icon="fa-location-dot" :title="__('My addresses')" :action="__('View')">
+                    @lang('Manage your delivery addresses')
+                </x-shortcut-card>
+                <x-shortcut-card href="/profile" icon="fa-user-pen" :title="__('Personal information')" :action="__('View')">
+                    @lang('Update your account information')
+                </x-shortcut-card>
             </div>
 
-            <section class="last-order">
-                <h2>@lang('Your latest order')</h2>
-                <div class="order-summary">
+            <section class="mt-4.5 rounded-[18px] border border-line bg-surface p-5">
+                <h2 class="font-display text-xl font-medium">@lang('Your latest order')</h2>
+                <div class="mt-4 flex flex-col items-start justify-between gap-3.5 rounded-xl bg-page p-4 text-xs sm:flex-row sm:items-center">
                     <div>
                         <strong>#NX-2026-01482</strong>
-                        <p>{{ trans('Wireless Bluetooth Headphones') }} · 2.499 TL</p>
+                        <p class="mt-1 text-[11px] text-muted">{{ trans('Wireless Bluetooth Headphones') }} · 2.499 TL</p>
                     </div>
-                    <span class="order-status">@lang('Delivered')</span>
+                    <x-badge>@lang('Delivered')</x-badge>
                 </div>
             </section>
         </section>

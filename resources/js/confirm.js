@@ -22,7 +22,7 @@ function open(form) {
     dialog.querySelector('[data-confirm-accept]').textContent = form.getAttribute('data-confirm-accept') || 'Onayla';
 
     dialog.hidden = false;
-    document.body.classList.add('confirm-open');
+    document.body.classList.add('overflow-hidden');
     dialog.querySelector('button[data-confirm-dismiss]').focus();
 }
 
@@ -34,7 +34,7 @@ function close() {
     }
 
     dialog.hidden = true;
-    document.body.classList.remove('confirm-open');
+    document.body.classList.remove('overflow-hidden');
     pendingForm = null;
     returnFocus?.focus();
     returnFocus = null;

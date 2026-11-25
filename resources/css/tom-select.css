@@ -1,3 +1,8 @@
+/*
+ * Tom Select builds its own markup (.ts-wrapper, .ts-control, .ts-dropdown), so it can only be themed with CSS.
+ * All colors come from the design tokens in app.css.
+ */
+
 .ts-wrapper {
     width: 100%;
 }
@@ -8,43 +13,43 @@
 
     display: flex;
     align-items: center;
-    min-height: 43px;
-    border: 1px solid var(--line, #e7e8e2);
-    border-radius: 10px;
-    background: var(--surface, #fff);
-    color: var(--text, #1d2822);
-    padding: 6px 12px;
-    box-shadow: none;
-    font-size: 13px;
-    line-height: 1.4;
     gap: 6px;
+    min-height: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    color: var(--foreground);
+    padding: 6px 14px;
+    box-shadow: none;
+    font-size: 0.875rem;
+    line-height: 1.4;
 }
 
 .ts-wrapper.multi.has-items .ts-control {
-    padding: 6px 12px;
+    padding: 6px 14px;
 }
 
 .ts-wrapper.focus .ts-control,
 .ts-wrapper.dropdown-active .ts-control {
-    border-color: #718b75;
-    box-shadow: 0 0 0 3px rgb(113 139 117 / 15%);
+    border-color: var(--color-forest-light);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-forest-light) 15%, transparent);
 }
 
 .ts-wrapper .ts-control,
 .ts-wrapper .ts-control input,
 .ts-dropdown {
-    color: var(--text, #1d2822);
-    font-family: "DM Sans", sans-serif;
-    font-size: 13px;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
 }
 
 .ts-wrapper .ts-control > input {
     min-width: 4rem;
-    color: var(--text, #1d2822);
+    color: var(--foreground);
 }
 
 .ts-wrapper .ts-control > input::placeholder {
-    color: var(--muted, #727a73);
+    color: var(--muted);
 }
 
 .ts-wrapper .ts-control::after {
@@ -54,8 +59,8 @@
     right: 16px;
     width: 7px;
     height: 7px;
-    border-right: 1.5px solid var(--muted, #727a73);
-    border-bottom: 1.5px solid var(--muted, #727a73);
+    border-right: 1.5px solid var(--muted);
+    border-bottom: 1.5px solid var(--muted);
     pointer-events: none;
     transform: translateY(-70%) rotate(45deg);
 }
@@ -70,21 +75,19 @@
     margin: 2px 0;
     border: 0;
     border-radius: 999px;
-    background: var(--sage, #e8ede5);
-    color: var(--forest, #344d3d);
+    background: var(--color-sage);
+    color: var(--color-forest);
     padding: 3px 4px 3px 10px;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 700;
     line-height: 1.3;
 }
 
 .ts-wrapper.multi .ts-control > .item.active {
-    background: #dce6d8;
-    color: var(--forest, #344d3d);
+    background: var(--color-sage-dark);
 }
 
-.ts-wrapper.plugin-remove_button:not(.rtl) .item .remove,
-.ts-wrapper.plugin-remove_button.rtl .item .remove {
+.ts-wrapper.plugin-remove_button .item .remove {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -100,28 +103,17 @@
 }
 
 .ts-wrapper.plugin-remove_button .item .remove:hover {
-    background: rgb(52 77 61 / 12%);
-}
-
-.field .ts-control > input,
-.field .ts-control > input:focus {
-    width: auto;
-    min-height: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    padding: 0;
-    box-shadow: none;
+    background: color-mix(in oklab, var(--color-forest) 12%, transparent);
 }
 
 .ts-dropdown {
+    z-index: 40;
     margin-top: 6px;
     overflow: hidden;
-    border: 1px solid var(--line, #e7e8e2);
-    border-radius: 10px;
-    background: var(--surface, #fff);
-    box-shadow: 0 16px 36px rgb(29 40 34 / 12%);
-    z-index: 40;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    box-shadow: 0 16px 36px color-mix(in oklab, var(--color-ink) 12%, transparent);
 }
 
 .ts-dropdown-content {
@@ -135,26 +127,25 @@
 }
 
 .ts-dropdown .no-results {
-    color: var(--muted, #727a73);
+    color: var(--muted);
 }
 
 .ts-dropdown [data-selectable].option.active {
-    background: var(--sage, #e8ede5);
-    color: var(--text, #1d2822);
+    background: var(--color-sage);
+    color: var(--foreground);
 }
 
 .ts-dropdown [data-selectable].option.selected {
-    background: #edf4eb;
-    color: var(--forest, #344d3d);
+    background: var(--color-sage);
+    color: var(--color-forest);
     font-weight: 700;
 }
 
 .ts-dropdown [data-selectable].option.selected.active {
-    background: #dce6d8;
-    color: var(--forest, #344d3d);
+    background: var(--color-sage-dark);
 }
 
 .ts-dropdown [data-selectable] .highlight {
-    background: rgb(194 118 91 / 28%);
     border-radius: 2px;
+    background: color-mix(in oklab, var(--color-clay) 28%, transparent);
 }

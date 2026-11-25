@@ -9,21 +9,21 @@
             <i class="fa-solid fa-headphones-simple" aria-hidden="true"></i>
         </div>
         <div class="max-w-xl">
-            <span class="eyebrow text-sage">@lang('The Nexora edit')</span>
+            <x-eyebrow class="text-sage">@lang('The Nexora edit')</x-eyebrow>
             <h1 class="mt-5 font-display text-4xl leading-tight sm:text-6xl">@lang('Little discoveries for every day.')</h1>
             <p class="mt-5 max-w-md text-sm leading-7 text-white/75 sm:text-base">
                 @lang('Discover thoughtfully selected products for your life. The things you are looking for are closer than you think.')
             </p>
-            <a href="{{ route('category') }}" class="btn-primary mt-7 bg-sage text-forest hover:bg-white">
+            <x-button :href="route('category')" variant="light" size="lg" class="mt-7">
                 @lang('Explore the collection') <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
+            </x-button>
         </div>
     </section>
 
     <section class="mt-12 sm:mt-16">
         <div class="mb-6 flex items-end justify-between gap-4">
             <div>
-                <p class="eyebrow text-clay">@lang('Take a look')</p>
+                <x-eyebrow class="text-clay">@lang('Take a look')</x-eyebrow>
                 <h2 class="mt-2 font-display text-3xl">@lang('What are you looking for today?')</h2>
             </div>
             <a href="{{ route('category') }}" class="hidden text-sm font-semibold text-forest sm:inline-flex sm:items-center sm:gap-2">
@@ -40,7 +40,7 @@
                 [trans('Cosmetics'), 'fa-heart-pulse'],
                 [trans('Mother & Child'), 'fa-child'],
             ] as [$category, $icon])
-                <a href="{{ route('category') }}" class="surface group rounded-2xl border border-soft p-4 text-center transition hover:-translate-y-1 hover:border-forest/30 sm:p-5">
+                <a href="{{ route('category') }}" class="bg-surface group rounded-2xl border border-line p-4 text-center transition hover:-translate-y-1 hover:border-forest/30 sm:p-5">
                     <span class="mx-auto grid size-12 place-items-center rounded-full bg-sage text-forest transition group-hover:bg-forest group-hover:text-white">
                         <i class="fa-solid {{ $icon }}" aria-hidden="true"></i>
                     </span>
@@ -53,7 +53,7 @@
     <section class="mt-12 sm:mt-16">
         <div class="mb-6 flex items-end justify-between gap-4">
             <div>
-                <p class="eyebrow text-clay">@lang('Editors picks')</p>
+                <x-eyebrow class="text-clay">@lang('Editors picks')</x-eyebrow>
                 <h2 class="mt-2 font-display text-3xl">@lang('Popular products')</h2>
             </div>
             <a href="{{ route('category') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-forest">
@@ -67,9 +67,9 @@
                 [trans('Minimal Desk Lamp'), '749 TL', '4.9', '1507473885765-e6ed057f782c', trans('Desk lamp')],
                 [trans('Everyday Backpack'), '1.249 TL', '4.6', '1553062407-98eeb64c6a62', trans('Backpack')],
             ] as [$name, $price, $rating, $image, $alt])
-                <article class="product-card surface rounded-2xl border border-soft p-3 sm:p-4">
-                    <a href="{{ route('detay') }}" class="product-image relative block rounded-xl">
-                        <img src="https://images.unsplash.com/photo-{{ $image }}?auto=format&fit=crop&w=600&q=80" alt="{{ $alt }}" loading="lazy">
+                <article class="group bg-surface rounded-2xl border border-line p-3 sm:p-4">
+                    <a href="{{ route('detay') }}" class="block aspect-4/5 overflow-hidden bg-sage/60 relative block rounded-xl">
+                        <img class="size-full object-cover transition duration-500 group-hover:scale-[1.045]" src="https://images.unsplash.com/photo-{{ $image }}?auto=format&fit=crop&w=600&q=80" alt="{{ $alt }}" loading="lazy">
                         <span class="absolute left-3 top-3 rounded-full bg-cream px-3 py-1 text-[10px] font-bold text-forest">@lang('Nexora pick')</span>
                     </a>
                     <a href="{{ route('detay') }}" class="mt-4 block min-h-10 text-sm font-semibold leading-5 hover:text-forest">{{ $name }}</a>
@@ -87,10 +87,10 @@
 
     <section class="mt-12 flex flex-col gap-5 rounded-3xl bg-sage p-6 sm:mt-16 sm:flex-row sm:items-center sm:justify-between sm:p-9">
         <div>
-            <p class="eyebrow text-forest">@lang('Good things are inside')</p>
+            <x-eyebrow class="text-forest">@lang('Good things are inside')</x-eyebrow>
             <h2 class="mt-2 font-display text-2xl">@lang('Stay up to date with new discoveries.')</h2>
             <p class="mt-2 text-sm text-muted">@lang('Nexora picks, delivered to your inbox from time to time.')</p>
         </div>
-        <a href="{{ route('category') }}" class="btn-outline w-fit border-forest text-forest hover:bg-white">@lang('Start exploring')</a>
+        <x-button :href="route('category')" variant="outline" size="lg" class="w-fit">@lang('Start exploring')</x-button>
     </section>
 @endsection

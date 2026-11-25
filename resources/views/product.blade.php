@@ -12,17 +12,17 @@
     </nav>
 
     <div class="grid gap-5 lg:grid-cols-[1.05fr_1fr_280px]">
-        <div class="surface rounded-3xl border border-soft p-4 sm:p-6">
-            <div class="product-image rounded-2xl">
+        <div class="bg-surface rounded-3xl border border-line p-4 sm:p-6">
+            <div class="block aspect-4/5 overflow-hidden bg-sage/60 rounded-2xl">
                 <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=85" alt="@lang('Wireless Bluetooth headphones')">
             </div>
         </div>
 
-        <section class="surface rounded-3xl border border-soft p-6 sm:p-8">
-            <p class="eyebrow text-clay">Sony · @lang('Nexora pick')</p>
+        <section class="bg-surface rounded-3xl border border-line p-6 sm:p-8">
+            <x-eyebrow class="text-clay">Sony · @lang('Nexora pick')</x-eyebrow>
             <h1 class="mt-3 font-display text-3xl leading-tight">@lang('Wireless Bluetooth Headphones with Active Noise Cancellation')</h1>
             <p class="mt-4 text-sm text-clay"><i class="fa-solid fa-star" aria-hidden="true"></i> 4.8 <span class="text-muted">· @lang(':count reviews', ['count' => '1,240'])</span></p>
-            <div class="my-6 border-y border-soft py-5">
+            <div class="my-6 border-y border-line py-5">
                 <p class="text-sm text-muted"><del>3.299 TL</del></p>
                 <p class="mt-1 text-3xl font-bold">2.499 TL</p>
                 <p class="mt-2 text-xs font-semibold text-forest">@lang('Extra 10% off in cart')</p>
@@ -35,20 +35,20 @@
             </ul>
         </section>
 
-        <aside class="surface h-fit rounded-3xl border border-soft p-5">
+        <aside class="bg-surface h-fit rounded-3xl border border-line p-5">
             <p class="text-sm font-semibold text-forest"><i class="fa-solid fa-truck mr-2" aria-hidden="true"></i>@lang('At your door tomorrow')</p>
-            <div class="my-5 border-t border-soft"></div>
+            <div class="my-5 border-t border-line"></div>
             <p class="text-xs text-muted">@lang('Seller')</p>
             <p class="mt-1 font-semibold">Nexora</p>
             <p class="mt-5 text-2xl font-bold">2.499 TL</p>
-            <a href="{{ route('sepet') }}" class="btn-primary mt-4 w-full">@lang('Add to cart')</a>
-            <a href="{{ route('favorites') }}" class="btn-outline mt-2 w-full"><i class="fa-regular fa-heart" aria-hidden="true"></i>@lang('Add to favorites')</a>
+            <x-button :href="route('sepet')" size="lg" class="mt-4 w-full">@lang('Add to cart')</x-button>
+            <x-button :href="route('favorites')" variant="secondary" size="lg" class="mt-2 w-full"><i class="fa-regular fa-heart" aria-hidden="true"></i>@lang('Add to favorites')</x-button>
             <p class="mt-4 text-center text-xs text-muted"><i class="fa-solid fa-lock mr-1" aria-hidden="true"></i>@lang('Secure shopping')</p>
         </aside>
     </div>
 
-    <section class="surface mt-6 rounded-3xl border border-soft p-6 sm:p-8">
-        <p class="eyebrow text-clay">@lang('Get to know it')</p>
+    <section class="bg-surface mt-6 rounded-3xl border border-line p-6 sm:p-8">
+        <x-eyebrow class="text-clay">@lang('Get to know it')</x-eyebrow>
         <h2 class="mt-2 font-display text-2xl">@lang('Product description')</h2>
         <p class="mt-3 max-w-3xl text-sm leading-7 text-muted">@lang('Wireless headphones offering all-day comfort and an impressive audio experience. Focus on your music with active noise cancellation.')</p>
     </section>
