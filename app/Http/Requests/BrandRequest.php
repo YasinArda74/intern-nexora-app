@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\BrandName;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class BrandRequest extends FormRequest
 {
@@ -15,7 +15,7 @@ class BrandRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255', Rule::unique('brands', 'name')->ignore($this->route('brand'))],
+            'name' => ['required', 'string', 'max:255', new BrandName($this->route('brand'))],
             'description' => ['nullable', 'string', 'max:255'],
             'website' => ['nullable', 'url', 'max:255'],
             'is_active' => ['nullable', 'boolean'],
