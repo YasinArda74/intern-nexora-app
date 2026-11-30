@@ -14,6 +14,13 @@
                 @lang('Management Panel')
             </x-button>
         @endrole
+        @php
+            $ownedSeller = Auth::user()->ownedSeller();
+        @endphp
+        <x-button :href="route('seller-application.create')" :variant="$ownedSeller ? 'secondary' : 'outline'">
+            <i class="fa-solid fa-store" aria-hidden="true"></i>
+            {{ $ownedSeller ? __('My store application') : __('Become a seller') }}
+        </x-button>
         <x-button :href="route('logout')" variant="secondary">
             <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
             @lang('Sign out')
