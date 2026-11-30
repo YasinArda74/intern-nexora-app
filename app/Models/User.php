@@ -3,7 +3,9 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\SellerUserRoleEnum;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Notifications\DatabaseNotificationCollection;
@@ -66,5 +68,22 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function sellers(): BelongsToMany
+    {
+        return $this->belongsToMany(Seller::class)
+            ->withPivot('role')
+            ->withTimestamps();
+    }
+
+    /**
+     * The store this user opened (applied for) as owner, if any.
+     */
+    public function ownedSeller(): ?Seller
+    {
+        return $this->sellers()
+            ->wherePivot('role', SellerUserRoleEnum::OWNER->value)
+            ->first();
     }
 }

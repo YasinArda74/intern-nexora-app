@@ -5,18 +5,14 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/*
- * Design tokens: every color, font and animation in the project is defined here.
- * Use them through Tailwind utilities (bg-forest, text-muted, border-line, animate-toast-in...).
- * "static" keeps every variable in the output so plain CSS (tom-select.css) can use them too.
- */
+
 @theme static {
     --font-sans: "DM Sans", sans-serif;
     --font-display: "Playfair Display", serif;
 
     --container-8xl: 90rem;
 
-    /* Brand palette (same in light and dark mode) */
+
     --color-ink: #1d2822;
     --color-forest: #344d3d;
     --color-forest-dark: #263a2e;
