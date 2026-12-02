@@ -21,7 +21,7 @@
         :description="isset($product) ? __('Submit the form to save your changes.') : __('Submit the form to save the new product.')"
         :icon="isset($product) ? 'fa-pen' : 'fa-plus'"
     >
-        <form action="{{ isset($product) ? route('management.products.update', $product) : route('management.products.store') }}" method="POST">
+        <form action="{{ isset($product) ? route('management.products.update', $product) : route('management.products.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             @isset($product)
@@ -92,6 +92,19 @@
                     <x-form.error name="tags.*" />
                 </x-form.field>
 
+                <x-form.field :label="__('Cover image')" for="product-cover" name="cover" :hint="__('JPEG, PNG or WEBP. Max 2 MB.')">
+                    @if (isset($product) && $product->hasMedia('cover'))
+                        <img src="{{ $product->getFirstMediaUrl('cover', 'thumb') }}" alt="{{ $product->name }}" class="size-20 rounded-xl border border-line object-cover">
+                    @endif
+
+                    <x-form.input id="product-cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp" :required="! isset($product) || ! $product->hasMedia('cover')" />
+                </x-form.field>
+
+                <x-form.field :label="__('Gallery images')" for="product-gallery" name="gallery" optional :hint="__('JPEG, PNG or WEBP. Max 2 MB.')">
+                    <x-form.input id="product-gallery" name="gallery[]" type="file" multiple accept="image/jpeg,image/png,image/webp" />
+                    <x-form.error name="gallery.*" />
+                </x-form.field>
+
                 <x-form.field :label="__('Description')" for="product-description" name="description" optional>
                     <x-form.textarea id="product-description" name="description" :placeholder="__('Briefly describe the product.')">{{ old('description', $product->description ?? null) }}</x-form.textarea>
                 </x-form.field>
@@ -113,4 +126,23 @@
             />
         </form>
     </x-admin.form-panel>
+
+    {{-- Silme butonları kendi formunu bastığı için ana formun dışında --}}
+    @if (isset($product) && $product->getMedia('gallery')->isNotEmpty())
+        <x-admin.form-panel :title="__('Gallery')" :description="__('Remove images one by one.')" icon="fa-images" class="mt-4">
+            <div class="grid grid-cols-3 gap-3 sm:grid-cols-5">
+                @foreach ($product->getMedia('gallery') as $image)
+                    <div class="flex flex-col items-center gap-2">
+                        <img src="{{ $image->getUrl('thumb') }}" alt="{{ $product->name }}" class="aspect-square w-full rounded-xl border border-line object-cover">
+                        <x-admin.delete-button
+                            :action="route('management.products.media.destroy', [$product, $image])"
+                            :label="__('Delete image')"
+                            :confirm="__('Are you sure you want to delete this image?')"
+                            :confirm-title="__('Delete image')"
+                        />
+                    </div>
+                @endforeach
+            </div>
+        </x-admin.form-panel>
+    @endif
 @endsection

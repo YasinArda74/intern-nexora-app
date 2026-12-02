@@ -21,6 +21,14 @@
     <x-admin.list>
         @forelse ($products as $product)
             <x-admin.list-row :title="$product->name" icon="fa-box">
+                <x-slot:leading>
+                    @if ($product->hasMedia('cover'))
+                        <img src="{{ $product->getFirstMediaUrl('cover', 'thumb') }}" alt="{{ $product->name }}" class="size-10 shrink-0 rounded-lg border border-line object-cover">
+                    @else
+                        <x-empty-state class="shrink-0 rounded-lg p-1.5 text-[10px]">@lang('No image')</x-empty-state>
+                    @endif
+                </x-slot:leading>
+
                 <x-slot:subtitle>
                     <span class="font-semibold text-foreground">{{ number_format((float) $product->price, 2, ',', '.') }} ₺</span>
                     · @lang('Stock: :count', ['count' => $product->stock])
