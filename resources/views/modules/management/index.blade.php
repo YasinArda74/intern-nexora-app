@@ -23,6 +23,10 @@
             @lang('Add, edit, and import brands.')
         </x-shortcut-card>
 
+        <x-shortcut-card :href="route('management.products.index')" icon="fa-box" :title="__('Product management')">
+            @lang('Add, edit, and delete products.')
+        </x-shortcut-card>
+
         @php($pendingSellerCount = \App\Models\Seller::query()->where('status', \App\Enums\SellerStatusEnum::PENDING)->count())
         <x-shortcut-card :href="route('management.sellers.index', ['status' => \App\Enums\SellerStatusEnum::PENDING->value])" icon="fa-store" :title="__('Seller management')">
             @lang(':count applications are waiting for review.', ['count' => $pendingSellerCount])
