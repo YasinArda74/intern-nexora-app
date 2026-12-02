@@ -31,6 +31,15 @@ class ProductRequest extends FormRequest
             'categories.*' => ['integer', 'distinct', Rule::exists('categories', 'id')],
             'tags' => ['nullable', 'array'],
             'tags.*' => ['integer', 'distinct', Rule::exists('tags', 'id')],
+            'cover' => [
+                Rule::requiredIf(fn (): bool => ! $this->route('product')?->hasMedia('cover')),
+                'nullable',
+                'image',
+                'mimes:jpeg,png,webp',
+                'max:2048',
+            ],
+            'gallery' => ['nullable', 'array'],
+            'gallery.*' => ['image', 'mimes:jpeg,png,webp', 'max:2048'],
         ];
     }
 }

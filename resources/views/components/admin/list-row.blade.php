@@ -2,7 +2,7 @@
     One row of an admin list.
 
     depth:    indentation level (used by the category tree)
-    slots:    toggle (optional expand button), subtitle, meta (shown before the actions), actions
+    slots:    toggle (optional expand button), leading (replaces the icon), subtitle, meta (shown before the actions), actions
 --}}
 @props([
     'title',
@@ -21,12 +21,16 @@
     @endisset
 
     <div class="flex min-w-[min(100%,180px)] flex-[1_1_220px] items-center gap-2.5">
-        <span @class([
-            'grid size-7 shrink-0 place-items-center rounded-lg text-xs text-forest',
-            'bg-sage' => $depth === 0,
-        ])>
-            <i class="fa-solid {{ $icon }}" aria-hidden="true"></i>
-        </span>
+        @isset($leading)
+            {{ $leading }}
+        @else
+            <span @class([
+                'grid size-7 shrink-0 place-items-center rounded-lg text-xs text-forest',
+                'bg-sage' => $depth === 0,
+            ])>
+                <i class="fa-solid {{ $icon }}" aria-hidden="true"></i>
+            </span>
+        @endisset
         <span class="min-w-0">
             <span class="block truncate text-[13px] font-bold">{{ $title }}</span>
             @isset($subtitle)

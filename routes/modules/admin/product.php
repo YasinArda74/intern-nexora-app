@@ -13,4 +13,5 @@ Route::controller(ProductController::class)
         Route::get('{product}/edit', 'edit')->name('edit');
         Route::put('{product}/update', 'update')->name('update');
         Route::delete('{product}/delete', 'destroy')->name('destroy');
+        Route::delete('{product}/media/{media}', 'destroyMedia')->name('media.destroy');
     });

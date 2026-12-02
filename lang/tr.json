@@ -408,5 +408,14 @@
     "Passive products are kept in the catalog but hidden in the store.": "Pasif ürünler katalogda kalır ancak mağazada gizlenir.",
     "Are you sure you want to delete the :name product?": ":name ürününü silmek istediğinizden emin misiniz?",
     "No products added yet. Use the New product button to create the first one.": "Henüz ürün eklenmedi. İlk ürünü oluşturmak için Yeni ürün butonunu kullanın.",
-    "Add, edit, and delete products.": "Ürün ekleyin, düzenleyin ve silin."
+    "Add, edit, and delete products.": "Ürün ekleyin, düzenleyin ve silin.",
+    "Cover image": "Kapak görseli",
+    "Gallery images": "Galeri görselleri",
+    "Gallery": "Galeri",
+    "JPEG, PNG or WEBP. Max 2 MB.": "JPEG, PNG veya WEBP. En fazla 2 MB.",
+    "Remove images one by one.": "Görselleri tek tek kaldırabilirsiniz.",
+    "Delete image": "Görseli sil",
+    "Are you sure you want to delete this image?": "Bu görseli silmek istediğinizden emin misiniz?",
+    "Image has been deleted!": "Görsel silindi!",
+    "No image": "Görsel yok"
 }
