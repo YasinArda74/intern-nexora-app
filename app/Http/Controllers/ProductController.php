@@ -12,6 +12,8 @@ use App\Models\Tag;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class ProductController extends Controller
 {
@@ -24,34 +26,82 @@ class ProductController extends Controller
 
     public function create(): View
     {
-        return view('modules.products.form', $this->formData(new Product));
+        $categories = Category::query()->orderBy('name')->get();
+
+        $brands = Brand::query()->where('is_active', true)->orderBy('name')->get();
+
+        $sellers = Seller::query()->where('status', SellerStatusEnum::APPROVED)->orderBy('name')->get();
+
+        $tags = Tag::query()->get();
+
+        return view(
+            'modules.products.form',
+            compact('categories', 'brands', 'sellers', 'tags')
+        );
     }
 
     public function store(ProductRequest $request): RedirectResponse
     {
-        DB::transaction(function () use ($request): void {
-            $product = Product::query()->create($request->safe()->except(['categories', 'tags']));
+        try {
+            $inputs = $request->validated();
 
-            $this->syncRelations($product, $request);
-        });
+            DB::transaction(function () use ($inputs) {
+                $product = Product::query()->create($inputs);
 
-        return redirect()
-            ->route('management.products.index')
-            ->with('status', trans('Product has been created!'));
+                // Kategoriler ve tagler product modeline sync edilir
+                $product->categories()->sync($inputs['categories']);
+                $product->tags()->sync($inputs['tags'] ?? []);
+            });
+
+            return redirect()
+                ->route('management.products.index')
+                ->with('status', trans('Product has been created!'));
+        } catch (Throwable $exception) {
+            Log::critical('Product Create Error: ' . $exception->getMessage());
+
+            return redirect()
+                ->back()
+                ->with('warning', trans('Product could not be created!'));
+        }
     }
 
     public function edit(Product $product): View
     {
-        return view('modules.products.form', $this->formData($product->load(['categories', 'tags'])));
+        $product->load([
+            'categories',
+            'tags'
+        ]);
+
+        $categories = Category::query()->orderBy('name')->get();
+
+        $brands = Brand::query()->where('is_active', true)->orderBy('name')->get();
+
+        $sellers = Seller::query()->where('status', SellerStatusEnum::APPROVED)->orderBy('name')->get();
+
+        $tags = Tag::query()->get();
+
+        return view('modules.products.form', compact('categories', 'brands', 'sellers', 'tags', 'product'));
     }
 
-    public function update(ProductRequest $request, Product $product): RedirectResponse
+    public function update(Product $product, ProductRequest $request): RedirectResponse
     {
-        DB::transaction(function () use ($request, $product): void {
-            $product->update($request->safe()->except(['categories', 'tags']));
+        try {
+            $inputs = $request->validated();
 
-            $this->syncRelations($product, $request);
-        });
+            DB::transaction(function () use ($inputs, $product): void {
+                $product->update($inputs);
+
+                // Kategoriler ve tagler product modeline sync edilir
+                $product->categories()->sync($inputs['categories']);
+                $product->tags()->sync($inputs['tags'] ?? []);
+            });
+        } catch (Throwable $exception) {
+            Log::critical('Product Update Error: ' . $exception->getMessage());
+
+            return redirect()
+                ->back()
+                ->with('warning', trans('Product could not be updated!'));
+        }
 
         return redirect()
             ->route('management.products.index')
@@ -65,25 +115,5 @@ class ProductController extends Controller
         return redirect()
             ->route('management.products.index')
             ->with('status', trans('Product has been deleted!'));
-    }
-
-    private function syncRelations(Product $product, ProductRequest $request): void
-    {
-        $product->categories()->sync($request->validated('categories'));
-        $product->tags()->sync($request->validated('tags', []));
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function formData(Product $product): array
-    {
-        return [
-            'product' => $product,
-            'categories' => Category::query()->orderBy('name')->get(),
-            'brands' => Brand::query()->where('is_active', true)->orderBy('name')->get(),
-            'sellers' => Seller::query()->where('status', SellerStatusEnum::APPROVED)->orderBy('name')->get(),
-            'tags' => Tag::query()->get(),
-        ];
     }
 }

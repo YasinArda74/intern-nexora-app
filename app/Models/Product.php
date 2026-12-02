@@ -12,7 +12,7 @@ use Spatie\Tags\HasTags;
 
 class Product extends Model
 {
-    use HasFactory ,HasTags ,SoftDeletes;
+    use HasFactory, HasTags, SoftDeletes;
 
     protected $fillable = [
         'name',
@@ -25,6 +25,28 @@ class Product extends Model
         'is_active',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'price' => 'decimal:2',
+            'is_active' => 'boolean',
+            'stock' => 'integer',
+            'brand_id' => 'integer',
+            'seller_id' => 'integer',
+        ];
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
+    public static function getTagClassName(): string
+    {
+        return Tag::class;
+    }
+
+    // region Relation
     public function categories(): BelongsToMany
     {
         return $this->belongsToMany(Category::class);
@@ -39,38 +61,23 @@ class Product extends Model
     {
         return $this->belongsTo(Seller::class);
     }
+    // endregion
 
-    protected function casts(): array
+    // Hooks
+    public static function boot(): void
     {
-        return [
-            'price' => 'decimal:2',
-            'is_active' => 'boolean',
-            'stock' => 'integer',
-        ];
-    }
+        parent::boot();
 
-    protected static function booted(): void
-    {
         static::saving(function (Product $product): void {
-            $base = Str::slug($product->name) ?: 'product';
-            $slug = $base;
-            $i = 2;
-            while (static::withTrashed()->where('slug', $slug)->whereKeyNot($product->getKey())->exists()) {
-                $slug = "{$base}-{$i}";
-                $i++;
+            if ($product->isDirty('name') || empty($product->slug)) {
+                $product->slug = Str::slug($product->name);
             }
-            $product->slug = $slug;
         });
 
-    }
-
-    public function getRouteKeyName(): string
-    {
-        return 'slug';
-    }
-
-    public static function getTagClassName(): string
-    {
-        return Tag::class;
+        static::deleted(function (Product $product): void {
+            $product->update([
+                'slug' => $product->slug.'-deleted-'.Str::uuid(),
+            ]);
+        });
     }
 }
