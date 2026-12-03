@@ -1,3 +1,10 @@
+@php
+    $rootCategories = \App\Models\Category::query()
+        ->whereDoesntHave('parents')
+        ->orderBy('name')
+        ->get();
+
+@endphp
 <div class="border-b border-line bg-sage/70">
     <p class="mx-auto max-w-8xl px-5 py-2 text-center text-xs font-medium text-forest">
         <i class="fa-solid fa-leaf mr-2" aria-hidden="true"></i>
@@ -7,12 +14,14 @@
 
 <header class="bg-surface border-b border-line">
     <div class="mx-auto flex max-w-8xl flex-wrap items-center gap-4 px-5 py-5 lg:flex-nowrap">
-        <a href="{{ route('home') }}" class="font-display text-3xl font-bold tracking-tight text-forest" aria-label="@lang('Nexora home page')">
+        <a href="{{ route('home') }}" class="font-display text-3xl font-bold tracking-tight text-forest"
+           aria-label="@lang('Nexora home page')">
             nexora<span class="text-clay">.</span>
         </a>
 
-        <form class="order-3 flex h-11 w-full items-center gap-3 rounded-full border border-line bg-page px-4 sm:order-none sm:ml-auto sm:w-auto sm:flex-1 lg:mx-8"
-              role="search">
+        <form
+            class="order-3 flex h-11 w-full items-center gap-3 rounded-full border border-line bg-page px-4 sm:order-none sm:ml-auto sm:w-auto sm:flex-1 lg:mx-8"
+            role="search">
             <i class="fa-solid fa-magnifying-glass text-muted" aria-hidden="true"></i>
             <input class="min-w-0 flex-1 border-0 bg-transparent text-sm outline-none"
                    type="search"
@@ -34,7 +43,8 @@
                         <option value="tr" @selected(app()->getLocale() === 'tr')>TR</option>
                         <option value="en" @selected(app()->getLocale() === 'en')>EN</option>
                     </select>
-                    <i class="fa-solid fa-chevron-down pointer-events-none absolute right-0 text-[10px] text-muted" aria-hidden="true"></i>
+                    <i class="fa-solid fa-chevron-down pointer-events-none absolute right-0 text-[10px] text-muted"
+                       aria-hidden="true"></i>
                 </span>
             </form>
 
@@ -63,13 +73,10 @@
 
     <nav class="border-t border-line" aria-label="@lang('Categories')">
         <div class="mx-auto flex max-w-8xl gap-7 overflow-x-auto px-5 py-3 text-sm text-muted">
-            <a href="{{ route('category') }}" class="shrink-0 transition hover:text-forest">@lang('Electronics')</a>
-            <a href="{{ route('category') }}" class="shrink-0 transition hover:text-forest">@lang('Fashion')</a>
-            <a href="{{ route('category') }}" class="shrink-0 transition hover:text-forest">@lang('Home & Living')</a>
-            <a href="{{ route('category') }}" class="shrink-0 transition hover:text-forest">@lang('Books')</a>
-            <a href="{{ route('category') }}" class="shrink-0 transition hover:text-forest">@lang('Supermarket')</a>
-            <a href="{{ route('category') }}" class="shrink-0 transition hover:text-forest">@lang('Cosmetics')</a>
-            <a href="{{ route('category') }}" class="shrink-0 transition hover:text-forest">@lang('Mother & Child')</a>
+            @foreach($rootCategories as $rootCategory)
+                <a href="{{ route('category.show', $rootCategory) }}"
+                   class="shrink-0 transition hover:text-forest">{{$rootCategory->name}}</a>
+            @endforeach
         </div>
     </nav>
 </header>

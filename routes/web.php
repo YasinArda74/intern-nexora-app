@@ -1,20 +1,15 @@
 <?php
 
+use App\Http\Controllers\StorefrontController;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('home');
-})->name('home');
+Route::get('/', [StorefrontController::class, 'home'])->name('home');
 
-Route::get('/category', function () {
-    return view('category');
-})->name('category');
+Route::get('/category/{category}', [StorefrontController::class, 'category'])->name('category.show');
 
-Route::get('/urun-detay', function () {
-    return view('product');
-})->name('detay');
+Route::get('/urun-detay/{product}', [StorefrontController::class, 'product'])->name('product.show');
 
 Route::post('/locale', function (Request $request): RedirectResponse {
     $validated = $request->validate([
