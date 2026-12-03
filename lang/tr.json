@@ -417,5 +417,11 @@
     "Delete image": "Görseli sil",
     "Are you sure you want to delete this image?": "Bu görseli silmek istediğinizden emin misiniz?",
     "Image has been deleted!": "Görsel silindi!",
-    "No image": "Görsel yok"
+    "No image": "Görsel yok",
+    "New arrivals": "Yeni gelenler",
+    "There are no products yet.": "Henüz ürün yok.",
+    "There are no categories yet.": "Henüz kategori yok.",
+    "There are no products in this category yet.": "Bu kategoride henüz ürün yok.",
+    "Subcategories": "Alt kategoriler",
+    ":count in stock": "Stokta :count adet"
 }

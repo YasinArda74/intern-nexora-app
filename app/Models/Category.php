@@ -96,6 +96,25 @@ class Category extends Model
         }
     }
 
+    public function descendantAndSelfIds(): array
+    {
+        static::loadDescendantTree(new Collection([$this]));
+        $ids = [];
+        $stack = [$this];
+        while ($stack !== []) {
+            $current = array_pop($stack);
+            if (isset($ids[$current->id])) {
+                continue;
+            }
+            $ids[$current->id] = $current->id;
+            foreach ($current->children as $child) {
+                $stack[] = $child;
+            }
+        }
+
+        return array_values($ids);
+    }
+
     public function isAncestorOf(self $category): bool
     {
         if ($this->is($category)) {
