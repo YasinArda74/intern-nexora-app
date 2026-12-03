@@ -423,5 +423,8 @@
     "There are no categories yet.": "Henüz kategori yok.",
     "There are no products in this category yet.": "Bu kategoride henüz ürün yok.",
     "Subcategories": "Alt kategoriler",
-    ":count in stock": "Stokta :count adet"
+    ":count in stock": "Stokta :count adet",
+    "Type something in the search bar to find products.": "Ürün bulmak için arama çubuğuna bir şey yazın.",
+    ":count results found": ":count sonuç bulundu",
+    "No products matched your search.": "Aramanızla eşleşen ürün bulunamadı."
 }

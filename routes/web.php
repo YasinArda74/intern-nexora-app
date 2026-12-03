@@ -11,6 +11,8 @@ Route::get('/category/{category}', [StorefrontController::class, 'category'])->n
 
 Route::get('/urun-detay/{product}', [StorefrontController::class, 'product'])->name('product.show');
 
+Route::get('search', [StorefrontController::class, 'search'])->name('search');
+
 Route::post('/locale', function (Request $request): RedirectResponse {
     $validated = $request->validate([
         'locale' => ['required', 'string', 'in:tr,en'],

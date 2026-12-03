@@ -21,13 +21,13 @@
 
         <form
             class="order-3 flex h-11 w-full items-center gap-3 rounded-full border border-line bg-page px-4 sm:order-none sm:ml-auto sm:w-auto sm:flex-1 lg:mx-8"
-            role="search">
+            role="search" action="{{route('search')}}" method="GET">
             <i class="fa-solid fa-magnifying-glass text-muted" aria-hidden="true"></i>
-            <input class="min-w-0 flex-1 border-0 bg-transparent text-sm outline-none"
+            <input name="q" class="min-w-0 flex-1 border-0 bg-transparent text-sm outline-none"
                    type="search"
                    aria-label="@lang('Search products')"
                    placeholder="@lang('What are you looking for?')">
-            <button type="button" class="text-sm font-semibold text-forest">@lang('Search')</button>
+            <button type="submit" class="text-sm font-semibold text-forest">@lang('Search')</button>
         </form>
 
         <nav class="ml-auto flex items-center gap-4 text-sm sm:gap-6" aria-label="@lang('Account and shopping')">
