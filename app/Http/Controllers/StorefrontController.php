@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class StorefrontController extends Controller
@@ -53,6 +54,29 @@ class StorefrontController extends Controller
 
         return view('product', [
             'product' => $product,
+        ]);
+    }
+
+    public function search(Request $request): View
+    {
+        $searchTerm = trim((string) $request->query('q', ''));
+        $products = null;
+        if ($searchTerm !== '') {
+            $products = Product::query()
+                ->where('is_active', true)
+                ->where(function ($query) use ($searchTerm) {
+                    $query->whereLike('name', "%{$searchTerm}%")
+                        ->orWhereLike('description', "%{$searchTerm}%");
+                })
+                ->with('media')
+                ->latest()
+                ->paginate(24)
+                ->withQueryString();
+        }
+
+        return view('search', [
+            'searchTerm' => $searchTerm,
+            'products' => $products,
         ]);
     }
 }
