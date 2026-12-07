@@ -78,6 +78,12 @@ class User extends Authenticatable
             ->withTimestamps();
     }
 
+    public function favorites(): BelongsToMany
+    {
+        return $this->belongsToMany(Product::class, 'favorite_product')
+            ->withTimestamps();
+    }
+
     /**
      * The store this user opened (applied for) as owner, if any.
      */

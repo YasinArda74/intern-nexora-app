@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\CartController;
 use App\Http\Controllers\StorefrontController;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

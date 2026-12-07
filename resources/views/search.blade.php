@@ -24,7 +24,7 @@
         @else
             <div class="grid grid-cols-2 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 @foreach ($products as $product)
-                    <x-product-card :product="$product" />
+                    <x-product-card :product="$product" :is-favorited="$favoriteProductIds->contains($product->id)" />
                 @endforeach
             </div>
 

@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class StorefrontController extends Controller
@@ -26,6 +28,7 @@ class StorefrontController extends Controller
         return view('home', [
             'products' => $products,
             'rootCategories' => $rootCategories,
+            'favoriteProductIds' => $this->favoriteProductIds(),
         ]);
     }
 
@@ -43,6 +46,7 @@ class StorefrontController extends Controller
         return view('category', [
             'category' => $category,
             'products' => $products,
+            'favoriteProductIds' => $this->favoriteProductIds(),
         ]);
     }
 
@@ -52,8 +56,12 @@ class StorefrontController extends Controller
 
         $product->load(['brand', 'categories', 'media']);
 
+        $isFavorited = Auth::check()
+            && Auth::user()->favorites()->where('products.id', $product->id)->exists();
+
         return view('product', [
             'product' => $product,
+            'isFavorited' => $isFavorited,
         ]);
     }
 
@@ -77,6 +85,21 @@ class StorefrontController extends Controller
         return view('search', [
             'searchTerm' => $searchTerm,
             'products' => $products,
+            'favoriteProductIds' => $this->favoriteProductIds(),
         ]);
+    }
+
+    /**
+     * Product ids the logged-in user has favorited, fetched with a single query.
+     *
+     * @return Collection<int, int>
+     */
+    private function favoriteProductIds(): Collection
+    {
+        if (! Auth::check()) {
+            return collect();
+        }
+
+        return Auth::user()->favorites()->pluck('products.id');
     }
 }

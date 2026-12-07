@@ -19,7 +19,7 @@
     <div class="mt-8 grid gap-6 {{ $category->children->isNotEmpty() ? 'lg:grid-cols-[230px_1fr]' : '' }}">
         @if ($category->children->isNotEmpty())
             <aside class="bg-surface h-fit rounded-2xl border border-line p-5">
-                <h2 class="font-semibold">@lang('Subcategories')</h2>
+                <h2 class="font-semibold">{{$category->name}}</h2>
                 <nav class="mt-4 flex flex-col gap-3 text-sm text-muted" aria-label="@lang('Subcategories')">
                     @foreach ($category->children as $child)
                         <a href="{{ route('category.show', $child) }}" class="hover:text-forest">{{ $child->name }}</a>
@@ -38,7 +38,7 @@
             @else
                 <div class="grid grid-cols-2 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     @foreach ($products as $product)
-                        <x-product-card :product="$product" />
+                        <x-product-card :product="$product" :is-favorited="$favoriteProductIds->contains($product->id)" />
                     @endforeach
                 </div>
 
