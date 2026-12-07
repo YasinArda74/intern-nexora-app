@@ -70,7 +70,14 @@
 
         <aside class="bg-surface h-fit rounded-3xl border border-line p-5">
             <p class="text-2xl font-bold">{{ $formattedPrice }}</p>
-            <x-button :href="route('sepet')" size="lg" class="mt-4 w-full">@lang('Add to cart')</x-button>
+            @if ($product->stock > 0)
+                <form method="POST" action="{{ route('cart.store', $product) }}">
+                    @csrf
+                    <x-button type="submit" size="lg" class="mt-4 w-full">@lang('Add to cart')</x-button>
+                </form>
+            @else
+                <x-button type="button" size="lg" class="mt-4 w-full" disabled>@lang('Out of stock')</x-button>
+            @endif
             <p class="mt-4 text-center text-xs text-muted"><i class="fa-solid fa-lock mr-1" aria-hidden="true"></i>@lang('Secure shopping')</p>
         </aside>
     </div>

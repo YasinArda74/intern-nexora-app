@@ -16,8 +16,13 @@
     <a href="{{ route('product.show', $product) }}" class="mt-4 block min-h-10 text-sm font-semibold leading-5 hover:text-forest">{{ $product->name }}</a>
     <div class="mt-3 flex items-center justify-between gap-2">
         <strong class="text-lg">{{ number_format((float) $product->price, 2, ',', '.') }} TL</strong>
-        <a href="{{ route('sepet') }}" class="grid size-10 place-items-center rounded-full bg-sage text-forest transition hover:bg-forest hover:text-white" aria-label="{{ trans('Add :product to cart', ['product' => $product->name]) }}">
-            <i class="fa-solid fa-plus" aria-hidden="true"></i>
-        </a>
+        @if ($product->stock > 0)
+            <form method="POST" action="{{ route('cart.store', $product) }}">
+                @csrf
+                <button type="submit" class="grid size-10 place-items-center rounded-full bg-sage text-forest transition hover:bg-forest hover:text-white" aria-label="{{ trans('Add :product to cart', ['product' => $product->name]) }}">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                </button>
+            </form>
+        @endif
     </div>
 </article>
