@@ -62,12 +62,12 @@
                     <i class="fa-regular fa-heart text-base" aria-hidden="true"></i>
                     <span class="hidden sm:inline">@lang('Favorites')</span>
                 </a>
-            @endauth
 
-            <a href="{{ route('sepet') }}" class="flex items-center gap-2 transition hover:text-clay">
-                <i class="fa-solid fa-bag-shopping text-base" aria-hidden="true"></i>
-                <span class="hidden sm:inline">@lang('My Cart')</span>
-            </a>
+                <a href="{{ route('sepet') }}" class="flex items-center gap-2 transition hover:text-clay">
+                    <i class="fa-solid fa-bag-shopping text-base" aria-hidden="true"></i>
+                    <span class="hidden sm:inline">@lang('My Cart')</span>
+                </a>
+            @endauth
         </nav>
     </div>
 
