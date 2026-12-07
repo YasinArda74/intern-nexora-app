@@ -58,7 +58,7 @@
                 @endguest
             </a>
             @auth
-                <a href="{{ route('favorites') }}" class="flex items-center gap-2 transition hover:text-clay">
+                <a href="{{ route('favorites.index') }}" class="flex items-center gap-2 transition hover:text-clay">
                     <i class="fa-regular fa-heart text-base" aria-hidden="true"></i>
                     <span class="hidden sm:inline">@lang('Favorites')</span>
                 </a>

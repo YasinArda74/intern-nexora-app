@@ -33,7 +33,7 @@
             ['url' => '/profile', 'icon' => 'fa-solid fa-user', 'label' => __('My personal information'), 'active' => false],
             ['url' => '/profile', 'icon' => 'fa-solid fa-location-dot', 'label' => __('My addresses'), 'active' => false],
             ['url' => '#', 'icon' => 'fa-solid fa-credit-card', 'label' => __('My payment methods'), 'active' => false],
-            ['url' => route('favorites'), 'icon' => 'fa-regular fa-heart', 'label' => __('My favorites'), 'active' => false],
+            ['url' => route('favorites.index'), 'icon' => 'fa-regular fa-heart', 'label' => __('My favorites'), 'active' => false],
         ];
     @endphp
 

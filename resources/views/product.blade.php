@@ -71,6 +71,25 @@
         <aside class="bg-surface h-fit rounded-3xl border border-line p-5">
             <p class="text-2xl font-bold">{{ $formattedPrice }}</p>
             <x-button :href="route('sepet')" size="lg" class="mt-4 w-full">@lang('Add to cart')</x-button>
+
+            @if ($isFavorited)
+                <form method="POST" action="{{ route('favorites.destroy', $product) }}" class="mt-3">
+                    @csrf
+                    @method('DELETE')
+                    <x-button type="submit" variant="secondary" size="lg" class="w-full">
+                        <i class="fa-solid fa-heart text-clay" aria-hidden="true"></i>
+                        @lang('Remove from favorites')
+                    </x-button>
+                </form>
+            @else
+                <form method="POST" action="{{ route('favorites.store', $product) }}" class="mt-3">
+                    @csrf
+                    <x-button type="submit" variant="secondary" size="lg" class="w-full">
+                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        @lang('Add to favorites')
+                    </x-button>
+                </form>
+            @endif
             <p class="mt-4 text-center text-xs text-muted"><i class="fa-solid fa-lock mr-1" aria-hidden="true"></i>@lang('Secure shopping')</p>
         </aside>
     </div>

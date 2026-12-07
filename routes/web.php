@@ -24,10 +24,6 @@ Route::post('/locale', function (Request $request): RedirectResponse {
 })->name('locale.switch');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/favorites', function () {
-        return view('favorites');
-    })->name('favorites');
-
     Route::get('/sepet', function () {
         return view('cart');
     })->name('sepet');
