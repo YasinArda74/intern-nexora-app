@@ -30,7 +30,7 @@ class AuthController extends Controller
         if (Auth::attempt(['username' => $credentials['username'], 'password' => $credentials['password']])) {
             $request->session()->regenerate();
 
-            return redirect()->route('home');
+            return redirect()->intended(route('home'));
         }
     }
 

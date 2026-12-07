@@ -24,9 +24,14 @@ Route::post('/locale', function (Request $request): RedirectResponse {
 })->name('locale.switch');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/sepet', function () {
-        return view('cart');
-    })->name('sepet');
+    Route::get('/favorites', function () {
+        return view('favorites');
+    })->name('favorites');
+
+    Route::get('/sepet', [CartController::class, 'index'])->name('sepet');
+    Route::post('/sepet/{product}', [CartController::class, 'store'])->name('cart.store');
+    Route::put('/sepet/{cartItem}', [CartController::class, 'update'])->name('cart.update');
+    Route::delete('/sepet/{cartItem}', [CartController::class, 'destroy'])->name('cart.destroy');
 
     Route::get('/profile', function () {
         return view('profile');
