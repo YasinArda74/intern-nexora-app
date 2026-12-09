@@ -79,6 +79,33 @@
                 <div class="my-5 border-t border-line"></div>
                 <div class="flex justify-between text-lg font-bold"><span>@lang('Subtotal')</span><span data-testid="cart-subtotal">{{ number_format($subtotal, 2, ',', '.') }} TL</span></div>
                 <p class="mt-3 text-xs text-muted">@lang('Prices are calculated from current product prices.')</p>
+
+                <div class="my-5 border-t border-line"></div>
+
+                @if ($addresses->isEmpty())
+                    <p class="text-xs text-muted">@lang('Add a delivery address to place your order.')</p>
+                    <x-button :href="route('addresses.create')" class="mt-3 w-full">
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        @lang('Add address')
+                    </x-button>
+                @else
+                    <form method="POST" action="{{ route('orders.store') }}" class="flex flex-col gap-3">
+                        @csrf
+                        <x-form.field :label="__('Delivery address')" for="order-address" name="address_id">
+                            <x-form.select id="order-address" name="address_id" required>
+                                @foreach ($addresses as $address)
+                                    <option value="{{ $address->id }}" @selected(old('address_id', $addresses->firstWhere('is_default', true)?->id) == $address->id)>
+                                        {{ $address->title }} · {{ $address->district }} / {{ $address->city }}
+                                    </option>
+                                @endforeach
+                            </x-form.select>
+                        </x-form.field>
+                        <x-button type="submit" class="w-full" :disabled="$subtotal <= 0">
+                            <i class="fa-solid fa-check" aria-hidden="true"></i>
+                            @lang('Place order')
+                        </x-button>
+                    </form>
+                @endif
             </aside>
         </div>
     @endif

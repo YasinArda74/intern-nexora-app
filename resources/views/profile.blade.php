@@ -29,9 +29,9 @@
 
     @php
         $accountLinks = [
-            ['url' => '/profile', 'icon' => 'fa-solid fa-box', 'label' => __('My orders'), 'active' => true],
+            ['url' => route('profile').'#orders', 'icon' => 'fa-solid fa-box', 'label' => __('My orders'), 'active' => true],
             ['url' => '/profile', 'icon' => 'fa-solid fa-user', 'label' => __('My personal information'), 'active' => false],
-            ['url' => '/profile', 'icon' => 'fa-solid fa-location-dot', 'label' => __('My addresses'), 'active' => false],
+            ['url' => route('addresses.index'), 'icon' => 'fa-solid fa-location-dot', 'label' => __('My addresses'), 'active' => false],
             ['url' => '#', 'icon' => 'fa-solid fa-credit-card', 'label' => __('My payment methods'), 'active' => false],
             ['url' => route('favorites.index'), 'icon' => 'fa-regular fa-heart', 'label' => __('My favorites'), 'active' => false],
         ];
@@ -66,10 +66,10 @@
 
         <section class="min-w-0" aria-label="@lang('Account overview')">
             <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,190px),1fr))] gap-3.5">
-                <x-shortcut-card href="/profile" icon="fa-box" :title="__('My orders')" :action="__('View')">
+                <x-shortcut-card href="#orders" icon="fa-box" :title="__('My orders')" :action="__('View')">
                     @lang('View your recent orders')
                 </x-shortcut-card>
-                <x-shortcut-card href="/profile" icon="fa-location-dot" :title="__('My addresses')" :action="__('View')">
+                <x-shortcut-card :href="route('addresses.index')" icon="fa-location-dot" :title="__('My addresses')" :action="__('View')">
                     @lang('Manage your delivery addresses')
                 </x-shortcut-card>
                 <x-shortcut-card href="/profile" icon="fa-user-pen" :title="__('Personal information')" :action="__('View')">
@@ -77,14 +77,22 @@
                 </x-shortcut-card>
             </div>
 
-            <section class="mt-4.5 rounded-[18px] border border-line bg-surface p-5">
-                <h2 class="font-display text-xl font-medium">@lang('Your latest order')</h2>
-                <div class="mt-4 flex flex-col items-start justify-between gap-3.5 rounded-xl bg-page p-4 text-xs sm:flex-row sm:items-center">
-                    <div>
-                        <strong>#NX-2026-01482</strong>
-                        <p class="mt-1 text-[11px] text-muted">{{ trans('Wireless Bluetooth Headphones') }} · 2.499 TL</p>
-                    </div>
-                    <x-badge>@lang('Delivered')</x-badge>
+            <section id="orders" class="mt-4.5 rounded-[18px] border border-line bg-surface p-5">
+                <h2 class="font-display text-xl font-medium">@lang('My orders')</h2>
+                <div class="mt-4 flex flex-col gap-2.5">
+                    @forelse ($orders as $order)
+                        <a href="{{ route('orders.show', $order) }}" class="flex flex-col items-start justify-between gap-3.5 rounded-xl bg-page p-4 text-xs transition hover:bg-sage sm:flex-row sm:items-center">
+                            <div>
+                                <strong>#{{ $order->orderNumber() }}</strong>
+                                <p class="mt-1 text-[11px] text-muted">
+                                    {{ $order->created_at->format('d.m.Y') }} · @lang(':count items', ['count' => $order->items_count]) · {{ number_format($order->total, 2, ',', '.') }} TL
+                                </p>
+                            </div>
+                            <x-badge :variant="$order->status->badgeVariant()">{{ $order->status->label() }}</x-badge>
+                        </a>
+                    @empty
+                        <x-empty-state>@lang('You have no orders yet.')</x-empty-state>
+                    @endforelse
                 </div>
             </section>
         </section>

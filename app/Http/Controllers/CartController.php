@@ -27,7 +27,12 @@ class CartController extends Controller
             }
         }
 
-        return view('cart', compact('cartItems', 'subtotal'));
+        $addresses = Auth::user()->addresses()
+            ->orderByDesc('is_default')
+            ->orderByDesc('id')
+            ->get();
+
+        return view('cart', compact('cartItems', 'subtotal', 'addresses'));
     }
 
     public function store(Product $product): RedirectResponse

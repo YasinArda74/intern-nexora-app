@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\StorefrontController;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -33,7 +35,5 @@ Route::middleware('auth')->group(function () {
     Route::put('/sepet/{cartItem}', [CartController::class, 'update'])->name('cart.update');
     Route::delete('/sepet/{cartItem}', [CartController::class, 'destroy'])->name('cart.destroy');
 
-    Route::get('/profile', function () {
-        return view('profile');
-    })->name('profile');
+    Route::get('/profile', [OrderController::class, 'index'])->name('profile');
 });
