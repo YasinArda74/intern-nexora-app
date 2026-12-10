@@ -54,7 +54,7 @@
                             @break
                     @endswitch
                 </p>
-                @if ($latestReason && in_array($seller->status, [SellerStatusEnum::REJECTED, SellerStatusEnum::SUSPENDED], true))
+                @if ($latestReason && $seller->status->requiresReason())
                     <p class="mt-3 rounded-xl bg-page p-3 text-xs leading-relaxed">
                         <strong>@lang('Reason'):</strong> {{ $latestReason }}
                     </p>
@@ -63,17 +63,21 @@
         </section>
     @else
         <div class="mx-auto mb-6 grid max-w-180 gap-3 sm:grid-cols-3">
-            @foreach ([
-                ['icon' => 'fa-file-signature', 'title' => __('1. Apply'), 'text' => __('Fill in your store and company details.')],
-                ['icon' => 'fa-user-check', 'title' => __('2. Review'), 'text' => __('Our team reviews your application.')],
-                ['icon' => 'fa-store', 'title' => __('3. Start selling'), 'text' => __('Once approved, your store goes live.')],
-            ] as $step)
-                <div class="rounded-[18px] border border-line bg-surface p-4">
-                    <i class="fa-solid {{ $step['icon'] }} text-lg text-forest" aria-hidden="true"></i>
-                    <strong class="mt-3 block text-[13px]">{{ $step['title'] }}</strong>
-                    <span class="mt-1 block text-[11px] leading-relaxed text-muted">{{ $step['text'] }}</span>
-                </div>
-            @endforeach
+            <div class="rounded-[18px] border border-line bg-surface p-4">
+                <i class="fa-solid fa-file-signature text-lg text-forest" aria-hidden="true"></i>
+                <strong class="mt-3 block text-[13px]">@lang('1. Apply')</strong>
+                <span class="mt-1 block text-[11px] leading-relaxed text-muted">@lang('Fill in your store and company details.')</span>
+            </div>
+            <div class="rounded-[18px] border border-line bg-surface p-4">
+                <i class="fa-solid fa-user-check text-lg text-forest" aria-hidden="true"></i>
+                <strong class="mt-3 block text-[13px]">@lang('2. Review')</strong>
+                <span class="mt-1 block text-[11px] leading-relaxed text-muted">@lang('Our team reviews your application.')</span>
+            </div>
+            <div class="rounded-[18px] border border-line bg-surface p-4">
+                <i class="fa-solid fa-store text-lg text-forest" aria-hidden="true"></i>
+                <strong class="mt-3 block text-[13px]">@lang('3. Start selling')</strong>
+                <span class="mt-1 block text-[11px] leading-relaxed text-muted">@lang('Once approved, your store goes live.')</span>
+            </div>
         </div>
     @endif
 

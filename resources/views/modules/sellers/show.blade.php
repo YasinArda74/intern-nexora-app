@@ -1,39 +1,6 @@
 @extends('layouts.app')
 
-@use('App\Enums\SellerStatusEnum')
 @use('App\Enums\SellerUserRoleEnum')
-
-@php
-    $transitions = $seller->status->allowedTransitions();
-    $reasonRequired = [SellerStatusEnum::REJECTED, SellerStatusEnum::SUSPENDED];
-
-    $actionLabels = [
-        SellerStatusEnum::APPROVED->value => $seller->status === SellerStatusEnum::SUSPENDED ? __('Reactivate store') : __('Approve application'),
-        SellerStatusEnum::REJECTED->value => __('Reject application'),
-        SellerStatusEnum::SUSPENDED->value => __('Suspend store'),
-        SellerStatusEnum::PENDING->value => __('Move back to review'),
-    ];
-
-    $details = [
-        __('Store information') => [
-            __('Store email') => $seller->email,
-            __('Phone') => $seller->phone,
-            __('Slug') => $seller->slug,
-            __('Description') => $seller->description ?: '—',
-        ],
-        __('Company and billing') => [
-            __('Company title') => $seller->company_name,
-            __('Tax number') => $seller->tax_number,
-            __('Tax office') => $seller->tax_office,
-            __('IBAN') => trim(chunk_split($seller->iban, 4, ' ')),
-        ],
-        __('Address') => [
-            __('City') => $seller->city,
-            __('District') => $seller->district,
-            __('Address') => $seller->address,
-        ],
-    ];
-@endphp
 
 @section('title', $seller->name)
 
@@ -60,19 +27,67 @@
 
     <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div class="flex min-w-0 flex-col gap-4">
-            @foreach ($details as $section => $rows)
-                <section class="rounded-[18px] border border-line bg-surface p-5">
-                    <h2 class="text-base font-bold">{{ $section }}</h2>
-                    <dl class="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2">
-                        @foreach ($rows as $label => $value)
-                            <div @class(['min-w-0', 'sm:col-span-2' => in_array($label, [__('Description'), __('Address')], true)])>
-                                <dt class="text-[11px] font-semibold tracking-wide text-muted uppercase">{{ $label }}</dt>
-                                <dd class="mt-1 text-[13px] break-words">{{ $value }}</dd>
-                            </div>
-                        @endforeach
-                    </dl>
-                </section>
-            @endforeach
+            <section class="rounded-[18px] border border-line bg-surface p-5">
+                <h2 class="text-base font-bold">@lang('Store information')</h2>
+                <dl class="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+                    <div class="min-w-0">
+                        <dt class="text-[11px] font-semibold tracking-wide text-muted uppercase">@lang('Store email')</dt>
+                        <dd class="mt-1 text-[13px] break-words">{{ $seller->email }}</dd>
+                    </div>
+                    <div class="min-w-0">
+                        <dt class="text-[11px] font-semibold tracking-wide text-muted uppercase">@lang('Phone')</dt>
+                        <dd class="mt-1 text-[13px] break-words">{{ $seller->phone }}</dd>
+                    </div>
+                    <div class="min-w-0">
+                        <dt class="text-[11px] font-semibold tracking-wide text-muted uppercase">@lang('Slug')</dt>
+                        <dd class="mt-1 text-[13px] break-words">{{ $seller->slug }}</dd>
+                    </div>
+                    <div class="min-w-0 sm:col-span-2">
+                        <dt class="text-[11px] font-semibold tracking-wide text-muted uppercase">@lang('Description')</dt>
+                        <dd class="mt-1 text-[13px] break-words">{{ $seller->description ?: '—' }}</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="rounded-[18px] border border-line bg-surface p-5">
+                <h2 class="text-base font-bold">@lang('Company and billing')</h2>
+                <dl class="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+                    <div class="min-w-0">
+                        <dt class="text-[11px] font-semibold tracking-wide text-muted uppercase">@lang('Company title')</dt>
+                        <dd class="mt-1 text-[13px] break-words">{{ $seller->company_name }}</dd>
+                    </div>
+                    <div class="min-w-0">
+                        <dt class="text-[11px] font-semibold tracking-wide text-muted uppercase">@lang('Tax number')</dt>
+                        <dd class="mt-1 text-[13px] break-words">{{ $seller->tax_number }}</dd>
+                    </div>
+                    <div class="min-w-0">
+                        <dt class="text-[11px] font-semibold tracking-wide text-muted uppercase">@lang('Tax office')</dt>
+                        <dd class="mt-1 text-[13px] break-words">{{ $seller->tax_office }}</dd>
+                    </div>
+                    <div class="min-w-0">
+                        <dt class="text-[11px] font-semibold tracking-wide text-muted uppercase">@lang('IBAN')</dt>
+                        <dd class="mt-1 text-[13px] break-words">{{ trim(chunk_split($seller->iban, 4, ' ')) }}</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="rounded-[18px] border border-line bg-surface p-5">
+                <h2 class="text-base font-bold">@lang('Address')</h2>
+                <dl class="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+                    <div class="min-w-0">
+                        <dt class="text-[11px] font-semibold tracking-wide text-muted uppercase">@lang('City')</dt>
+                        <dd class="mt-1 text-[13px] break-words">{{ $seller->city }}</dd>
+                    </div>
+                    <div class="min-w-0">
+                        <dt class="text-[11px] font-semibold tracking-wide text-muted uppercase">@lang('District')</dt>
+                        <dd class="mt-1 text-[13px] break-words">{{ $seller->district }}</dd>
+                    </div>
+                    <div class="min-w-0 sm:col-span-2">
+                        <dt class="text-[11px] font-semibold tracking-wide text-muted uppercase">@lang('Address')</dt>
+                        <dd class="mt-1 text-[13px] break-words">{{ $seller->address }}</dd>
+                    </div>
+                </dl>
+            </section>
 
             <section class="rounded-[18px] border border-line bg-surface p-5">
                 <h2 class="text-base font-bold">@lang('Store users')</h2>
@@ -97,17 +112,14 @@
             <section class="rounded-[18px] border border-line bg-surface p-5" aria-labelledby="seller-actions-title">
                 <h2 id="seller-actions-title" class="text-base font-bold">@lang('Actions')</h2>
 
-                @forelse ($transitions as $transition)
-                    @php
-                        $needsReason = in_array($transition, $reasonRequired, true);
-                    @endphp
+                @forelse ($seller->status->allowedTransitions() as $transition)
                     <form
                         action="{{ route('management.sellers.status.update', $seller) }}"
                         method="POST"
                         class="mt-4 flex flex-col gap-2.5 border-t border-line pt-4 first-of-type:border-0 first-of-type:pt-0"
-                        @if ($needsReason)
+                        @if ($transition->requiresReason())
                             data-confirm="{{ __('Are you sure? The seller will see the reason you wrote.') }}"
-                            data-confirm-title="{{ $actionLabels[$transition->value] }}"
+                            data-confirm-title="{{ $transition->actionLabel($seller->status) }}"
                             data-confirm-accept="{{ __('Confirm') }}"
                         @endif
                     >
@@ -115,7 +127,7 @@
                         @method('PUT')
                         <input type="hidden" name="status" value="{{ $transition->value }}">
 
-                        @if ($needsReason)
+                        @if ($transition->requiresReason())
                             <label for="reason-{{ $transition->value }}" class="text-xs font-semibold">@lang('Reason')</label>
                             <x-form.textarea
                                 id="reason-{{ $transition->value }}"
@@ -132,10 +144,10 @@
 
                         <x-button
                             type="submit"
-                            :variant="$needsReason ? 'secondary' : 'primary'"
-                            @class(['w-full', 'text-danger hover:border-danger' => $needsReason])
+                            :variant="$transition->requiresReason() ? 'secondary' : 'primary'"
+                            @class(['w-full', 'text-danger hover:border-danger' => $transition->requiresReason()])
                         >
-                            {{ $actionLabels[$transition->value] }}
+                            {{ $transition->actionLabel($seller->status) }}
                         </x-button>
                     </form>
                 @empty
