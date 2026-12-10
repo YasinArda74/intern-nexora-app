@@ -27,16 +27,6 @@
         </x-button>
     </x-admin.page-header>
 
-    @php
-        $accountLinks = [
-            ['url' => route('profile').'#orders', 'icon' => 'fa-solid fa-box', 'label' => __('My orders'), 'active' => true],
-            ['url' => '/profile', 'icon' => 'fa-solid fa-user', 'label' => __('My personal information'), 'active' => false],
-            ['url' => route('addresses.index'), 'icon' => 'fa-solid fa-location-dot', 'label' => __('My addresses'), 'active' => false],
-            ['url' => '#', 'icon' => 'fa-solid fa-credit-card', 'label' => __('My payment methods'), 'active' => false],
-            ['url' => route('favorites.index'), 'icon' => 'fa-regular fa-heart', 'label' => __('My favorites'), 'active' => false],
-        ];
-    @endphp
-
     <div class="grid items-start gap-6 md:grid-cols-[250px_minmax(0,1fr)]">
         <aside class="order-2 rounded-[18px] border border-line bg-surface p-4 md:order-none">
             <div class="flex items-center gap-3 border-b border-line pb-4">
@@ -47,20 +37,26 @@
                 </span>
             </div>
             <nav class="flex flex-col gap-1 pt-3" aria-label="@lang('Account menu')">
-                @foreach ($accountLinks as $link)
-                    <a
-                        href="{{ $link['url'] }}"
-                        @class([
-                            'flex items-center gap-3 rounded-[11px] px-2.5 py-3 text-xs transition hover:bg-sage hover:text-forest',
-                            'bg-sage font-bold text-forest' => $link['active'],
-                            'text-muted' => ! $link['active'],
-                        ])
-                        @if ($link['active']) aria-current="page" @endif
-                    >
-                        <i class="{{ $link['icon'] }} w-4 text-center" aria-hidden="true"></i>
-                        {{ $link['label'] }}
-                    </a>
-                @endforeach
+                <a href="{{ route('profile') }}#orders" class="flex items-center gap-3 rounded-[11px] bg-sage px-2.5 py-3 text-xs font-bold text-forest transition hover:bg-sage hover:text-forest" aria-current="page">
+                    <i class="fa-solid fa-box w-4 text-center" aria-hidden="true"></i>
+                    @lang('My orders')
+                </a>
+                <a href="{{ route('profile') }}" class="flex items-center gap-3 rounded-[11px] px-2.5 py-3 text-xs text-muted transition hover:bg-sage hover:text-forest">
+                    <i class="fa-solid fa-user w-4 text-center" aria-hidden="true"></i>
+                    @lang('My personal information')
+                </a>
+                <a href="{{ route('addresses.index') }}" class="flex items-center gap-3 rounded-[11px] px-2.5 py-3 text-xs text-muted transition hover:bg-sage hover:text-forest">
+                    <i class="fa-solid fa-location-dot w-4 text-center" aria-hidden="true"></i>
+                    @lang('My addresses')
+                </a>
+                <a href="#" class="flex items-center gap-3 rounded-[11px] px-2.5 py-3 text-xs text-muted transition hover:bg-sage hover:text-forest">
+                    <i class="fa-solid fa-credit-card w-4 text-center" aria-hidden="true"></i>
+                    @lang('My payment methods')
+                </a>
+                <a href="{{ route('favorites.index') }}" class="flex items-center gap-3 rounded-[11px] px-2.5 py-3 text-xs text-muted transition hover:bg-sage hover:text-forest">
+                    <i class="fa-regular fa-heart w-4 text-center" aria-hidden="true"></i>
+                    @lang('My favorites')
+                </a>
             </nav>
         </aside>
 

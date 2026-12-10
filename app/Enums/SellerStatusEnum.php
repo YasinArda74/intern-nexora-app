@@ -85,4 +85,28 @@ enum SellerStatusEnum: string
     {
         return in_array($status, $this->allowedTransitions(), true);
     }
+
+    /**
+     * Whether moving to this status needs a reason shown to the seller.
+     */
+    public function requiresReason(): bool
+    {
+        return match ($this) {
+            self::REJECTED, self::SUSPENDED => true,
+            self::PENDING, self::APPROVED => false,
+        };
+    }
+
+    /**
+     * Button label for moving a seller from the given status to this one.
+     */
+    public function actionLabel(self $currentStatus): string
+    {
+        return match ($this) {
+            self::APPROVED => $currentStatus === self::SUSPENDED ? trans('Reactivate store') : trans('Approve application'),
+            self::REJECTED => trans('Reject application'),
+            self::SUSPENDED => trans('Suspend store'),
+            self::PENDING => trans('Move back to review'),
+        };
+    }
 }
