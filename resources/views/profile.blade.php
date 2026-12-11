@@ -30,7 +30,7 @@
     <div class="grid items-start gap-6 md:grid-cols-[250px_minmax(0,1fr)]">
         <aside class="order-2 rounded-[18px] border border-line bg-surface p-4 md:order-none">
             <div class="flex items-center gap-3 border-b border-line pb-4">
-                <span class="grid size-12 shrink-0 place-items-center rounded-full bg-sage font-bold text-forest">AY</span>
+                <span class="grid size-12 shrink-0 place-items-center rounded-full bg-sage font-bold text-forest">{{ mb_strtoupper(mb_substr(Auth::user()->first_name, 0, 1).mb_substr(Auth::user()->last_name, 0, 1)) }}</span>
                 <span>
                     <strong class="block text-[13px]">@lang('Hello!') {{ Auth::user()->first_name }}</strong>
                     <small class="mt-1 block text-[11px] text-muted">@lang('Your membership is active')</small>
@@ -41,7 +41,7 @@
                     <i class="fa-solid fa-box w-4 text-center" aria-hidden="true"></i>
                     @lang('My orders')
                 </a>
-                <a href="{{ route('profile') }}" class="flex items-center gap-3 rounded-[11px] px-2.5 py-3 text-xs text-muted transition hover:bg-sage hover:text-forest">
+                <a href="{{ route('profile.edit') }}" class="flex items-center gap-3 rounded-[11px] px-2.5 py-3 text-xs text-muted transition hover:bg-sage hover:text-forest">
                     <i class="fa-solid fa-user w-4 text-center" aria-hidden="true"></i>
                     @lang('My personal information')
                 </a>
@@ -68,7 +68,7 @@
                 <x-shortcut-card :href="route('addresses.index')" icon="fa-location-dot" :title="__('My addresses')" :action="__('View')">
                     @lang('Manage your delivery addresses')
                 </x-shortcut-card>
-                <x-shortcut-card href="/profile" icon="fa-user-pen" :title="__('Personal information')" :action="__('View')">
+                <x-shortcut-card :href="route('profile.edit')" icon="fa-user-pen" :title="trans('Personal information')" :action="trans('View')">
                     @lang('Update your account information')
                 </x-shortcut-card>
             </div>
