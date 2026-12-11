@@ -475,5 +475,16 @@
     "You have no orders yet.": "Henüz siparişin yok.",
     "Add a delivery address to place your order.": "Sipariş verebilmek için bir teslimat adresi ekle.",
     "Add address": "Adres ekle",
+    "Update your name, gender and sign-in details here.": "Adını, cinsiyetini ve giriş bilgilerini buradan güncelleyebilirsin.",
+    "Account summary": "Hesap özeti",
+    "Member since": "Üyelik başlangıcı",
+    "Member since :date": "Üyelik başlangıcı: :date",
+    "How should we address you?": "Sana nasıl hitap edelim?",
+    "Your name appears on your orders and invoices.": "Adın siparişlerinde ve faturalarında görünür.",
+    "Sign-in details": "Giriş bilgilerin",
+    "You sign in with your username, and order updates go to your email.": "Giriş yaparken kullanıcı adını kullanırsın, sipariş bildirimleri e-postana gelir.",
+    "Current password": "Mevcut şifre",
+    "Only needed if you change your username or email.": "Sadece kullanıcı adını veya e-postanı değiştirirsen gerekir.",
+    "Your personal information has been updated!": "Kişisel bilgilerin güncellendi!",
     "Place order": "Siparişi oluştur"
 }
