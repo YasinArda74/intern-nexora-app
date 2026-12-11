@@ -18,9 +18,6 @@ class ProfileController extends Controller
     {
         $inputs = $request->validated();
 
-        // Mevcut şifre sadece doğrulama için gelir, kayda yazılmaz
-        unset($inputs['current_password']);
-
         Auth::user()->update($inputs);
 
         return redirect()

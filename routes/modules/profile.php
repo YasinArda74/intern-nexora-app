@@ -5,9 +5,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::controller(ProfileController::class)
     ->middleware('auth')
-    ->prefix('profile/personal-information')
+    ->prefix('profile')
     ->as('profile.')
     ->group(function () {
-        Route::get('/', 'edit')->name('edit');
-        Route::put('/', 'update')->name('update');
+        Route::get('/personal-information', 'edit')->name('edit');
+        Route::put('/personal-information', 'update')->name('update');
     });
