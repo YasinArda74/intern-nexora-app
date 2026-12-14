@@ -486,5 +486,13 @@
     "Current password": "Mevcut şifre",
     "Only needed if you change your username or email.": "Sadece kullanıcı adını veya e-postanı değiştirirsen gerekir.",
     "Your personal information has been updated!": "Kişisel bilgilerin güncellendi!",
-    "Place order": "Siparişi oluştur"
+    "Place order": "Siparişi oluştur",
+    "My store": "Mağazam",
+    "Add, edit and delete the products of your store.": "Mağazanın ürünlerini ekle, düzenle ve sil.",
+    "You need an approved store to manage products.": "Ürün yönetebilmek için onaylı bir mağazan olmalı.",
+    "Your store is :status. You can manage products once it is approved.": "Mağazanın durumu: :status. Mağazan onaylandığında ürünlerini yönetebilirsin.",
+    "This product does not belong to your store.": "Bu ürün senin mağazana ait değil.",
+    "Image could not be found!": "Görsel bulunamadı!",
+    "Product could not be created!": "Ürün oluşturulamadı!",
+    "Product could not be updated!": "Ürün güncellenemedi!"
 }

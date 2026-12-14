@@ -22,7 +22,7 @@ class ProductRequest extends FormRequest
             'stock' => ['required', 'integer', 'min:0'],
             'is_active' => ['nullable', 'boolean'],
             'brand_id' => ['nullable', 'integer', Rule::exists('brands', 'id')],
-            'seller_id' => [
+            'seller_id' => [Rule::excludeIf(fn (): bool => $this->routeIs('my-store.*')),
                 'nullable',
                 'integer',
                 Rule::exists('sellers', 'id')->where('status', SellerStatusEnum::APPROVED->value),

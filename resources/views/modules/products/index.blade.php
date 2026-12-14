@@ -1,20 +1,28 @@
 @extends('layouts.app')
 
-@section('title', __('Product management'))
+{{-- Admin kataloğu ve satıcının "Mağazam" paneli aynı listeyi kullanır; $store yalnızca satıcı panelinde gelir --}}
+@php
+    $routePrefix = isset($store) ? 'my-store.products' : 'management.products';
+@endphp
+
+@section('title', isset($store) ? trans('My store') : trans('Product management'))
 
 @section('content')
     <x-admin.page-header
-        :title="__('Product management')"
-        :eyebrow="__('Store layout')"
-        :breadcrumbs="[__('My Account') => route('profile'), __('Management Panel') => route('management.index')]"
+        :title="isset($store) ? trans('My store') : trans('Product management')"
+        :eyebrow="isset($store) ? $store->name : trans('Store layout')"
+        :intro="isset($store) ? trans('Add, edit and delete the products of your store.') : null"
+        :breadcrumbs="isset($store)
+            ? [trans('My Account') => route('profile')]
+            : [trans('My Account') => route('profile'), trans('Management Panel') => route('management.index')]"
     >
-        <x-button :href="route('management.products.create')" class="w-full sm:w-auto">
+        <x-button :href="route($routePrefix.'.create')" class="w-full sm:w-auto">
             <i class="fa-solid fa-plus" aria-hidden="true"></i>
             @lang('New product')
         </x-button>
     </x-admin.page-header>
 
-    <x-admin.list-heading :title="__('Products')" :description="__('Passive products are kept in the catalog but hidden in the store.')">
+    <x-admin.list-heading :title="trans('Products')" :description="trans('Passive products are kept in the catalog but hidden in the store.')">
         <x-badge>@lang(':count products', ['count' => $products->total()])</x-badge>
     </x-admin.list-heading>
 
@@ -39,17 +47,17 @@
                         <x-badge variant="warning">@lang('Out of stock')</x-badge>
                     @endif
                     <x-badge :variant="$product->is_active ? 'success' : 'muted'">
-                        {{ $product->is_active ? __('Active') : __('Passive') }}
+                        {{ $product->is_active ? trans('Active') : trans('Passive') }}
                     </x-badge>
                 </x-slot:meta>
 
                 <x-slot:actions>
-                    <x-icon-button :href="route('management.products.edit', $product)" icon="fa-pen" :label="__('Edit :name', ['name' => $product->name])" />
+                    <x-icon-button :href="route($routePrefix.'.edit', $product)" icon="fa-pen" :label="trans('Edit :name', ['name' => $product->name])" />
                     <x-admin.delete-button
-                        :action="route('management.products.destroy', $product)"
-                        :label="__('Delete :name', ['name' => $product->name])"
-                        :confirm="__('Are you sure you want to delete the :name product?', ['name' => $product->name])"
-                        :confirm-title="__('Delete product')"
+                        :action="route($routePrefix.'.destroy', $product)"
+                        :label="trans('Delete :name', ['name' => $product->name])"
+                        :confirm="trans('Are you sure you want to delete the :name product?', ['name' => $product->name])"
+                        :confirm-title="trans('Delete product')"
                     />
                 </x-slot:actions>
             </x-admin.list-row>

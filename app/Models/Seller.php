@@ -72,6 +72,14 @@ class Seller extends Model
     {
         return $this->hasMany(SellerStatusHistory::class)->latest('id');
     }
+
+    /**
+     * @return HasMany<Product, $this>
+     */
+    public function products(): HasMany
+    {
+        return $this->hasMany(Product::class);
+    }
     // endregion
 
     public function isApproved(): bool
