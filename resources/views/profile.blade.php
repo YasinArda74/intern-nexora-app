@@ -4,9 +4,9 @@
 
 @section('content')
     <x-admin.page-header
-        :title="__('My account')"
-        :eyebrow="__('Your personal space')"
-        :intro="__('Easily manage your account details, orders, and preferences.')"
+        :title="trans('My account')"
+        :eyebrow="trans('Your personal space')"
+        :intro="trans('Easily manage your account details, orders, and preferences.')"
     >
         @role('admin')
             <x-button :href="route('management.index')">
@@ -17,9 +17,10 @@
         @php
             $ownedSeller = Auth::user()->ownedSeller();
         @endphp
-        <x-button :href="route('seller-application.create')" :variant="$ownedSeller ? 'secondary' : 'outline'">
+        {{-- Başvurusu olan herkes panele gider; mağaza onaylı değilse panel başvuru sayfasına geri yönlendirir --}}
+        <x-button :href="$ownedSeller ? route('my-store.products.index') : route('seller-application.create')" :variant="$ownedSeller ? 'secondary' : 'outline'">
             <i class="fa-solid fa-store" aria-hidden="true"></i>
-            {{ $ownedSeller ? __('My store application') : __('Become a seller') }}
+            {{ $ownedSeller ? trans('My store') : trans('Become a seller') }}
         </x-button>
         <x-button :href="route('logout')" variant="secondary">
             <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
@@ -62,10 +63,10 @@
 
         <section class="min-w-0" aria-label="@lang('Account overview')">
             <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,190px),1fr))] gap-3.5">
-                <x-shortcut-card href="#orders" icon="fa-box" :title="__('My orders')" :action="__('View')">
+                <x-shortcut-card href="#orders" icon="fa-box" :title="trans('My orders')" :action="trans('View')">
                     @lang('View your recent orders')
                 </x-shortcut-card>
-                <x-shortcut-card :href="route('addresses.index')" icon="fa-location-dot" :title="__('My addresses')" :action="__('View')">
+                <x-shortcut-card :href="route('addresses.index')" icon="fa-location-dot" :title="trans('My addresses')" :action="trans('View')">
                     @lang('Manage your delivery addresses')
                 </x-shortcut-card>
                 <x-shortcut-card :href="route('profile.edit')" icon="fa-user-pen" :title="trans('Personal information')" :action="trans('View')">
