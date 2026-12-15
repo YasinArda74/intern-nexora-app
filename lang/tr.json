@@ -511,5 +511,6 @@
     "This user is already a member of your store.": "Bu kullanıcı zaten mağazanda kayıtlı.",
     "Staff member has been added!": "Personel eklendi!",
     "This user is not a staff member of your store.": "Bu kullanıcı mağazanın personeli değil.",
-    "Staff member has been removed!": "Personel çıkarıldı!"
+    "Staff member has been removed!": "Personel çıkarıldı!",
+    "Wrong username or password" : "Yanlış kullanıcı adı veya şifre"
 }

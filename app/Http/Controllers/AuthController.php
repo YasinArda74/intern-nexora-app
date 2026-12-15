@@ -27,10 +27,12 @@ class AuthController extends Controller
     {
         $credentials = $request->validated();
 
-        if (Auth::attempt(['username' => $credentials['username'], 'password' => $credentials['password']])) {
+        if (Auth::attempt(['username' => $credentials['username'], 'password' => $credentials['password'], 'is_active' => true])) {
             $request->session()->regenerate();
 
             return redirect()->intended(route('home'));
+        } else {
+            return back()->with('error', trans('Wrong username or password'));
         }
     }
 
