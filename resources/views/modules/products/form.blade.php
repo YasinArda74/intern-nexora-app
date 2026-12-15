@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-{{-- Admin kataloğu ve satıcının "Mağazam" paneli aynı formu kullanır; $store yalnızca satıcı panelinde gelir --}}
+{{-- Admin kataloğu ve satıcının "Mağazam" paneli aynı formu kullanır; $stores yalnızca satıcı panelinde gelir --}}
 @php
-    $routePrefix = isset($store) ? 'my-store.products' : 'management.products';
+    $routePrefix = isset($stores) ? 'my-store.products' : 'management.products';
 @endphp
 
 @section('title', isset($product) ? trans('Edit product') : trans('New product'))
@@ -12,9 +12,9 @@
 
     <x-admin.page-header
         :title="isset($product) ? trans('Edit product') : trans('New product')"
-        :eyebrow="isset($store) ? $store->name : trans('Product management')"
+        :eyebrow="isset($stores) ? trans('My store') : trans('Product management')"
         :intro="trans('Products are listed under at least one category. The slug is generated automatically from the name.')"
-        :breadcrumbs="isset($store)
+        :breadcrumbs="isset($stores)
             ? [trans('My Account') => route('profile'), trans('My store') => route($routePrefix.'.index')]
             : [
                 trans('My Account') => route('profile'),
@@ -74,8 +74,17 @@
                         </x-form.select>
                     </x-form.field>
 
-                    {{-- Satıcı panelinde ürün her zaman oturumdaki mağazaya yazılır, seçim gösterilmez --}}
-                    @unless (isset($store))
+                    @isset($stores)
+                        @unless (isset($product))
+                            <x-form.field :label="trans('Store')" for="product-store" name="seller_id">
+                                <x-form.select id="product-store" name="seller_id" required>
+                                    @foreach ($stores as $store)
+                                        <option value="{{ $store->id }}" @selected((int) old('seller_id') === $store->id)>{{ $store->name }}</option>
+                                    @endforeach
+                                </x-form.select>
+                            </x-form.field>
+                        @endunless
+                    @else
                         <x-form.field :label="trans('Seller')" for="product-seller" name="seller_id" optional :hint="trans('Only approved sellers are listed.')">
                             <x-form.select id="product-seller" name="seller_id">
                                 <option value="">@lang('No seller')</option>
@@ -84,7 +93,7 @@
                                 @endforeach
                             </x-form.select>
                         </x-form.field>
-                    @endunless
+                    @endisset
                 </div>
 
                 <x-form.field :label="trans('Tags')" for="product-tags" name="tags" optional>

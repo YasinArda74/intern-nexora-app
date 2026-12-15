@@ -1,21 +1,27 @@
 @extends('layouts.app')
 
-{{-- Admin kataloğu ve satıcının "Mağazam" paneli aynı listeyi kullanır; $store yalnızca satıcı panelinde gelir --}}
+{{-- Admin kataloğu ve satıcının "Mağazam" paneli aynı listeyi kullanır; $stores yalnızca satıcı panelinde gelir --}}
 @php
-    $routePrefix = isset($store) ? 'my-store.products' : 'management.products';
+    $routePrefix = isset($stores) ? 'my-store.products' : 'management.products';
 @endphp
 
-@section('title', isset($store) ? trans('My store') : trans('Product management'))
+@section('title', isset($stores) ? trans('My store') : trans('Product management'))
 
 @section('content')
     <x-admin.page-header
-        :title="isset($store) ? trans('My store') : trans('Product management')"
-        :eyebrow="isset($store) ? $store->name : trans('Store layout')"
-        :intro="isset($store) ? trans('Add, edit and delete the products of your store.') : null"
-        :breadcrumbs="isset($store)
+        :title="isset($stores) ? trans('My store') : trans('Product management')"
+        :eyebrow="isset($stores) ? $stores->pluck('name')->join(', ') : trans('Store layout')"
+        :intro="isset($stores) ? trans('Add, edit and delete the products of your store.') : null"
+        :breadcrumbs="isset($stores)
             ? [trans('My Account') => route('profile')]
             : [trans('My Account') => route('profile'), trans('Management Panel') => route('management.index')]"
     >
+        @if (isset($stores) && $isOwner)
+            <x-button :href="route('my-store.staff.index')" variant="secondary" class="w-full sm:w-auto">
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+                @lang('Store staff')
+            </x-button>
+        @endif
         <x-button :href="route($routePrefix.'.create')" class="w-full sm:w-auto">
             <i class="fa-solid fa-plus" aria-hidden="true"></i>
             @lang('New product')
@@ -28,6 +34,9 @@
 
     <x-admin.list>
         @forelse ($products as $product)
+            @if (isset($stores) && ($loop->first || $products[$loop->index - 1]->seller_id !== $product->seller_id))
+                <h3 class="bg-page px-3.5 py-2.5 text-xs font-bold">{{ $product->seller->name }}</h3>
+            @endif
             <x-admin.list-row :title="$product->name" icon="fa-box">
                 <x-slot:leading>
                     @if ($product->hasMedia('cover'))

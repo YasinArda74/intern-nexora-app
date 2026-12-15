@@ -22,11 +22,18 @@ class ProductRequest extends FormRequest
             'stock' => ['required', 'integer', 'min:0'],
             'is_active' => ['nullable', 'boolean'],
             'brand_id' => ['nullable', 'integer', Rule::exists('brands', 'id')],
-            'seller_id' => [Rule::excludeIf(fn (): bool => $this->routeIs('my-store.*')),
-                'nullable',
-                'integer',
-                Rule::exists('sellers', 'id')->where('status', SellerStatusEnum::APPROVED->value),
-            ],
+            'seller_id' => $this->routeIs('my-store.*')
+                ? [
+                    Rule::excludeIf($this->routeIs('my-store.products.update')),
+                    'required',
+                    'integer',
+                    Rule::in($this->user()->sellers()->where('status', SellerStatusEnum::APPROVED->value)->pluck('sellers.id')),
+                ]
+                : [
+                    'nullable',
+                    'integer',
+                    Rule::exists('sellers', 'id')->where('status', SellerStatusEnum::APPROVED->value),
+                ],
             'categories' => ['required', 'array', 'min:1'],
             'categories.*' => ['integer', 'distinct', Rule::exists('categories', 'id')],
             'tags' => ['nullable', 'array'],

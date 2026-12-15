@@ -15,12 +15,12 @@
             </x-button>
         @endrole
         @php
-            $ownedSeller = Auth::user()->ownedSeller();
+            $store = Auth::user()->sellers()->first();
         @endphp
         {{-- Başvurusu olan herkes panele gider; mağaza onaylı değilse panel başvuru sayfasına geri yönlendirir --}}
-        <x-button :href="$ownedSeller ? route('my-store.products.index') : route('seller-application.create')" :variant="$ownedSeller ? 'secondary' : 'outline'">
+        <x-button :href="$store ? route('my-store.products.index') : route('seller-application.create')" :variant="$store ? 'secondary' : 'outline'">
             <i class="fa-solid fa-store" aria-hidden="true"></i>
-            {{ $ownedSeller ? trans('My store') : trans('Become a seller') }}
+            {{ $store ? trans('My store') : trans('Become a seller') }}
         </x-button>
         <x-button :href="route('logout')" variant="secondary">
             <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>

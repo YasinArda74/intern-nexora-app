@@ -97,6 +97,16 @@ class User extends Authenticatable
     }
 
     /**
+     * The store this user works at as staff, if any.
+     */
+    public function staffSeller(): ?Seller
+    {
+        return $this->sellers()
+            ->wherePivot('role', SellerUserRoleEnum::STAFF->value)
+            ->first();
+    }
+
+    /**
      * @return HasMany<CartItem, $this>
      */
     public function cartItems(): HasMany
