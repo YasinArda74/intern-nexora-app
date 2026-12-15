@@ -494,5 +494,22 @@
     "This product does not belong to your store.": "Bu ürün senin mağazana ait değil.",
     "Image could not be found!": "Görsel bulunamadı!",
     "Product could not be created!": "Ürün oluşturulamadı!",
-    "Product could not be updated!": "Ürün güncellenemedi!"
+    "Product could not be updated!": "Ürün güncellenemedi!",
+    "Store staff": "Mağaza personeli",
+    "Staff members can add, edit and delete the products of your store.": "Personel, mağazanın ürünlerini ekleyebilir, düzenleyebilir ve silebilir.",
+    "Add staff": "Personel ekle",
+    "The person must already have a Nexora account.": "Kişinin Nexora'da bir hesabı olmalı.",
+    "Add": "Ekle",
+    ":count staff": ":count personel",
+    "Remove :name": ":name kişisini çıkar",
+    "Are you sure you want to remove :name from your store?": ":name kişisini mağazandan çıkarmak istediğine emin misin?",
+    "Remove staff": "Personeli çıkar",
+    "No staff added yet.": "Henüz personel eklenmedi.",
+    "Only the store owner can manage staff.": "Personeli yalnızca mağaza sahibi yönetebilir.",
+    "Staff members cannot apply to open a store.": "Personel mağaza açma başvurusu yapamaz.",
+    "No account was found with this email. Ask them to sign up first.": "Bu e-postaya ait bir hesap bulunamadı. Önce üye olmasını iste.",
+    "This user is already a member of your store.": "Bu kullanıcı zaten mağazanda kayıtlı.",
+    "Staff member has been added!": "Personel eklendi!",
+    "This user is not a staff member of your store.": "Bu kullanıcı mağazanın personeli değil.",
+    "Staff member has been removed!": "Personel çıkarıldı!"
 }

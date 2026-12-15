@@ -6,13 +6,39 @@ use App\Enums\SellerStatusEnum;
 use App\Enums\SellerUserRoleEnum;
 use App\Http\Requests\SellerApplicationRequest;
 use App\Models\Seller;
+use Closure;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
-class SellerApplicationController extends Controller
+class SellerApplicationController extends Controller implements HasMiddleware
 {
+    /**
+     * Staff members work in someone else's store, so they cannot see or send the application form.
+     *
+     * @return list<Closure>
+     */
+    public static function middleware(): array
+    {
+        return [
+            function (Request $request, Closure $next): Response {
+                $user = $request->user();
+
+                if ($user->ownedSeller() === null && $user->staffSeller() !== null) {
+                    return redirect()
+                        ->route('profile')
+                        ->with('warning', trans('Staff members cannot apply to open a store.'));
+                }
+
+                return $next($request);
+            },
+        ];
+    }
+
     public function create(): View
     {
         $seller = Auth::user()->ownedSeller();

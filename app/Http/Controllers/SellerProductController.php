@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\SellerStatusEnum;
 use App\Http\Requests\ProductRequest;
 use App\Models\Brand;
 use App\Models\Category;
@@ -10,6 +11,7 @@ use App\Models\Seller;
 use App\Models\Tag;
 use Closure;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
@@ -23,7 +25,7 @@ use Throwable;
 class SellerProductController extends Controller implements HasMiddleware
 {
     /**
-     * Only the owner of an approved store can reach this panel. Everyone else goes back to the application page.
+     * Only users with at least one approved store (as owner or staff) can reach this panel. Everyone else goes back to the application page.
      *
      * @return list<Closure>
      */
@@ -31,7 +33,8 @@ class SellerProductController extends Controller implements HasMiddleware
     {
         return [
             function (Request $request, Closure $next): Response {
-                $seller = $request->user()->ownedSeller();
+                $ownedSeller = $request->user()->ownedSeller();
+                $seller = $ownedSeller ?? $request->user()->sellers()->first();
 
                 if ($seller === null) {
                     return redirect()
@@ -39,9 +42,9 @@ class SellerProductController extends Controller implements HasMiddleware
                         ->with('warning', trans('You need an approved store to manage products.'));
                 }
 
-                if (! $seller->isApproved()) {
+                if (! $request->user()->sellers()->where('status', SellerStatusEnum::APPROVED->value)->exists()) {
                     return redirect()
-                        ->route('seller-application.create')
+                        ->route($ownedSeller ? 'seller-application.create' : 'profile')
                         ->with('warning', trans('Your store is :status. You can manage products once it is approved.', [
                             'status' => $seller->status->label(),
                         ]));
@@ -54,17 +57,23 @@ class SellerProductController extends Controller implements HasMiddleware
 
     public function index(): View
     {
-        $store = $this->currentStore();
+        $stores = $this->approvedStores();
 
         return view('modules.products.index', [
-            'store' => $store,
-            'products' => $store->products()->with('media')->orderByDesc('id')->paginate(15),
+            'stores' => $stores,
+            'isOwner' => Auth::user()->ownedSeller() !== null,
+            'products' => Product::query()
+                ->whereIn('seller_id', $stores->pluck('id'))
+                ->with(['media', 'seller'])
+                ->orderBy('seller_id')
+                ->orderByDesc('id')
+                ->paginate(15),
         ]);
     }
 
     public function create(): View
     {
-        $store = $this->currentStore();
+        $stores = $this->approvedStores();
 
         $categories = Category::query()->orderBy('name')->get();
 
@@ -72,14 +81,13 @@ class SellerProductController extends Controller implements HasMiddleware
 
         $tags = Tag::query()->get();
 
-        return view('modules.products.form', compact('store', 'categories', 'brands', 'tags'));
+        return view('modules.products.form', compact('stores', 'categories', 'brands', 'tags'));
     }
 
     public function store(ProductRequest $request): RedirectResponse
     {
         try {
-            // seller_id formdan alınmaz, her zaman oturumdaki kullanıcının mağazası yazılır
-            $inputs = [...$request->validated(), 'seller_id' => $this->currentStore()->id];
+            $inputs = $request->validated();
 
             DB::transaction(function () use ($inputs): void {
                 $product = Product::query()->create($inputs);
@@ -107,9 +115,9 @@ class SellerProductController extends Controller implements HasMiddleware
 
     public function edit(Product $product): View|RedirectResponse
     {
-        $store = $this->currentStore();
+        $stores = $this->approvedStores();
 
-        if ($product->seller_id !== $store->id) {
+        if (! $stores->contains('id', $product->seller_id)) {
             return $this->redirectForeignProduct();
         }
 
@@ -121,19 +129,17 @@ class SellerProductController extends Controller implements HasMiddleware
 
         $tags = Tag::query()->get();
 
-        return view('modules.products.form', compact('store', 'categories', 'brands', 'tags', 'product'));
+        return view('modules.products.form', compact('stores', 'categories', 'brands', 'tags', 'product'));
     }
 
     public function update(Product $product, ProductRequest $request): RedirectResponse
     {
-        $store = $this->currentStore();
-
-        if ($product->seller_id !== $store->id) {
+        if (! $this->approvedStores()->contains('id', $product->seller_id)) {
             return $this->redirectForeignProduct();
         }
 
         try {
-            $inputs = [...$request->validated(), 'seller_id' => $store->id];
+            $inputs = $request->validated();
 
             DB::transaction(function () use ($inputs, $product): void {
                 $product->update($inputs);
@@ -164,7 +170,7 @@ class SellerProductController extends Controller implements HasMiddleware
 
     public function destroy(Product $product): RedirectResponse
     {
-        if ($product->seller_id !== $this->currentStore()->id) {
+        if (! $this->approvedStores()->contains('id', $product->seller_id)) {
             return $this->redirectForeignProduct();
         }
 
@@ -177,7 +183,7 @@ class SellerProductController extends Controller implements HasMiddleware
 
     public function destroyMedia(Product $product, Media $media): RedirectResponse
     {
-        if ($product->seller_id !== $this->currentStore()->id) {
+        if (! $this->approvedStores()->contains('id', $product->seller_id)) {
             return $this->redirectForeignProduct();
         }
 
@@ -199,11 +205,13 @@ class SellerProductController extends Controller implements HasMiddleware
     }
 
     /**
-     * The approved store of the signed-in owner. The middleware guarantees it exists.
+     * Approved stores the signed-in user works at as owner or staff. The middleware guarantees at least one.
+     *
+     * @return Collection<int, Seller>
      */
-    private function currentStore(): Seller
+    private function approvedStores(): Collection
     {
-        return Auth::user()->ownedSeller();
+        return Auth::user()->sellers()->where('status', SellerStatusEnum::APPROVED->value)->get();
     }
 
     private function redirectForeignProduct(): RedirectResponse

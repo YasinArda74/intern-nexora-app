@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\SellerApplicationController;
 use App\Http\Controllers\SellerProductController;
+use App\Http\Controllers\SellerStaffController;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(SellerApplicationController::class)
@@ -25,4 +26,14 @@ Route::controller(SellerProductController::class)
         Route::put('products/{product}', 'update')->name('update');
         Route::delete('products/{product}', 'destroy')->name('destroy');
         Route::delete('products/{product}/media/{media}', 'destroyMedia')->name('media.destroy');
+    });
+
+Route::controller(SellerStaffController::class)
+    ->middleware('auth')
+    ->prefix('my-store/staff')
+    ->as('my-store.staff.')
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->name('store');
+        Route::delete('{user}', 'destroy')->name('destroy');
     });
