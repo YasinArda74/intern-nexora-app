@@ -8,7 +8,9 @@ use App\Http\Requests\RegisterRequest;
 use App\Http\Requests\ResetPasswordRequest;
 use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Contracts\View\View;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -56,10 +58,30 @@ class AuthController extends Controller
 
         $user = User::query()->create($inputs);
 
+        event(new Registered($user));
+
         Auth::login($user);
 
-        return redirect()->intended();
+        return redirect()->route('verification.notice');
+    }
 
+    public function getVerifyEmail(): View
+    {
+        return view('auth.verify-email');
+    }
+
+    public function getVerifyEmailConfirm(EmailVerificationRequest $request): RedirectResponse
+    {
+        $request->fulfill();
+
+        return redirect()->route('profile')->with('status', trans('Your email address has been verified.'));
+    }
+
+    public function postVerificationNotification(Request $request): RedirectResponse
+    {
+        $request->user()->sendEmailVerificationNotification();
+
+        return back()->with('status', trans('A new verification link has been sent to your email address.'));
     }
 
     public function getForgotPassword(): View

@@ -4,7 +4,7 @@ use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(OrderController::class)
-    ->middleware('auth')
+    ->middleware(['auth', 'verified'])
     ->prefix('siparislerim')
     ->as('orders.')
     ->group(function () {

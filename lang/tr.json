@@ -512,5 +512,17 @@
     "Staff member has been added!": "Personel eklendi!",
     "This user is not a staff member of your store.": "Bu kullanıcı mağazanın personeli değil.",
     "Staff member has been removed!": "Personel çıkarıldı!",
-    "Wrong username or password" : "Yanlış kullanıcı adı veya şifre"
+    "Wrong username or password" : "Yanlış kullanıcı adı veya şifre",
+    "Your email address has been verified.": "E-posta adresin doğrulandı.",
+    "A new verification link has been sent to your email address.": "E-posta adresine yeni bir doğrulama bağlantısı gönderildi.",
+    "Verify your email": "E-postanı doğrula",
+    "One last step to complete your membership.": "Üyeliğini tamamlamak için son bir adım kaldı.",
+    "You can browse the store freely. Your cart, orders and seller application open after verification.": "Mağazayı serbestçe gezebilirsin. Sepet, sipariş ve satıcı başvurusu doğrulamadan sonra açılır.",
+    "Email verification": "E-posta doğrulama",
+    "Check your inbox": "Gelen kutunu kontrol et",
+    "We sent a verification link to :email. Click the link to verify your account.": ":email adresine bir doğrulama bağlantısı gönderdik. Hesabını doğrulamak için bağlantıya tıkla.",
+    "Resend verification email": "Doğrulama e-postasını yeniden gönder",
+    "Continue shopping": "Alışverişe devam et",
+    "Your email address is not verified yet.": "E-posta adresin henüz doğrulanmadı.",
+    "Verify your email to use your cart, place orders and apply as a seller.": "Sepetini kullanmak, sipariş vermek ve satıcı başvurusu yapmak için e-postanı doğrula."
 }

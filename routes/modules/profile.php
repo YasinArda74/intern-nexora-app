@@ -4,7 +4,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(ProfileController::class)
-    ->middleware('auth')
+    ->middleware(['auth', 'verified'])
     ->prefix('profile')
     ->as('profile.')
     ->group(function () {

@@ -30,10 +30,12 @@ Route::middleware('auth')->group(function () {
         return view('favorites');
     })->name('favorites');
 
-    Route::get('/sepet', [CartController::class, 'index'])->name('sepet');
-    Route::post('/sepet/{product}', [CartController::class, 'store'])->name('cart.store');
-    Route::put('/sepet/{cartItem}', [CartController::class, 'update'])->name('cart.update');
-    Route::delete('/sepet/{cartItem}', [CartController::class, 'destroy'])->name('cart.destroy');
+    Route::middleware('verified')->group(function () {
+        Route::get('/sepet', [CartController::class, 'index'])->name('sepet');
+        Route::post('/sepet/{product}', [CartController::class, 'store'])->name('cart.store');
+        Route::put('/sepet/{cartItem}', [CartController::class, 'update'])->name('cart.update');
+        Route::delete('/sepet/{cartItem}', [CartController::class, 'destroy'])->name('cart.destroy');
+    });
 
     Route::get('/profile', [OrderController::class, 'index'])->name('profile');
 });

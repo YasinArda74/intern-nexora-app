@@ -62,6 +62,22 @@
         </aside>
 
         <section class="min-w-0" aria-label="@lang('Account overview')">
+            @unless (Auth::user()->hasVerifiedEmail())
+                <div class="mb-4 flex flex-col items-start justify-between gap-3 rounded-[18px] border border-clay/30 bg-surface p-5 sm:flex-row sm:items-center">
+                    <div>
+                        <strong class="block text-sm">@lang('Your email address is not verified yet.')</strong>
+                        <p class="mt-1 text-xs text-muted">@lang('Verify your email to use your cart, place orders and apply as a seller.')</p>
+                    </div>
+                    <form action="{{ route('verification.send') }}" method="POST">
+                        @csrf
+                        <x-button type="submit" variant="outline">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            @lang('Resend verification email')
+                        </x-button>
+                    </form>
+                </div>
+            @endunless
+
             <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,190px),1fr))] gap-3.5">
                 <x-shortcut-card href="#orders" icon="fa-box" :title="trans('My orders')" :action="trans('View')">
                     @lang('View your recent orders')

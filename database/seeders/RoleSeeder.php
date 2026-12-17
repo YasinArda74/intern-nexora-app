@@ -25,8 +25,12 @@ class RoleSeeder extends Seeder
                 'first_name' => 'Admin',
                 'last_name' => 'Nexora',
                 'username' => 'admin',
-            ])->only(['first_name', 'last_name', 'username', 'gender', 'is_active', 'email_verified_at']) + ['password' => 'password'],
+            ])->only(['first_name', 'last_name', 'username', 'gender', 'is_active']) + ['password' => 'password'],
         );
+
+        if (! $admin->hasVerifiedEmail()) {
+            $admin->markEmailAsVerified();
+        }
 
         $admin->assignRole($adminRole);
     }
