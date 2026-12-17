@@ -22,4 +22,13 @@ Route::controller(AuthController::class)->group(function () {
     });
 
     Route::get('logout', 'getLogout')->name('logout')->middleware('auth');
+
+    Route::middleware('auth')->group(function () {
+        Route::get('/email/verify', 'getVerifyEmail')->name('verification.notice');
+
+        Route::middleware('throttle:6,1')->group(function () {
+            Route::get('/email/verify/{id}/{hash}', 'getVerifyEmailConfirm')->middleware('signed')->name('verification.verify');
+            Route::post('/email/verification-notification', 'postVerificationNotification')->name('verification.send');
+        });
+    });
 });

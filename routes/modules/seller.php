@@ -6,7 +6,7 @@ use App\Http\Controllers\SellerStaffController;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(SellerApplicationController::class)
-    ->middleware('auth')
+    ->middleware(['auth', 'verified'])
     ->prefix('satici-ol')
     ->as('seller-application.')
     ->group(function () {
