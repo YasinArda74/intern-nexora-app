@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\SellerApplicationController;
+use App\Http\Controllers\SellerOrderController;
 use App\Http\Controllers\SellerProductController;
 use App\Http\Controllers\SellerStaffController;
 use Illuminate\Support\Facades\Route;
@@ -26,6 +27,15 @@ Route::controller(SellerProductController::class)
         Route::put('products/{product}', 'update')->name('update');
         Route::delete('products/{product}', 'destroy')->name('destroy');
         Route::delete('products/{product}/media/{media}', 'destroyMedia')->name('media.destroy');
+    });
+
+Route::controller(SellerOrderController::class)
+    ->middleware('auth')
+    ->prefix('my-store/orders')
+    ->as('my-store.orders.')
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('{order}', 'show')->name('show');
     });
 
 Route::controller(SellerStaffController::class)

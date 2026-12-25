@@ -22,10 +22,13 @@
             <i class="fa-solid fa-store" aria-hidden="true"></i>
             {{ $store ? trans('My store') : trans('Become a seller') }}
         </x-button>
-        <x-button :href="route('logout')" variant="secondary">
-            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
-            @lang('Sign out')
-        </x-button>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <x-button type="submit" variant="secondary">
+                <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                @lang('Sign out')
+            </x-button>
+        </form>
     </x-admin.page-header>
 
     <div class="grid items-start gap-6 md:grid-cols-[250px_minmax(0,1fr)]">

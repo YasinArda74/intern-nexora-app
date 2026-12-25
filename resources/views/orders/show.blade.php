@@ -9,7 +9,16 @@
         :breadcrumbs="[__('My Account') => route('profile')]"
     >
         <x-badge :variant="$order->status->badgeVariant()">{{ $order->status->label() }}</x-badge>
-        @if ($order->status === \App\Enums\OrderStatusEnum::PLACED)
+        @if ($order->status === \App\Enums\OrderStatusEnum::PENDING_PAYMENT)
+            <form method="POST" action="{{ route('payments.pay', $order) }}">
+                @csrf
+                <x-button type="submit">
+                    <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
+                    @lang('Complete payment')
+                </x-button>
+            </form>
+        @endif
+        @if ($order->status->isCancellableByCustomer())
             <form
                 method="POST"
                 action="{{ route('orders.cancel', $order) }}"
@@ -48,6 +57,13 @@
             <p class="mt-1 text-sm text-muted">{{ $order->address_phone }}</p>
             <div class="my-5 border-t border-line"></div>
             <div class="flex justify-between text-lg font-bold"><span>@lang('Total')</span><span>{{ number_format($order->total, 2, ',', '.') }} TL</span></div>
+            @if ($order->status === \App\Enums\OrderStatusEnum::PENDING_PAYMENT)
+                <p class="mt-3 text-xs text-muted">@lang('Products are reserved for 30 minutes. Orders that are not paid by then are cancelled.')</p>
+            @endif
         </aside>
+    </div>
+
+    <div class="mt-6 max-w-xl">
+        @include('partials.order-status-history', ['histories' => $order->statusHistories])
     </div>
 @endsection

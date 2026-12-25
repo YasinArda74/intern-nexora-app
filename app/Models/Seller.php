@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\SellerStatusEnum;
 use App\Enums\SellerUserRoleEnum;
+use App\Notifications\SellerStatusChangedNotification;
 use Database\Factories\SellerFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -122,6 +123,10 @@ class Seller extends Model
                 $this->users->each(fn (User $user) => $user->assignRole($sellerRole));
             }
         });
+
+        if ($status !== SellerStatusEnum::PENDING) {
+            $this->owners->each(fn (User $owner) => $owner->notify(new SellerStatusChangedNotification($this, $reason)));
+        }
     }
 
     public function getRouteKeyName(): string

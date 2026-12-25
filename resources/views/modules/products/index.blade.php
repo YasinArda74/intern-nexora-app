@@ -16,6 +16,12 @@
             ? [trans('My Account') => route('profile')]
             : [trans('My Account') => route('profile'), trans('Management Panel') => route('management.index')]"
     >
+        @if (isset($stores))
+            <x-button :href="route('my-store.orders.index')" variant="secondary" class="w-full sm:w-auto">
+                <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                @lang('Store orders')
+            </x-button>
+        @endif
         @if (isset($stores) && $isOwner)
             <x-button :href="route('my-store.staff.index')" variant="secondary" class="w-full sm:w-auto">
                 <i class="fa-solid fa-users" aria-hidden="true"></i>

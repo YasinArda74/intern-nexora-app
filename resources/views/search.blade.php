@@ -12,6 +12,12 @@
     @if ($products === null)
         <x-empty-state>@lang('Type something in the search bar to find products.')</x-empty-state>
     @else
+        <div class="grid gap-6 lg:grid-cols-[250px_1fr]">
+        <aside class="h-fit">
+            @include('partials.product-filters')
+        </aside>
+
+        <section>
         <div class="bg-surface mb-4 rounded-2xl border border-line p-4">
             <p class="text-sm font-semibold">
                 “{{ $searchTerm }}”
@@ -32,5 +38,7 @@
                 {{ $products->links() }}
             </div>
         @endif
+        </section>
+        </div>
     @endif
 @endsection

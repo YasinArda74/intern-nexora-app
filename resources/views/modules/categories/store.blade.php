@@ -37,7 +37,7 @@
         :description="$category->exists ? __('Submit the form to save your changes.') : __('Submit the form to save the new category.')"
         :icon="$category->exists ? 'fa-pen' : 'fa-plus'"
     >
-        <form action="{{ $category->exists ? route('management.categories.update', $category) : route('management.categories.create') }}" method="POST">
+        <form action="{{ $category->exists ? route('management.categories.update', $category) : route('management.categories.store') }}" method="POST">
             @csrf
             @if ($category->exists)
                 @method('PUT')
