@@ -10,7 +10,7 @@ Route::controller(CategoryController::class)
         Route::get('/', 'getIndex')->name('index');
 
         Route::get('create', 'getCreate')->name('create');
-        Route::post('create', 'postCreate');
+        Route::post('create', 'postCreate')->name('store');
 
         Route::post('import', 'importCategories')->name('import');
         Route::get('download/template', 'downloadCategoryImportTemplate')->name('download.sample_excel');

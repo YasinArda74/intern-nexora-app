@@ -21,7 +21,7 @@ Route::controller(AuthController::class)->group(function () {
         });
     });
 
-    Route::get('logout', 'getLogout')->name('logout')->middleware('auth');
+    Route::post('logout', 'postLogout')->name('logout')->middleware('auth');
 
     Route::middleware('auth')->group(function () {
         Route::get('/email/verify', 'getVerifyEmail')->name('verification.notice');

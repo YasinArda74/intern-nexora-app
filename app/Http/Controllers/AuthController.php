@@ -38,13 +38,14 @@ class AuthController extends Controller
         }
     }
 
-    public function getLogout()
+    public function postLogout(Request $request): RedirectResponse
     {
         Auth::logout();
 
-        return redirect()->intended(
-            route('login')
-        );
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login');
     }
 
     public function getRegister(): View

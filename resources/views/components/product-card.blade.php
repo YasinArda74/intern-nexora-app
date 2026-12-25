@@ -33,6 +33,13 @@
         @endif
     </div>
     <a href="{{ route('product.show', $product) }}" class="mt-4 block min-h-10 text-sm font-semibold leading-5 hover:text-forest">{{ $product->name }}</a>
+    @if (($product->reviews_count ?? 0) > 0)
+        <p class="mt-1 text-xs text-muted">
+            <i class="fa-solid fa-star text-clay" aria-hidden="true"></i>
+            <span class="sr-only">@lang('Rating')</span>
+            {{ number_format((float) $product->reviews_avg_rating, 1, ',', '.') }} ({{ $product->reviews_count }})
+        </p>
+    @endif
     <div class="mt-3 flex items-center justify-between gap-2">
         <strong class="text-lg">{{ number_format((float) $product->price, 2, ',', '.') }} TL</strong>
         @if ($product->stock > 0)

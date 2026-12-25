@@ -16,17 +16,21 @@
         @endif
     </section>
 
-    <div class="mt-8 grid gap-6 {{ $category->children->isNotEmpty() ? 'lg:grid-cols-[230px_1fr]' : '' }}">
-        @if ($category->children->isNotEmpty())
-            <aside class="bg-surface h-fit rounded-2xl border border-line p-5">
-                <h2 class="font-semibold">{{$category->name}}</h2>
-                <nav class="mt-4 flex flex-col gap-3 text-sm text-muted" aria-label="@lang('Subcategories')">
-                    @foreach ($category->children as $child)
-                        <a href="{{ route('category.show', $child) }}" class="hover:text-forest">{{ $child->name }}</a>
-                    @endforeach
-                </nav>
-            </aside>
-        @endif
+    <div class="mt-8 grid gap-6 lg:grid-cols-[250px_1fr]">
+        <aside class="flex h-fit flex-col gap-4">
+            @if ($category->children->isNotEmpty())
+                <div class="bg-surface rounded-2xl border border-line p-5">
+                    <h2 class="font-semibold">{{$category->name}}</h2>
+                    <nav class="mt-4 flex flex-col gap-3 text-sm text-muted" aria-label="@lang('Subcategories')">
+                        @foreach ($category->children as $child)
+                            <a href="{{ route('category.show', $child) }}" class="hover:text-forest">{{ $child->name }}</a>
+                        @endforeach
+                    </nav>
+                </div>
+            @endif
+
+            @include('partials.product-filters')
+        </aside>
 
         <section>
             <div class="bg-surface mb-4 rounded-2xl border border-line p-4">

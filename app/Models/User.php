@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\GenderEnum;
+use App\Enums\OrderStatusEnum;
 use App\Enums\SellerUserRoleEnum;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -128,5 +129,24 @@ class User extends Authenticatable implements MustVerifyEmail
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
+    }
+
+    /**
+     * @return HasMany<Review, $this>
+     */
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /**
+     * Only customers who received the product in a delivered order can review it.
+     */
+    public function canReview(Product $product): bool
+    {
+        return $this->orders()
+            ->where('status', OrderStatusEnum::DELIVERED)
+            ->whereHas('items', fn ($query) => $query->where('product_id', $product->id))
+            ->exists();
     }
 }

@@ -27,6 +27,11 @@
             @lang('Add, edit, and delete products.')
         </x-shortcut-card>
 
+        @php($placedOrderCount = \App\Models\Order::query()->where('status', \App\Enums\OrderStatusEnum::PLACED)->count())
+        <x-shortcut-card :href="route('management.orders.index', ['status' => \App\Enums\OrderStatusEnum::PLACED->value])" icon="fa-receipt" :title="__('Order management')">
+            @lang(':count orders are waiting to be prepared.', ['count' => $placedOrderCount])
+        </x-shortcut-card>
+
         @php($pendingSellerCount = \App\Models\Seller::query()->where('status', \App\Enums\SellerStatusEnum::PENDING)->count())
         <x-shortcut-card :href="route('management.sellers.index', ['status' => \App\Enums\SellerStatusEnum::PENDING->value])" icon="fa-store" :title="__('Seller management')">
             @lang(':count applications are waiting for review.', ['count' => $pendingSellerCount])
